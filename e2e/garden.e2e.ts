@@ -63,7 +63,7 @@ test("Add to calendar downloads an .ics file", async ({ page }) => {
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Add to calendar" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("florascape-planting-calendar.ics");
+  expect(download.suggestedFilename()).toBe("soilmate-planting-calendar.ics");
   const contents = await readFile(await download.path(), "utf8");
   expect(contents.startsWith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n")).toBe(true);
   expect(contents).toContain("BEGIN:VEVENT");
@@ -77,9 +77,9 @@ test("a backup file brings saved albums back", async ({ page }) => {
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download backup" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^florascape-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^soilmate-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const backup = JSON.parse(await readFile(await download.path(), "utf8"));
-  expect(Object.keys(backup.data)).toContain("florascape_albums");
+  expect(Object.keys(backup.data)).toContain("soilmate_albums");
 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -88,6 +88,55 @@ test("a backup file brings saved albums back", async ({ page }) => {
   await page.getByLabel("Backup file to restore").setInputFiles(await download.path());
   await expect(page.getByRole("status").filter({ hasText: "Backup restored" })).toBeVisible();
   await expect(page.locator(".album-shelf-item")).toHaveCount(1);
+});
+
+// The app was called FloraScape before, and saved everything under "florascape_" keys.
+const savedKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).sort());
+
+test("albums and levels saved under the old FloraScape keys carry over", async ({ page }) => {
+  await planGarden(page);
+  await page.goto("/");
+  await expect(page.locator(".album-shelf-item")).toHaveCount(1);
+  const before = await savedKeys(page);
+  expect(before).toEqual(expect.arrayContaining(["soilmate_albums", "soilmate_progress"]));
+
+  // Move everything back to the old names, as a returning visitor's browser has it.
+  await page.evaluate(() => {
+    for (const key of Object.keys(localStorage)) {
+      localStorage.setItem(key.replace(/^soilmate_/, "florascape_"), localStorage.getItem(key) ?? "");
+      if (key.startsWith("soilmate_")) localStorage.removeItem(key);
+    }
+  });
+  expect((await savedKeys(page)).every((key) => key.startsWith("florascape_"))).toBe(true);
+
+  await page.reload();
+  await expect(page.locator(".album-shelf-item")).toHaveCount(1);
+  expect(await savedKeys(page)).toEqual(before);
+});
+
+test("a backup made under the FloraScape name still restores", async ({ page }) => {
+  await planGarden(page);
+  await page.goto("/");
+  const legacyBackup = await page.evaluate(() => {
+    const data: Record<string, unknown> = {};
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("soilmate_")) data[key.replace(/^soilmate_/, "florascape_")] = JSON.parse(localStorage.getItem(key) ?? "null");
+    }
+    return { app: "florascape", version: 1, exportedAt: new Date().toISOString(), data };
+  });
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.locator(".album-shelf-item")).toHaveCount(0);
+
+  await page.getByLabel("Backup file to restore").setInputFiles({
+    name: "florascape-backup-2026-12-01.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(legacyBackup)),
+  });
+  await expect(page.getByRole("status").filter({ hasText: "Backup restored" })).toBeVisible();
+  await expect(page.locator(".album-shelf-item")).toHaveCount(1);
+  expect(await savedKeys(page)).toContain("soilmate_albums");
 });
 
 test("the album's bed editor swaps a plant and both garden views follow", async ({ page }) => {

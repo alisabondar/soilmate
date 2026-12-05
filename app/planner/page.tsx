@@ -187,8 +187,8 @@ function PlannerRestoreLoading() {
     <div className="planner-page planner-album planner-loading-page" aria-busy="true">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="FloraScape home">
-            FloraScape
+          <Link className="logo" href="/" aria-label="SoilMate home">
+            SoilMate
           </Link>
         </div>
       </nav>
@@ -422,8 +422,8 @@ function PlannerForm() {
     <div className="planner-page planner-album">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="FloraScape home">
-            FloraScape
+          <Link className="logo" href="/" aria-label="SoilMate home">
+            SoilMate
           </Link>
           <div className="planner-nav-actions">
             <NavAlbumsLink />
@@ -583,7 +583,7 @@ function PlannerForm() {
                         <legend>{areaCopy.formLabel} details</legend>
                         <p className="field-help">
                           {formValues.gardenType === "any"
-                            ? "Describe each space you could use. FloraScape will recommend in-ground planting, raised beds, or containers based on these dimensions and your preferences."
+                            ? "Describe each space you could use. SoilMate will recommend in-ground planting, raised beds, or containers based on these dimensions and your preferences."
                             : `Add one card per ${formValues.gardenType === "containers" ? "container" : "bed"}. Each card becomes one correctly scaled rectangle in the sketch.`}
                         </p>
                         <div className="garden-unit-list">
@@ -759,7 +759,7 @@ function PlannerForm() {
         </section>
       </main>
 
-      <footer>© 2026 FloraScape - Grow beautifully.</footer>
+      <footer>© 2026 SoilMate - Grow beautifully.</footer>
     </div>
   );
 }

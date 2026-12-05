@@ -113,7 +113,7 @@ function GardenLoadingPage({
     <div className="planner-page planner-loading-page">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="FloraScape home">FloraScape</Link>
+          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
           {input ? (
             <a href={editHref} className="planner-back-link">Edit Inputs</a>
           ) : null}
@@ -477,7 +477,7 @@ export default function PlannerResultPage() {
     <div className="planner-page planner-result-page">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="FloraScape home">FloraScape</Link>
+          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
           <div className="planner-nav-actions">
             <NavAlbumsLink />
             <LevelBadge />
@@ -598,7 +598,7 @@ export default function PlannerResultPage() {
         </section>
       </main>
 
-      <footer>© 2026 FloraScape - Grow beautifully.</footer>
+      <footer>© 2026 SoilMate - Grow beautifully.</footer>
     </div>
   );
 }

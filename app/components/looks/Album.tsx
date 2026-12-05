@@ -110,7 +110,7 @@ export default function AlbumDashboard({
 }: LookDashboardProps) {
   const cards = useMemo(() => buildCards(plan.layout.plants), [plan.layout.plants]);
   const storageKey = useMemo(
-    () => `florascape_album_${hashString(cards.map((card) => card.name.toLowerCase()).sort().join("|"))}`,
+    () => `soilmate_album_${hashString(cards.map((card) => card.name.toLowerCase()).sort().join("|"))}`,
     [cards],
   );
   const [stamps, setStamps] = useState<Record<string, Stamp>>({});

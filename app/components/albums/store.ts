@@ -6,8 +6,8 @@ import type { SavedAlbum } from "../../../lib/saved-albums";
 import { PLANNER_RESULT_KEY, writeSessionJson } from "../../../lib/session-storage";
 import type { StoredPlannerResult } from "../../../lib/types";
 
-const STORAGE_KEY = "florascape_albums";
-export const ALBUMS_EVENT = "florascape:albums";
+const STORAGE_KEY = "soilmate_albums";
+export const ALBUMS_EVENT = "soilmate:albums";
 
 function loadAlbums(): SavedAlbum[] {
   try {

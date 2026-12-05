@@ -56,4 +56,19 @@ describe("saved progress", () => {
     expect(parseProgress(null)).toEqual(EMPTY_PROGRESS);
     expect(parseProgress({ xp: -5, claimed: ["a", 3], badges: "x" })).toMatchObject({ xp: 0, claimed: ["a"], badges: [] });
   });
+
+  test("rewards claimed before the rename stay claimed under the new album keys", () => {
+    const state = parseProgress({
+      xp: 40,
+      claimed: [
+        "plan:p1",
+        "stamp:planted:florascape_album_abc:basil",
+        "quest:florascape_album_abc:basil",
+        "stamp:planted:soilmate_album_abc:basil",
+      ],
+    });
+    expect(state.claimed).toEqual(["plan:p1", "stamp:planted:soilmate_album_abc:basil", "quest:soilmate_album_abc:basil"]);
+    const again = award(state, { kind: "stamp-planted", key: "stamp:planted:soilmate_album_abc:basil" });
+    expect(again.xpGained).toBe(0);
+  });
 });

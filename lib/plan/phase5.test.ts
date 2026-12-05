@@ -66,7 +66,7 @@ describe("ics output", () => {
     const blocks = ics.split("BEGIN:VEVENT").slice(1);
     expect(blocks).toHaveLength(events.length);
     blocks.forEach((block) => {
-      expect(block).toMatch(/\r\nUID:[^\r]+@florascape\r\n/);
+      expect(block).toMatch(/\r\nUID:[^\r]+@soilmate\.dev\r\n/);
       expect(block).toContain("DTSTAMP:20260501T093000Z");
       expect(block).toMatch(/DTSTART;VALUE=DATE:\d{8}\r\n/);
       expect(block).toContain("SUMMARY:");

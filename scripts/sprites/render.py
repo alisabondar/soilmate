@@ -1,4 +1,4 @@
-"""Validate and render FloraScape plant sprites (no dependencies beyond the stdlib).
+"""Validate and render SoilMate plant sprites (no dependencies beyond the stdlib).
 
 Usage:
   python3 scripts/sprites/render.py check <id> [<id> ...]   # validate + write $TMPDIR/sprite-<id>.png preview

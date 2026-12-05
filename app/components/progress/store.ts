@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { award, EMPTY_PROGRESS, parseProgress } from "../../../lib/progress";
 import type { AwardResult, ProgressEvent, ProgressState } from "../../../lib/progress";
 
-const STORAGE_KEY = "florascape_progress";
-export const PROGRESS_EVENT = "florascape:progress";
+const STORAGE_KEY = "soilmate_progress";
+export const PROGRESS_EVENT = "soilmate:progress";
 
 export function loadProgress(): ProgressState {
   if (typeof window === "undefined") {

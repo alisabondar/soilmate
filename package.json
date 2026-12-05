@@ -1,5 +1,5 @@
 {
-  "name": "florascape",
+  "name": "soilmate",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "bun test",
     "test:e2e": "playwright test",
-    "dev:e2e": "NEXT_DIST_DIR=.next-e2e FLORASCAPE_AI=off FLORASCAPE_CLIMATE=off next dev --port 3100",
+    "dev:e2e": "NEXT_DIST_DIR=.next-e2e SOILMATE_AI=off SOILMATE_CLIMATE=off next dev --port 3100",
     "typecheck": "tsc --noEmit",
     "dev:preview": "NEXT_DIST_DIR=.next-preview next dev"
   },

@@ -1,5 +1,5 @@
-export const PLANNER_DRAFT_KEY = "florascape_planner_draft";
-export const PLANNER_RESULT_KEY = "florascape_planner_result";
+export const PLANNER_DRAFT_KEY = "soilmate_planner_draft";
+export const PLANNER_RESULT_KEY = "soilmate_planner_result";
 
 export function readSessionJson<T = unknown>(key: string): T | null {
   if (typeof window === "undefined") {
@@ -18,7 +18,7 @@ export function writeSessionJson(key: string, value: unknown): void {
   window.sessionStorage.setItem(key, JSON.stringify(value));
 }
 
-export const GARDEN_HISTORY_KEY = "florascape_garden_history";
+export const GARDEN_HISTORY_KEY = "soilmate_garden_history";
 
 export function readLocalJson<T = unknown>(key: string): T | null {
   if (typeof window === "undefined") {

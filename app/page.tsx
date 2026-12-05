@@ -66,8 +66,8 @@ export default function Home() {
     <div className="landing-page home-album">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="FloraScape home">
-            FloraScape
+          <Link className="logo" href="/" aria-label="SoilMate home">
+            SoilMate
           </Link>
           <div className="nav-links">
             <LevelBadge />
@@ -92,7 +92,7 @@ export default function Home() {
               </div>
               <div className="home-cover-body">
                 <div className="home-plate">
-                  <h1 id="home-title">FloraScape</h1>
+                  <h1 id="home-title">SoilMate</h1>
                   <p className="home-tagline">Collect a garden that fits your space and climate.</p>
                 </div>
                 <p className="home-cover-lead">
@@ -197,7 +197,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>© 2026 FloraScape - Grow beautifully.</footer>
+      <footer>© 2026 SoilMate - Grow beautifully.</footer>
     </div>
   );
 }

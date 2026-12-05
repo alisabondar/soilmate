@@ -1,10 +1,10 @@
-# FloraScape
+# SoilMate
 
-![FloraScape demo](docs/florascape-demo.gif)
+![SoilMate demo](docs/florascape-demo.gif)
 
-FloraScape helps beginner gardeners turn a real growing space into an illustrated garden blueprint and planting guide. The planner combines user-provided dimensions and sunlight with real climate data and AI plant recommendations, then shows the result as a Collector's Album with an editable, animated pixel-art garden.
+SoilMate helps beginner gardeners turn a real growing space into an illustrated garden blueprint and planting guide. The planner combines user-provided dimensions and sunlight with real climate data and AI plant recommendations, then shows the result as a Collector's Album with an editable, animated pixel-art garden.
 
-**Try it:** [florascaper.vercel.app](https://florascaper.vercel.app)
+**Try it:** [soilmate.dev](https://soilmate.dev)
 
 ## Architecture
 
@@ -49,7 +49,7 @@ OPENROUTER_API_KEY=
 OPENROUTER_MODEL=
 
 # Set to "off" to close the garden helper's AI route
-FLORASCAPE_CHAT=
+SOILMATE_CHAT=
 ```
 
 Providers are tried in order: Gemini, Groq, then OpenRouter. With none configured, the planner returns a local starter plan.
@@ -87,10 +87,10 @@ Providers are tried in order: Gemini, Groq, then OpenRouter. With none configure
 - The **Neighbor check** lists commonly recommended pairings and conflicts among plants sharing an area, from the curated `lib/companions.json` table.
 - The **Shopping list** shows seeds to sow (with a germination buffer) or nursery starts to buy, plus soil-mix and compost volumes per area with an estimated bag count.
 - **Crop rotation**: save each season's plan on this device (up to 8, in `localStorage`). The next plan is checked against the most recent other season, area by area (matched by name), and flags crops returning to the same rotation group (fruiting → legume → leafy → root). Each flagged area recommends the next group and offers one-click swaps from its alternatives.
-- **Ask about my garden** answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available. Set `FLORASCAPE_CHAT=off` to close the AI route.
+- **Ask about my garden** answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available. Set `SOILMATE_CHAT=off` to close the AI route.
 - Print the album, garden, planting guide, tips, neighbor check, and shopping list as a compact landscape plan.
 
-Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** on the homepage saves all of it to a JSON file, and **Restore from file** loads it on another browser or device (`lib/backup.ts`).
+Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** on the homepage saves all of it to a JSON file, and **Restore from file** loads it on another browser or device (`lib/backup.ts`). All keys start with `soilmate_`. The app was called FloraScape until December 2026; on the first visit after the rename, `instrumentation-client.ts` moves any `florascape_*` entries to their `soilmate_*` names before the page loads, and backups made under the old name still restore.
 
 ## Reliability
 
@@ -112,7 +112,7 @@ bun run build
 bun run test:e2e
 ```
 
-`bun run test:e2e` runs the Playwright browser tests. It starts its own dev server on port 3100 (building into `.next-e2e`, so it can run beside `bun run dev`) with `FLORASCAPE_AI=off` and `FLORASCAPE_CLIMATE=off`, so every plan is the offline starter plan. To test a server that is already running, start it with `bun run dev:e2e` and set `E2E_BASE_URL=http://localhost:3100`.
+`bun run test:e2e` runs the Playwright browser tests. It starts its own dev server on port 3100 (building into `.next-e2e`, so it can run beside `bun run dev`) with `SOILMATE_AI=off` and `SOILMATE_CLIMATE=off`, so every plan is the offline starter plan. To test a server that is already running, start it with `bun run dev:e2e` and set `E2E_BASE_URL=http://localhost:3100`.
 
 The plan route streams progress as newline-delimited JSON when the request sends `Accept: application/x-ndjson`; the loading screen shows each stage. Response schemas sent to AI providers are generated from the Zod schemas in `lib/schemas/`, which also validate API request bodies.
 
@@ -132,7 +132,7 @@ To record it with a screen recorder such as Screen Studio (its zoom and cursor e
 
 1. `brew install cliclick`, and allow your terminal app in System Settings → Privacy & Security → Accessibility (so it can move the pointer).
 2. In Screen Studio, allow Screen Recording when it asks.
-3. Run `bun run dev:e2e`, then `node scripts/record-demo.mjs --present`. A 1440×900 FloraScape window opens with a 5-second countdown (`--countdown 10` for longer); start recording that window during it.
+3. Run `bun run dev:e2e`, then `node scripts/record-demo.mjs --present`. A 1440×900 SoilMate window opens with a 5-second countdown (`--countdown 10` for longer); start recording that window during it.
 4. Don't touch the mouse until the terminal prints "Demo finished", then stop and export in Screen Studio.
 
 `--present --dry-run` checks the walkthrough headlessly without moving the pointer.

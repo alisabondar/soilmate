@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "florascape",
+      "name": "soilmate",
       "dependencies": {
         "lucide-react": "^1.16.0",
         "next": "15.5.29",

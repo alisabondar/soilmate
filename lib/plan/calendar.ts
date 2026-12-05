@@ -122,11 +122,11 @@ export function eventsToIcs(events: CalendarEvent[], now: Date = new Date()): st
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//FloraScape//Garden Plan//EN",
+    "PRODID:-//SoilMate//Garden Plan//EN",
     "CALSCALE:GREGORIAN",
     ...events.flatMap((event) => [
       "BEGIN:VEVENT",
-      `UID:${event.id}-${formatIcsDate(event.date)}@florascape`,
+      `UID:${event.id}-${formatIcsDate(event.date)}@soilmate.dev`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${formatIcsDate(event.date)}`,
       `DTEND;VALUE=DATE:${formatIcsDate(addDays(event.date, 1))}`,

@@ -1,4 +1,4 @@
-// Records the README demo by clicking through a running FloraScape.
+// Records the README demo by clicking through a running SoilMate.
 // Run against the offline e2e server so every plan is the same starter plan:
 //   bun run dev:e2e            # in one terminal (port 3100, AI and climate off)
 //
@@ -61,7 +61,7 @@ let browser;
 let page;
 if (PRESENT && !DRY_RUN) {
   // A real Chrome-style app window (no address bar or "controlled by automation" banner).
-  const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), "flora-present-")), {
+  const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), "soilmate-present-")), {
     headless: false,
     viewport: null,
     colorScheme: "light",
@@ -103,7 +103,7 @@ let cdp = null;
 if (PRESENT) {
   // The screen recorder captures; give it a moment to start.
   for (let left = COUNTDOWN_S; left > 0; left -= 1) {
-    console.log(`Starting in ${left}… (start recording the FloraScape window now)`);
+    console.log(`Starting in ${left}… (start recording the SoilMate window now)`);
     await page.waitForTimeout(1000);
   }
   // macOS hands the first click on an inactive window to "activate it", not to the page, which
@@ -447,7 +447,7 @@ for (const f of raw) if (!kept.length || f.t - kept.at(-1).t >= MIN_FRAME_MS) ke
 const duration = (i) => Math.max(MIN_FRAME_MS, (kept[i + 1]?.t ?? end) - kept[i].t) / 1000;
 
 // ffmpeg's concat demuxer plays each PNG for its real duration, resampled to a steady 60 fps.
-const dir = mkdtempSync(join(tmpdir(), "flora-demo-"));
+const dir = mkdtempSync(join(tmpdir(), "soilmate-demo-"));
 const list = kept.map((f, i) => {
   writeFileSync(join(dir, `${i}.png`), Buffer.from(f.data, "base64"));
   return `file '${i}.png'\nduration ${duration(i).toFixed(4)}`;

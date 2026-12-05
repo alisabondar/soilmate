@@ -1,5 +1,5 @@
 {
-  "note": "Shared pixel palette for FloraScape plant sprites. One character per pixel; '.' is transparent.",
+  "note": "Shared pixel palette for SoilMate plant sprites. One character per pixel; '.' is transparent.",
   "frame": { "width": 16, "height": 24 },
   "colors": {
     "K": "#2b1d14",

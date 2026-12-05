@@ -5,6 +5,8 @@
  * key can only pay out once, so toggling a stamp or re-saving a season can't farm XP.
  */
 
+import { currentKeyFor } from "./storage-keys";
+
 export type ProgressEventKind =
   | "plan-created"
   | "stamp-planted"
@@ -158,6 +160,17 @@ export function award(state: ProgressState, event: ProgressEvent, now = new Date
 }
 
 /** Accepts only well-formed saved progress; anything else starts fresh. */
+/**
+ * Stamp and quest keys name the album by its storage key, which had the "florascape_"
+ * prefix before the rename. Moving them to "soilmate_" keeps rewards from paying twice.
+ */
+function currentClaimKey(key: string): string {
+  return key
+    .split(":")
+    .map((part) => currentKeyFor(part) ?? part)
+    .join(":");
+}
+
 export function parseProgress(value: unknown): ProgressState {
   if (!value || typeof value !== "object") {
     return EMPTY_PROGRESS;
@@ -168,7 +181,7 @@ export function parseProgress(value: unknown): ProgressState {
   const strings = (input: unknown) => (Array.isArray(input) ? input.filter((item): item is string => typeof item === "string") : []);
   return {
     xp: number(raw.xp),
-    claimed: strings(raw.claimed),
+    claimed: [...new Set(strings(raw.claimed).map(currentClaimKey))],
     badges: strings(raw.badges),
     counts: {
       quests: number(counts.quests),
