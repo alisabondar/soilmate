@@ -12,7 +12,7 @@
   --al-paper: #fbf6e6;
   --al-ink: #2b2118;
   --al-muted: #5d5142;
-  --al-red: #a33224;
+  --al-red: #b83c5a;
   --al-blue: #2d6c8a;
   --al-gold: #e3a72f;
   --al-rule: #d8c9a3;
@@ -97,7 +97,7 @@ body {
 
 .landing-page .btn:hover,
 .planner-page .btn:hover {
-  background: #8f2a1e;
+  background: #8c2a45;
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0 var(--al-ink);
 }

@@ -49,7 +49,7 @@ const features: Feature[] = [
   { title: "Season view", body: "Your beds in 3D. Drag through the year to see what to plant, what to pick, and when space frees up.", tag: "Season", sprite: "Zinnia", color: "#3f6b35" },
   { title: "Real climate data", body: "Your ZIP sets the hardiness zone and your last and first frost dates.", tag: "Zone", sprite: "Pea", color: "#2d6c8a" },
   { title: "Planting guide", body: "What to sow or transplant and when, with dates you can add to your calendar.", tag: "Timing", sprite: "Radish", color: "#8a5a00" },
-  { title: "Shopping list", body: "Seeds, starts, and soil, with how much to buy for your beds.", tag: "Supplies", sprite: "Potato", color: "#a33224" },
+  { title: "Shopping list", body: "Seeds, starts, and soil, with how much to buy for your beds.", tag: "Supplies", sprite: "Potato", color: "#b83c5a" },
   { title: "Neighbor check", body: "Flags good companions and plants that shouldn't share a bed.", tag: "Pairs", sprite: "Onion", color: "#2d6c8a" },
   { title: "Crop rotation", body: "Save each season and see what to move where next year.", tag: "Seasons", sprite: "Pumpkin", color: "#8a5a00" },
 ];
