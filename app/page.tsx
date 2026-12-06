@@ -6,6 +6,7 @@ import LevelBadge from "./components/progress/LevelBadge";
 import AlbumShelf from "./components/albums/AlbumShelf";
 import BackupBar from "./components/albums/BackupBar";
 import PixelSprite from "./components/PixelSprite";
+import { Rosie } from "./components/Rosie";
 import { createExampleGardenPlan } from "../lib/garden-plan";
 import { findPlantFacts } from "../lib/plant-facts";
 import "./home.css";
@@ -67,6 +68,7 @@ export default function Home() {
       <nav>
         <div className="container nav-inner">
           <Link className="logo" href="/" aria-label="SoilMate home">
+            <Rosie size={64} />
             SoilMate
           </Link>
           <div className="nav-links">

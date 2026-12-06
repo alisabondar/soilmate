@@ -236,3 +236,19 @@
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* Rosie the radish (app/components/Rosie.tsx). Always drawn at a whole multiple of her
+   32-pixel grid, so the browser must not smooth her pixels. */
+.rosie {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex: none;
+}
+
+/* The header Rosie is 2x (64 px); on narrow phones she drops to 1x, never anything between. */
+@media (max-width: 480px) {
+  .logo .rosie {
+    width: 32px;
+    height: 32px;
+  }
+}

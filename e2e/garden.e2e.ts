@@ -157,3 +157,15 @@ test("the album's bed editor swaps a plant and both garden views follow", async 
   await expect(page.locator(`.pixel-zone[aria-label^="${newName},"]`).first()).toBeVisible();
   await expect(page.getByText("Edit plant groups")).toBeVisible();
 });
+
+test("the header logo shows Rosie, at 1x on phones", async ({ page }) => {
+  await page.goto("/");
+  const rosie = page.locator("a.logo img.rosie");
+  await expect(rosie).toHaveAttribute("src", "/rosie/hello.svg");
+  await expect(rosie).toHaveAttribute("alt", "");
+  await expect(rosie).toHaveAttribute("aria-hidden", "true");
+  await expect(page.getByRole("link", { name: "SoilMate home" })).toBeVisible();
+  await expect.poll(async () => (await rosie.boundingBox())?.width).toBe(64);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect.poll(async () => (await rosie.boundingBox())?.width).toBe(32);
+});

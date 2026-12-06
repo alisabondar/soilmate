@@ -13,6 +13,7 @@ import NavAlbumsLink from "../../components/albums/NavAlbumsLink";
 import LevelBadge from "../../components/progress/LevelBadge";
 import { recordProgress } from "../../components/progress/store";
 import PixelSprite from "../../components/PixelSprite";
+import { Rosie } from "../../components/Rosie";
 import "./result-states.css";
 import {
   downloadPlantingCalendar,
@@ -113,7 +114,7 @@ function GardenLoadingPage({
     <div className="planner-page planner-loading-page">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
+          <Link className="logo" href="/" aria-label="SoilMate home"><Rosie size={64} />SoilMate</Link>
           {input ? (
             <a href={editHref} className="planner-back-link">Edit Inputs</a>
           ) : null}
@@ -477,7 +478,7 @@ export default function PlannerResultPage() {
     <div className="planner-page planner-result-page">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
+          <Link className="logo" href="/" aria-label="SoilMate home"><Rosie size={64} />SoilMate</Link>
           <div className="planner-nav-actions">
             <NavAlbumsLink />
             <LevelBadge />

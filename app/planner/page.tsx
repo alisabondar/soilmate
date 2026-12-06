@@ -10,6 +10,7 @@ import LevelBadge from "../components/progress/LevelBadge";
 import AreaPreview, { previewAreas } from "../components/AreaPreview";
 import SunSidePicker from "../components/SunSidePicker";
 import PixelSprite from "../components/PixelSprite";
+import { Rosie } from "../components/Rosie";
 import "./planner-album.css";
 import {
   firstInvalidStep,
@@ -188,6 +189,7 @@ function PlannerRestoreLoading() {
       <nav>
         <div className="container nav-inner">
           <Link className="logo" href="/" aria-label="SoilMate home">
+            <Rosie size={64} />
             SoilMate
           </Link>
         </div>
@@ -423,6 +425,7 @@ function PlannerForm() {
       <nav>
         <div className="container nav-inner">
           <Link className="logo" href="/" aria-label="SoilMate home">
+            <Rosie size={64} />
             SoilMate
           </Link>
           <div className="planner-nav-actions">
