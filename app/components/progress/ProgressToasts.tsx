@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { levelFor } from "../../../lib/progress";
 import type { AwardResult } from "../../../lib/progress";
+import type { RosieMood } from "../../../lib/rosie";
+import { Rosie } from "../Rosie";
 import { PROGRESS_EVENT } from "./store";
 import "./progress.css";
 
@@ -12,6 +14,8 @@ interface Toast {
   kind: "xp" | "level" | "badge";
 }
 
+const TOAST_MOOD: Record<Toast["kind"], RosieMood> = { xp: "happy", level: "excited", badge: "proud" };
+
 /** Short pop-ups for XP, level-ups, and new badges. Announced politely to screen readers. */
 export default function ProgressToasts() {
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -19,7 +23,9 @@ export default function ProgressToasts() {
   useEffect(() => {
     let nextId = 1;
     function onProgress(event: Event) {
-      const result = (event as CustomEvent<AwardResult>).detail;
+      const result = (event as CustomEvent<AwardResult | undefined>).detail;
+      // Plain "progress changed" signals (no award attached) only refresh the level badge.
+      if (!result) return;
       const added: Toast[] = [];
       if (result.xpGained > 0) added.push({ id: nextId++, text: `+${result.xpGained} XP`, kind: "xp" });
       if (result.leveledUp) {
@@ -40,7 +46,8 @@ export default function ProgressToasts() {
   return (
     <div className="progress-toasts no-print" role="status" aria-live="polite">
       {toasts.map((toast) => (
-        <p key={toast.id} className={`progress-toast ${toast.kind}`}>
+        <p key={toast.id} className={`progress-toast rosie-note ${toast.kind}`}>
+          <Rosie mood={TOAST_MOOD[toast.kind]} />
           {toast.text}
         </p>
       ))}

@@ -70,6 +70,8 @@ test("Add to calendar downloads an .ics file", async ({ page }) => {
 });
 
 test("a backup file brings saved albums back", async ({ page }) => {
+  const pageErrors: Error[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error));
   await planGarden(page);
   await page.goto("/");
   await expect(page.locator(".album-shelf-item")).toHaveCount(1);
@@ -88,6 +90,7 @@ test("a backup file brings saved albums back", async ({ page }) => {
   await page.getByLabel("Backup file to restore").setInputFiles(await download.path());
   await expect(page.getByRole("status").filter({ hasText: "Backup restored" })).toBeVisible();
   await expect(page.locator(".album-shelf-item")).toHaveCount(1);
+  expect(pageErrors).toEqual([]);
 });
 
 // The app was called FloraScape before, and saved everything under "florascape_" keys.
@@ -115,6 +118,8 @@ test("albums and levels saved under the old FloraScape keys carry over", async (
 });
 
 test("a backup made under the FloraScape name still restores", async ({ page }) => {
+  const pageErrors: Error[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error));
   await planGarden(page);
   await page.goto("/");
   const legacyBackup = await page.evaluate(() => {
@@ -135,8 +140,10 @@ test("a backup made under the FloraScape name still restores", async ({ page }) 
     buffer: Buffer.from(JSON.stringify(legacyBackup)),
   });
   await expect(page.getByRole("status").filter({ hasText: "Backup restored" })).toBeVisible();
+  await expect(page.locator('p.backup-bar-status.ok img[src="/rosie/relieved.svg"]')).toBeVisible();
   await expect(page.locator(".album-shelf-item")).toHaveCount(1);
   expect(await savedKeys(page)).toContain("soilmate_albums");
+  expect(pageErrors).toEqual([]);
 });
 
 test("the album's bed editor swaps a plant and both garden views follow", async ({ page }) => {

@@ -3,7 +3,9 @@
 import { useRef, useState } from "react";
 import { Download, Upload } from "lucide-react";
 import { backupFileName, createBackup, isBackupKey, parseBackup } from "../../../lib/backup";
-import { PROGRESS_EVENT } from "../progress/store";
+import type { AwardResult } from "../../../lib/progress";
+import { loadProgress, PROGRESS_EVENT } from "../progress/store";
+import { Rosie } from "../Rosie";
 import { ALBUMS_EVENT } from "./store";
 import "./albums.css";
 
@@ -61,7 +63,9 @@ export default function BackupBar() {
       return;
     }
     window.dispatchEvent(new Event(ALBUMS_EVENT));
-    window.dispatchEvent(new Event(PROGRESS_EVENT));
+    // Refresh the level badge with the restored progress. No XP was earned, so no toast.
+    const restored: AwardResult = { state: loadProgress(), xpGained: 0, leveledUp: false, newBadges: [] };
+    window.dispatchEvent(new CustomEvent<AwardResult>(PROGRESS_EVENT, { detail: restored }));
     setStatus({ tone: "ok", text: "Backup restored. Your albums and levels are back." });
   }
 
@@ -88,7 +92,8 @@ export default function BackupBar() {
           }}
         />
       </div>
-      <p className={`backup-bar-status ${status?.tone ?? ""}`} role="status">
+      <p className={`backup-bar-status rosie-note ${status?.tone ?? ""}`} role="status">
+        {status ? <Rosie mood={status.tone === "ok" ? "relieved" : "sad"} /> : null}
         {status?.text}
       </p>
     </div>
