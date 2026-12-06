@@ -222,3 +222,22 @@ test("Rosie minds the empty album shelf and notes the first save", async ({ page
   await expect(page.locator(".album-shelf-item")).toHaveCount(1);
   await expect(empty).toHaveCount(0);
 });
+
+test("no 'saved' note when the browser won't store the album", async ({ page }) => {
+  // Storage full or blocked: every write of the albums fails.
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem;
+    (window as unknown as { albumWrites: number }).albumWrites = 0;
+    Storage.prototype.setItem = function (key: string, value: string) {
+      if (key === "soilmate_albums") {
+        (window as unknown as { albumWrites: number }).albumWrites += 1;
+        throw new DOMException("Quota exceeded", "QuotaExceededError");
+      }
+      return setItem.call(this, key, value);
+    };
+  });
+  await planGarden(page);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { albumWrites: number }).albumWrites)).toBeGreaterThan(0);
+  await expect(page.locator("#album-headline")).toBeVisible();
+  await expect(page.locator("p.album-saved")).toHaveCount(0);
+});

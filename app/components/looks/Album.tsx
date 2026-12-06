@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { getPlantSectionSizes } from "../../../lib/garden-layout";
 import { groupGuideByTiming, slugify, startingAmountLabel } from "../../../lib/garden-plan";
+import { frostTonight } from "../../../lib/climate";
 import { findPlantFacts } from "../../../lib/plant-facts";
 import type { Plant, PlantSunNeeds } from "../../../lib/types";
 import BedEditor from "../BedEditor";
@@ -237,7 +238,7 @@ export default function AlbumDashboard({
               ) : null}
             </dl>
           ) : null}
-          {climate?.forecast?.frostWarning ? (
+          {frostTonight(climate?.forecast) ? (
             <p className="album-frost rosie-note">
               <Rosie mood="worried" className="no-print" />
               Frost is in the forecast. Cover tender plants tonight.

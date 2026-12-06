@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from "bun:test";
 import {
   clearClimateCache,
   computeFrostDates,
+  frostTonight,
   getClimateContext,
   summarizeForecast,
   type FetchImpl,
@@ -97,5 +98,29 @@ describe("getClimateContext", () => {
     const second = await getClimateContext("80205", { fetchImpl });
     expect(second).toBe(first);
     expect(calls).toBe(3);
+  });
+});
+
+describe("frostTonight", () => {
+  const forecast = (frostDays: string[]) => ({ days: [], frostDays, frostWarning: frostDays.length > 0 });
+  // Noon local time on Dec 5, 2026.
+  const today = new Date(2026, 11, 5, 12);
+
+  test("is true when frost is forecast for today or tomorrow", () => {
+    expect(frostTonight(forecast(["2026-12-05"]), today)).toBe(true);
+    expect(frostTonight(forecast(["2026-12-06"]), today)).toBe(true);
+  });
+
+  test("is false for frost later in the week, an old forecast, or none", () => {
+    expect(frostTonight(forecast(["2026-12-08", "2026-12-11"]), today)).toBe(false);
+    // A plan saved in October and reopened now.
+    expect(frostTonight(forecast(["2026-10-20"]), today)).toBe(false);
+    expect(frostTonight(forecast([]), today)).toBe(false);
+    expect(frostTonight(null, today)).toBe(false);
+    expect(frostTonight(undefined, today)).toBe(false);
+  });
+
+  test("tomorrow rolls over month and year ends", () => {
+    expect(frostTonight(forecast(["2027-01-01"]), new Date(2026, 11, 31, 22))).toBe(true);
   });
 });

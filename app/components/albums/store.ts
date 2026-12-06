@@ -17,18 +17,23 @@ function loadAlbums(): SavedAlbum[] {
   }
 }
 
-function storeAlbums(albums: SavedAlbum[]) {
+/** False when the browser wouldn't store them (storage full or disabled). */
+function storeAlbums(albums: SavedAlbum[]): boolean {
+  let stored = true;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(albums));
   } catch {
     // Storage full or disabled: the plan still lives in this tab's session.
+    stored = false;
   }
   window.dispatchEvent(new Event(ALBUMS_EVENT));
+  return stored;
 }
 
 /**
  * Saves (or updates) this plan on the device. Called whenever the results page stores it.
- * Says whether the album is new ("created") or was already saved ("updated"); null without a plan.
+ * Says whether the album is new ("created") or was already saved ("updated"); null when there is
+ * no plan or the browser wouldn't store it.
  */
 export function saveAlbum(result: StoredPlannerResult): "created" | "updated" | null {
   if (!result.plan) {
@@ -36,8 +41,7 @@ export function saveAlbum(result: StoredPlannerResult): "created" | "updated" | 
   }
   const albums = loadAlbums();
   const outcome = hasAlbum(albums, result) ? "updated" : "created";
-  storeAlbums(upsertAlbum(albums, result));
-  return outcome;
+  return storeAlbums(upsertAlbum(albums, result)) ? outcome : null;
 }
 
 export function deleteAlbum(id: string) {

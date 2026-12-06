@@ -134,6 +134,25 @@ export function summarizeForecast(daily: DailySeries | null | undefined): Foreca
   return { days, frostDays, frostWarning: frostDays.length > 0 };
 }
 
+/** "YYYY-MM-DD" for a date in the viewer's own time zone (forecast days use the ZIP's, which is close enough). */
+function localDay(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/**
+ * True when the saved forecast has frost today or tomorrow, so "cover tender plants tonight" is
+ * still true. A forecast is saved with the plan, so frost later in the week, or in a plan reopened
+ * weeks later, doesn't count.
+ */
+export function frostTonight(forecast: ForecastSummary | null | undefined, now = new Date()): boolean {
+  if (!forecast?.frostDays.length) {
+    return false;
+  }
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return forecast.frostDays.includes(localDay(now)) || forecast.frostDays.includes(localDay(tomorrow));
+}
+
 export async function fetchHardinessZone(zipCode: string, fetchImpl: FetchImpl = fetch): Promise<HardinessZone> {
   const data = asRecord(await fetchJsonWithTimeout(`https://phzmapi.org/${zipCode}.json`, fetchImpl));
   const coordinates = asRecord(data?.coordinates);
