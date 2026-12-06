@@ -27,6 +27,10 @@
   font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1.05; margin: 0 0 0.4rem;
 }
 .planner-album .panel-title-wrap p { color: var(--al-muted); margin: 0 0 0.6rem; line-height: 1.5; }
+/* Shown while any answer on the page has an error. */
+.planner-album .planner-oops {
+  margin: -0.6rem 0 1rem; color: var(--al-red); font-weight: 600;
+}
 
 /* ---- Binder tab dividers ---- */
 .planner-album .planner-progress { margin: 0 0 1.4rem; }

@@ -179,3 +179,19 @@ test("Rosie is happy on a finished plan and surprised when there is none", async
   await expect(page.getByText("No planner inputs were found.")).toBeVisible();
   await expect(page.locator('img[src="/rosie/surprised.svg"]')).toBeVisible();
 });
+
+test("Rosie says oops in the planner until the answers are fixed", async ({ page }) => {
+  await page.goto("/planner");
+  await expect(page.getByText("Step 1 of 3")).toBeVisible();
+  await expect(page.locator('.panel-title-wrap img[src="/rosie/curious.svg"]')).toBeVisible();
+  const oops = page.locator("p.planner-oops");
+  await expect(oops).toHaveCount(0);
+
+  await choose(page, "Garden Type *", "Raised beds");
+  await page.getByRole("button", { name: "Next: Your space" }).click();
+  await expect(oops).toHaveText("A few answers need a look.");
+  await expect(oops.locator('img[src="/rosie/oops.svg"]')).toBeVisible();
+
+  await page.getByLabel("ZIP Code *").fill("80205");
+  await expect(oops).toHaveCount(0);
+});

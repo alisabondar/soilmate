@@ -441,7 +441,10 @@ function PlannerForm() {
             <div className="panel form-panel pa-page">
               <span className="pa-rings" aria-hidden="true" />
               <div className="panel-title-wrap">
-                <h1 className="pa-title">Garden Planner</h1>
+                <h1 className="pa-title rosie-note">
+                  <Rosie mood="curious" size={64} />
+                  Garden Planner
+                </h1>
                 <p>Three quick steps and your garden is ready.</p>
               </div>
 
@@ -466,6 +469,12 @@ function PlannerForm() {
                     ))}
                   </ol>
                 </div>
+                {Object.keys(errors).length > 0 ? (
+                  <p className="planner-oops rosie-note">
+                    <Rosie mood="oops" />
+                    A few answers need a look.
+                  </p>
+                ) : null}
 
                 {step === 0 ? (
                   <div className="planner-step">
