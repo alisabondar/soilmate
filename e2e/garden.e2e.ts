@@ -241,3 +241,12 @@ test("no 'saved' note when the browser won't store the album", async ({ page }) 
   await expect(page.locator("#album-headline")).toBeVisible();
   await expect(page.locator("p.album-saved")).toHaveCount(0);
 });
+
+test("sample gardens float without a lawn, and tabs name the beds instead of a label", async ({ page }) => {
+  await page.goto("/");
+  const stage = page.locator(".diorama-stage").first();
+  await expect(stage.locator(".diorama-bed-top").first()).toBeVisible();
+  await expect(page.locator(".diorama-lawn")).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: /Bed 1/ })).toBeVisible();
+  await expect(stage.locator(".diorama-bed-name")).toHaveCount(0);
+});

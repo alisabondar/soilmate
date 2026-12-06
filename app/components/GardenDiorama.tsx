@@ -294,7 +294,7 @@ export default function GardenDiorama({
         aria-label={sourceLayout.beds.length > 1 ? layout.beds[0]?.name : undefined}
       >
         <svg className="diorama-ground" width={stageWidth} height={stageHeight} role="img" aria-label={`Garden in ${monthName}${summary ? `: ${summary}` : ""}`}>
-          <polygon className="diorama-lawn" points={points(corners(0, 0, gardenW, gardenH))} />
+          {/* No lawn: the beds float on the page. The bed's name shows only when there are no tabs to name it. */}
           {[...model.beds]
             .sort((left, right) => left.x + left.y - (right.x + right.y))
             .map((bed) => {
@@ -304,7 +304,9 @@ export default function GardenDiorama({
                   <polygon className="diorama-bed-side left" points={points([d, c, { x: c.x, y: c.y + depth }, { x: d.x, y: d.y + depth }])} />
                   <polygon className="diorama-bed-side right" points={points([c, b, { x: b.x, y: b.y + depth }, { x: c.x, y: c.y + depth }])} />
                   <polygon className="diorama-bed-top" points={points([a, b, c, d])} />
-                  <text className="diorama-bed-name" x={a.x} y={a.y - 6} textAnchor="middle">{bed.name}</text>
+                  {sourceLayout.beds.length > 1 ? null : (
+                    <text className="diorama-bed-name" x={a.x} y={a.y - 6} textAnchor="middle">{bed.name}</text>
+                  )}
                 </g>
               );
             })}

@@ -237,12 +237,6 @@
   overflow: visible;
 }
 
-.diorama-lawn {
-  fill: #8cc666;
-  stroke: #5e9a44;
-  stroke-width: 2;
-}
-
 .diorama-bed-top {
   fill: #8a5530;
   stroke: var(--dio-ink);
