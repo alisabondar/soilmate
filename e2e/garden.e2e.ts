@@ -169,3 +169,13 @@ test("the header logo shows Rosie, at 1x on phones", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await expect.poll(async () => (await rosie.boundingBox())?.width).toBe(32);
 });
+
+test("Rosie is happy on a finished plan and surprised when there is none", async ({ page }) => {
+  await planGarden(page);
+  await expect(page.locator("#album-headline img.rosie")).toHaveAttribute("src", "/rosie/happy.svg");
+
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto("/planner/result");
+  await expect(page.getByText("No planner inputs were found.")).toBeVisible();
+  await expect(page.locator('img[src="/rosie/surprised.svg"]')).toBeVisible();
+});

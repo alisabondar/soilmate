@@ -54,6 +54,12 @@
 .look-album .album-headline {
   font-family: var(--font-body); font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem);
   line-height: 1.05; margin: 10px 0; color: var(--al-green);
+  display: flex; align-items: center; gap: 12px;
+}
+/* The forecast's frost note under the turf chips. */
+.album-frost {
+  background: #fff4d6; border: 2px solid var(--al-ink); border-radius: 8px; padding: 6px 12px;
+  color: var(--al-ink); font-weight: 600; margin: 10px 0 0;
 }
 .album-lead { font-size: 1.05rem; line-height: 1.55; max-width: 42ch; }
 .album-inputs { font-weight: 600; margin: 8px 0; }

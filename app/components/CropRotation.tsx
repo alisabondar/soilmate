@@ -11,6 +11,7 @@ import {
   snapshotSeason,
 } from "../../lib/garden-plan";
 import { recordProgress } from "./progress/store";
+import { Rosie } from "./Rosie";
 import { GARDEN_HISTORY_KEY, readLocalJson, writeLocalJson } from "../../lib/session-storage";
 import type { GardenPlan, SavedSeason } from "../../lib/types";
 
@@ -115,7 +116,10 @@ export default function CropRotation({ plan, planId, zipCode, onApplySwap }: Cro
               </article>
             ))
           ) : (
-            <p className="rotation-ok">No crop family repeats in the same area. Nice rotation!</p>
+            <p className="rotation-ok rosie-note">
+              <Rosie mood="love" className="no-print" />
+              No crop family repeats in the same area. Nice rotation!
+            </p>
           )}
         </div>
       ) : (

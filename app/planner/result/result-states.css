@@ -20,6 +20,7 @@
   text-align: center;
 }
 .result-state-kicker { margin: 0; color: var(--al-red); font-size: 0.9rem; }
+.result-state-rosie { display: block; margin: 12px auto 0; }
 .planner-loading-page .result-state-title {
   font-family: var(--font-display);
   font-weight: 400;

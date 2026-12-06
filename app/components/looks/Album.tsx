@@ -10,6 +10,7 @@ import BedEditor from "../BedEditor";
 import GardenerPanel from "../progress/GardenerPanel";
 import { recordProgress } from "../progress/store";
 import PixelSprite from "../PixelSprite";
+import { Rosie } from "../Rosie";
 import type { LookDashboardProps } from "./types";
 import "./album.css";
 
@@ -220,7 +221,7 @@ export default function AlbumDashboard({
       <div className="album-binder album-binder-stacked">
         <div className="album-page album-page-left">
           <p className="album-source px">{sourceLabel}</p>
-          <h1 id="album-headline" className="album-headline">{headline}</h1>
+          <h1 id="album-headline" className="album-headline"><Rosie mood="happy" size={64} className="no-print" />{headline}</h1>
           {plan.summary ? <p className="album-lead">{plan.summary}</p> : null}
           {inputSummary ? <p className="album-inputs">{inputSummary}</p> : null}
           {warning ? <p className="album-warning" role="note">{warning}</p> : null}
@@ -235,6 +236,12 @@ export default function AlbumDashboard({
                 </>
               ) : null}
             </dl>
+          ) : null}
+          {climate?.forecast?.frostWarning ? (
+            <p className="album-frost rosie-note">
+              <Rosie mood="worried" className="no-print" />
+              Frost is in the forecast. Cover tender plants tonight.
+            </p>
           ) : null}
         </div>
 
@@ -358,7 +365,10 @@ export default function AlbumDashboard({
               ))}
             </ol>
           ) : (
-            <p>No planting windows yet.</p>
+            <p className="rosie-note">
+              <Rosie mood="sleepy" className="no-print" />
+              No planting windows yet.
+            </p>
           )}
         </section>
 

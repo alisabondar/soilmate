@@ -245,6 +245,13 @@
   flex: none;
 }
 
+/* A one-line note or heading with Rosie in front of the text. */
+.rosie-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 /* The header Rosie is 2x (64 px); on narrow phones she drops to 1x, never anything between. */
 @media (max-width: 480px) {
   .logo .rosie {

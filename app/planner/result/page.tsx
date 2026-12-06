@@ -123,6 +123,7 @@ function GardenLoadingPage({
       <main className="planner-loading-main result-state-main">
         <div className="planner-loading-card result-state-card">
           <p className="result-state-kicker px" aria-hidden="true">Page 1 · being assembled</p>
+          <Rosie mood="thinking" size={64} className="result-state-rosie" />
           <h1 className="result-state-title">Collecting your garden…</h1>
           <p className="result-state-lead">
             We are matching plants to your dimensions, sunlight, location, and preferences.
@@ -177,7 +178,10 @@ function TipsSection({ tips }: { tips: PlanTips | undefined }) {
       <div className="result-section-heading">
         <span>03</span>
         <div>
-          <h2>Tips for this garden</h2>
+          <h2 className="rosie-note">
+            <Rosie mood="wink" className="no-print" />
+            Tips for this garden
+          </h2>
         </div>
       </div>
 
@@ -535,7 +539,7 @@ export default function PlannerResultPage() {
                   <>
                     <div className="result-actions result-state-card result-state-compact no-print">
                       <div className="generation-state">
-                        <Sparkles size={18} aria-hidden="true" />
+                        {status === "error" ? <Rosie mood="sad" /> : <Sparkles size={18} aria-hidden="true" />}
                         {status === "loading" ? <span>Designing your garden…</span> : null}
                         {status === "error" ? <span className="ai-error">{apiError}</span> : null}
                       </div>
@@ -588,6 +592,7 @@ export default function PlannerResultPage() {
               </>
             ) : (
               <div className="empty-state result-state-card result-state-compact">
+                <Rosie mood="surprised" size={64} />
                 <p>No planner inputs were found.</p>
                 <a href="/planner" className="btn">Open Planner</a>
                 <button type="button" className="btn secondary-action" onClick={loadStarterPlan}>
