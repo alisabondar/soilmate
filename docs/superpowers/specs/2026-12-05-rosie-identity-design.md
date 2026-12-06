@@ -22,7 +22,7 @@ FloraScape became SoilMate: "your ultimate guide to building your dream outdoor 
 
 ## Non-goals
 
-- No animation, no Rosie in onboarding or empty states yet.
+- No animation, and no Rosie in onboarding yet.
 - No re-recorded demo video (Alisa does that).
 - No palette or font change: the app stays cream, forest green, brick red, Jersey 15.
 
@@ -39,7 +39,7 @@ FloraScape became SoilMate: "your ultimate guide to building your dream outdoor 
 
 ## Approaches considered
 
-1. **Static SVG files exported once from the generator** (chosen). A small script (`scripts/sprites/rosie.mjs`) holds the shape-based generator from the mockup and writes `public/rosie/<mood>.svg`; the app ships plain files. Easy to tweak a pixel and re-export; nothing runs in the browser.
+1. **Static SVG files exported once from the generator** (chosen). `lib/rosie.ts` holds the shape-based generator from the mockup and `scripts/sprites/export-rosie.ts` and writes `public/rosie/<mood>.svg`; the app ships plain files. Easy to tweak a pixel and re-export; nothing runs in the browser.
 2. A React component that draws Rosie at runtime. More code shipped for no visible gain.
 3. Hand-edited PNG sprite sheet. Harder to change, and PNGs scaled by the browser can blur.
 
