@@ -1,8 +1,10 @@
 "use client";
 
-import { MessageCircle, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { recordProgress } from "./progress/store";
+import { Rosie } from "./Rosie";
+import { moodForMessage } from "../../lib/chat/mood";
 import { answerFromPlan } from "../../lib/chat/plan-answers";
 import { CHAT_MESSAGE_MAX_LENGTH } from "../../lib/chat/prompt";
 import type { ChatMessage, ClimateContext, GardenPlan, SwapSuggestion } from "../../lib/types";
@@ -88,6 +90,8 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
           role: "assistant",
           text: data.reply || data.error || "Something went wrong. Please try again.",
           source: answered ? "ai" : "notice",
+          // 404: the helper is switched off on this server, so Rosie is asleep rather than sad.
+          ...(response.status === 404 ? { mood: "sleepy" as const } : {}),
           suggestions: Array.isArray(data.suggestions) ? (data.suggestions as SwapSuggestion[]) : [],
         },
       ]);
@@ -141,9 +145,12 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
           messages.map((message) => (
             <div className={`garden-chat-message ${message.role}`} key={message.id}>
               {message.role === "assistant" ? (
-                <span className={`garden-chat-source ${message.source}`}>
-                  {message.source === "plan" ? "From your plan" : message.source === "ai" ? "Garden helper" : "Notice"}
-                </span>
+                <>
+                  <Rosie mood={moodForMessage({ source: message.source ?? "notice", mood: message.mood })} />
+                  <span className={`garden-chat-source ${message.source}`}>
+                    {message.source === "plan" ? "From your plan" : message.source === "ai" ? "Rosie" : "Notice"}
+                  </span>
+                </>
               ) : null}
               <p>{message.text}</p>
               {message.suggestions?.length ? (
@@ -171,7 +178,7 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
           ))
         ) : (
           <div className="garden-chat-empty">
-            <MessageCircle size={20} aria-hidden="true" />
+            <Rosie mood="hello" size={64} />
             <div>
               <p>Try asking:</p>
               <div className="garden-chat-examples">
@@ -184,7 +191,12 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
             </div>
           </div>
         )}
-        {pending ? <p className="garden-chat-pending">Thinking…</p> : null}
+        {pending ? (
+          <p className="garden-chat-pending">
+            <Rosie mood="thinking" />
+            Thinking…
+          </p>
+        ) : null}
       </div>
 
       <form

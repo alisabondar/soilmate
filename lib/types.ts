@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { chatResponse, gardenPlanResponse } from "./schemas/responses";
+import type { RosieMood } from "./rosie";
 
 // ---------- Planner input ----------
 
@@ -213,6 +214,8 @@ export interface ChatMessage {
   role: "user" | "assistant";
   text: string;
   source?: "plan" | "ai" | "notice";
+  /** Rosie's face beside an assistant message when its source alone doesn't say it (see lib/chat/mood.ts). */
+  mood?: RosieMood;
   suggestions?: SwapSuggestion[];
 }
 

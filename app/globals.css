@@ -1692,6 +1692,22 @@ a {
   color: #243328;
 }
 
+/* Rosie sits at the left of each helper message, beside its label, text and swap buttons. */
+.planner-result-page .garden-chat-message.assistant {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 0.6rem;
+  align-items: start;
+}
+
+.planner-result-page .garden-chat-message.assistant > .rosie {
+  grid-row: 1 / span 3;
+}
+
+.planner-result-page .garden-chat-message.assistant > :not(.rosie) {
+  grid-column: 2;
+}
+
 .planner-result-page .garden-chat-source {
   display: block;
   margin-bottom: 0.2rem;
@@ -1733,6 +1749,7 @@ a {
 
 .planner-result-page .garden-chat-empty {
   display: flex;
+  align-items: flex-start;
   gap: 0.6rem;
   color: #4b5a45;
   font-size: 0.9rem;
@@ -1743,6 +1760,9 @@ a {
 }
 
 .planner-result-page .garden-chat-pending {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
   font-size: 0.85rem;
   color: #5c6b55;
