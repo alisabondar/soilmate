@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { parseAlbums, removeAlbum, upsertAlbum } from "../../../lib/saved-albums";
+import { hasAlbum, parseAlbums, removeAlbum, upsertAlbum } from "../../../lib/saved-albums";
 import type { SavedAlbum } from "../../../lib/saved-albums";
 import { PLANNER_RESULT_KEY, writeSessionJson } from "../../../lib/session-storage";
 import type { StoredPlannerResult } from "../../../lib/types";
@@ -26,11 +26,18 @@ function storeAlbums(albums: SavedAlbum[]) {
   window.dispatchEvent(new Event(ALBUMS_EVENT));
 }
 
-/** Saves (or updates) this plan on the device. Called whenever the results page stores it. */
-export function saveAlbum(result: StoredPlannerResult) {
-  if (result.plan) {
-    storeAlbums(upsertAlbum(loadAlbums(), result));
+/**
+ * Saves (or updates) this plan on the device. Called whenever the results page stores it.
+ * Says whether the album is new ("created") or was already saved ("updated"); null without a plan.
+ */
+export function saveAlbum(result: StoredPlannerResult): "created" | "updated" | null {
+  if (!result.plan) {
+    return null;
   }
+  const albums = loadAlbums();
+  const outcome = hasAlbum(albums, result) ? "updated" : "created";
+  storeAlbums(upsertAlbum(albums, result));
+  return outcome;
 }
 
 export function deleteAlbum(id: string) {

@@ -21,6 +21,18 @@
 }
 .result-state-kicker { margin: 0; color: var(--al-red); font-size: 0.9rem; }
 .result-state-rosie { display: block; margin: 12px auto 0; }
+/* One-time note above a plan the first time it lands in the albums. */
+.planner-result-page .album-saved {
+  width: fit-content;
+  margin: 0 0 14px;
+  padding: 4px 14px 4px 8px;
+  background: var(--al-page);
+  color: var(--al-ink);
+  border: 3px solid var(--al-ink);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
 .planner-loading-page .result-state-title {
   font-family: var(--font-display);
   font-weight: 400;

@@ -135,9 +135,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Saved plans on this device (the shelf renders nothing until there's one), plus backup/restore. */}
+        {/* Saved plans on this device (an empty shelf says where they'll go), plus backup/restore. */}
         <div className="container home-albums" id="albums">
-          <AlbumShelf />
+          <AlbumShelf showEmpty />
           <BackupBar />
         </div>
 

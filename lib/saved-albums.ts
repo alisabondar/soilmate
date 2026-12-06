@@ -25,6 +25,12 @@ export function albumTitle(result: StoredPlannerResult): string {
   return [input?.zipCode, areas, kinds ? `${kinds} plant${kinds === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ") || "Garden album";
 }
 
+/** True when this plan already has an album on the device. */
+export function hasAlbum(albums: readonly SavedAlbum[], result: StoredPlannerResult): boolean {
+  const id = albumId(result);
+  return albums.some((album) => album.id === id);
+}
+
 /** Adds or updates the album for this plan (it moves to the front), keeping at most 12. */
 export function upsertAlbum(albums: readonly SavedAlbum[], result: StoredPlannerResult, now = new Date()): SavedAlbum[] {
   if (!result.plan) {

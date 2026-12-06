@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createFallbackGardenPlan } from "./garden-plan";
-import { albumTitle, MAX_SAVED_ALBUMS, parseAlbums, removeAlbum, upsertAlbum } from "./saved-albums";
+import { albumTitle, hasAlbum, MAX_SAVED_ALBUMS, parseAlbums, removeAlbum, upsertAlbum } from "./saved-albums";
 import type { StoredPlannerResult } from "./types";
 
 const plannerInput = {
@@ -41,6 +41,12 @@ describe("saved albums", () => {
   test("plans without a plan body are not saved, and albums can be removed", () => {
     expect(upsertAlbum([], { generatedAt: "x", plan: null })).toEqual([]);
     expect(removeAlbum(upsertAlbum([], result("a")), "a")).toEqual([]);
+  });
+
+  test("knows whether a plan is already saved", () => {
+    expect(hasAlbum([], result("a"))).toBe(false);
+    expect(hasAlbum(upsertAlbum([], result("a")), result("a"))).toBe(true);
+    expect(hasAlbum(upsertAlbum([], result("a")), result("b"))).toBe(false);
   });
 
   test("parsing drops malformed entries", () => {

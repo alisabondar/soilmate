@@ -195,3 +195,23 @@ test("Rosie says oops in the planner until the answers are fixed", async ({ page
   await page.getByLabel("ZIP Code *").fill("80205");
   await expect(oops).toHaveCount(0);
 });
+
+test("Rosie minds the empty album shelf and notes the first save", async ({ page }) => {
+  await page.goto("/");
+  const empty = page.locator("section.album-shelf-empty");
+  await expect(empty).toContainText("No albums yet. Every garden you plan is saved here on this device.");
+  await expect(empty.locator('img[src="/rosie/curious.svg"]')).toBeVisible();
+
+  await planGarden(page);
+  const saved = page.locator("p.album-saved");
+  await expect(saved).toHaveText("Saved to your albums on this device.");
+  await expect(saved.locator('img[src="/rosie/love.svg"]')).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator("#album-headline")).toBeVisible();
+  await expect(saved).toHaveCount(0);
+
+  await page.goto("/");
+  await expect(page.locator(".album-shelf-item")).toHaveCount(1);
+  await expect(empty).toHaveCount(0);
+});

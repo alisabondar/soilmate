@@ -273,10 +273,10 @@ function planSourceLabel(result: StoredPlannerResult | null): { kind: "starter" 
   return { kind: "ai", label: `AI plan · ${provider.charAt(0).toUpperCase()}${provider.slice(1)}` };
 }
 
-/** Keeps the plan in this tab and saves it to the device's albums. */
+/** Keeps the plan in this tab and saves it to the device's albums ("created" the first time). */
 function persistResult(result: StoredPlannerResult) {
   writeSessionJson(PLANNER_RESULT_KEY, result);
-  saveAlbum(result);
+  return saveAlbum(result);
 }
 
 // Matches the ids the planting guide gives its cards (see normalizeGuide / guideEntryFromFacts).
@@ -290,6 +290,8 @@ export default function PlannerResultPage() {
   const [progress, setProgress] = useState<PlanProgressEvent | null>(null);
   const [apiError, setApiError] = useState("");
   const [hydrated, setHydrated] = useState(false);
+  // "Saved to your albums" shows once, when a plan first lands in the albums; reopening one stays quiet.
+  const [savedNote, setSavedNote] = useState(false);
 
   useEffect(() => {
     setResult(readStoredResult());
@@ -332,7 +334,7 @@ export default function PlannerResultPage() {
           chat: [],
           aiGeneratedAt: new Date().toISOString(),
         };
-        persistResult(nextResult);
+        if (persistResult(nextResult) === "created") setSavedNote(true);
         setResult(nextResult);
         setStatus("success");
       } catch (error) {
@@ -359,7 +361,7 @@ export default function PlannerResultPage() {
       chat: [],
       aiGeneratedAt: new Date().toISOString(),
     };
-    persistResult(nextResult);
+    if (persistResult(nextResult) === "created") setSavedNote(true);
     setResult(nextResult);
     setStatus("success");
   }
@@ -459,8 +461,8 @@ export default function PlannerResultPage() {
 
   // Every plan is saved to this device's albums (also covers plans opened from an older session).
   useEffect(() => {
-    if (result?.plan) {
-      saveAlbum(result);
+    if (result?.plan && saveAlbum(result) === "created") {
+      setSavedNote(true);
     }
   }, [result]);
   const editHref = result?.plannerInput
@@ -499,6 +501,12 @@ export default function PlannerResultPage() {
       <main className={plan ? "look-root look-album" : undefined}>
         {plan && result ? (
           <div className="container look-dashboard-container">
+            {savedNote ? (
+              <p className="album-saved rosie-note no-print">
+                <Rosie mood="love" />
+                Saved to your albums on this device.
+              </p>
+            ) : null}
             <AlbumDashboard
               plan={plan}
               climate={result.climate || null}
