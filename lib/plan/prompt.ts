@@ -86,6 +86,7 @@ Rules:
 - Return plant recommendations in layout.plants only. The server owns all bed dimensions, coordinates, and drawing geometry.
 - Assign every plant group to one of the exact growing-area IDs.
 - Choose realistic plants for the ZIP, current date, selected categories, light, dimensions, and preferences.
+- Match the gardener's experience (planner input "experience"). "first": their first garden ever; choose only forgiving, easy-care plants, about 3 kinds in all, and keep tips simple. "some": they have grown a few things; 4 to 5 kinds, mostly easy with one or two that take more care. "big": an experienced gardener going bigger this year; 6 or more kinds, and trickier or longer-season crops are welcome.
 - Treat the free-form preferences as strong intent, not decorative context. Identify words or phrases that name specific plants, crops, cultivars, or plant uses and interpret the nearby language around each one (for example enthusiasm, avoidance, intended use, or a request for help).
 - When the gardener names a specific plant, include it when it fits the submitted space and conditions. If it does not fit, give a concise reason or safer alternative in tips.preferenceHelp instead of silently ignoring it.
 - Detect help-seeking language such as past failure, uncertainty, poor results, or an explicit request for advice. Add targeted, plant-specific prevention and troubleshooting to tips.preferenceHelp for every plant connected to that request. Keep this behavior generic; do not assume any particular plant names.

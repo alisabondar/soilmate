@@ -1,4 +1,4 @@
-import type { ClimateContext, GardenPlan, Layout, Plant, PlannerInput } from "../../../lib/types";
+import type { AmountsMode, ClimateContext, GardenPlan, Layout, Plant, PlannerInput } from "../../../lib/types";
 
 /**
  * What the Collector's Album dashboard receives. It replaces the top of the results page
@@ -8,6 +8,11 @@ export interface LookDashboardProps {
   plan: GardenPlan;
   climate: ClimateContext | null;
   plannerInput: PlannerInput | undefined;
+  /** Starter (household-sized) or Ambitious (beds planted full) amounts, and how to switch. */
+  amounts?: AmountsMode;
+  onAmountsChange?: (amounts: AmountsMode) => void;
+  /** For "recommend the best setup" plans: the setup chosen, e.g. "Raised beds". */
+  recommendedSetup?: string;
   /** "AI plan · Gemini", "Starter plan", or "Saved result". */
   sourceLabel: string;
   /** Shown when the plan fell back to the starter plan, etc. */
@@ -24,4 +29,6 @@ export interface LookDashboardProps {
   onLayoutChange: (layout: Layout) => void;
   /** Scrolls to the plant's planting-guide card. */
   onOpenGuide: (plant: Plant) => void;
+  /** True the first time this plan lands in the albums (and the browser stored it): show the saved note. */
+  savedNote: boolean;
 }

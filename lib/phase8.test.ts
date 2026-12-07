@@ -6,6 +6,7 @@ import type { GardenPlan, Layout, PlannerFormErrors, PlannerFormValues } from ".
 
 const blankForm: PlannerFormValues = {
   zipCode: "",
+  experience: "first",
   gardenType: "",
   preferences: "",
   plantTypes: [],
@@ -38,6 +39,7 @@ describe("per-step validation", () => {
 describe("zone swap", () => {
   const input = {
     zipCode: "80205",
+    experience: "some",
     gardenType: "raised_beds",
     gardenTypeLabel: "Raised beds",
     plantTypes: ["vegetables", "herbs", "flowers"],

@@ -12,6 +12,9 @@ import type {
   PlanStreamEvent,
 } from "../types";
 import { GARDEN_PLAN_RESPONSE_SCHEMA } from "./schema";
+import { AI_OFF_WARNING } from "./warnings";
+
+export { AI_OFF_WARNING };
 
 export const STARTER_MODEL = "fallback-example";
 
@@ -67,7 +70,7 @@ export async function createPlanResponse({
 
   if (!providers.length) {
     emit({ type: "generating", provider: "starter-plan" });
-    return starterPlan("Custom planning is off, so this is a starter plan.");
+    return starterPlan(AI_OFF_WARNING);
   }
 
   if (!allowAi()) {

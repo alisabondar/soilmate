@@ -103,6 +103,7 @@ export function normalizePlannerInput(rawInput: unknown): PlannerInput | null {
       : [],
     selectedPlants,
     preferences: cleanText(raw.preferences).slice(0, PREFERENCES_MAX_LENGTH),
+    experience: raw.experience === "some" || raw.experience === "big" ? raw.experience : "first",
     inGround: null,
     units: [],
   };

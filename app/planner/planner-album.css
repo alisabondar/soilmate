@@ -73,7 +73,6 @@
 
 /* ---- Fields ---- */
 .planner-album .field { font-weight: 600; color: var(--al-ink); }
-.planner-album .field-help { color: var(--al-muted); }
 .planner-album .conditional-fieldset,
 .planner-album .plant-fieldset { border: 0; padding: 0; margin: 0 0 1.2rem; min-width: 0; }
 .planner-album .conditional-fieldset legend,
@@ -301,3 +300,18 @@
   .planner-album .pa-plant-card .ui-checkbox-row { gap: 0.3rem; }
   .planner-album .pa-plant-card .ui-checkbox-label { font-size: 0.85rem; min-width: 0; }
 }
+
+/* Step 1: how big to go. Three cards; the chosen one gets the gold rim. */
+.planner-album .experience-fieldset { border: 0; padding: 0; margin: 1.2rem 0 0; }
+.planner-album .experience-fieldset legend { font-weight: 700; margin-bottom: 0.5rem; }
+.planner-album .experience-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.planner-album .experience-option {
+  position: relative; display: grid; gap: 2px; padding: 0.7rem 0.9rem; cursor: pointer;
+  background: #fffdf5; border: 3px solid var(--al-ink); border-radius: 10px; box-shadow: 0 3px 0 var(--al-rule);
+}
+.planner-album .experience-option input { position: absolute; opacity: 0; pointer-events: none; }
+.planner-album .experience-option b { font-family: var(--font-body); font-weight: 400; font-size: 1.05rem; color: var(--al-green); }
+.planner-album .experience-option span { font-size: 0.85rem; color: #5d5142; }
+.planner-album .experience-option.is-checked { background: #fff4d6; box-shadow: inset 0 0 0 3px var(--al-gold), 0 3px 0 var(--al-rule); }
+.planner-album .experience-option:has(input:focus-visible) { outline: 3px solid var(--al-green); outline-offset: 2px; }
+@media (max-width: 640px) { .planner-album .experience-options { grid-template-columns: minmax(0, 1fr); } }

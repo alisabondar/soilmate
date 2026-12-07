@@ -52,26 +52,9 @@
 }
 
 /* ---------- Pixel garden plot ---------- */
-.pixel-plot {
-  width: 100%;
-  overflow-x: auto;
-  font-variant-ligatures: none;
-}
 
-.pixel-plot-ground {
-  position: relative;
-  margin: 0 auto;
-  /* Grass tiles: two greens in a checker, one tile per foot. */
-  background-color: #7cb85a;
-  background-image:
-    linear-gradient(45deg, #6eaa4e 25%, transparent 25%, transparent 75%, #6eaa4e 75%),
-    linear-gradient(45deg, #6eaa4e 25%, transparent 25%, transparent 75%, #6eaa4e 75%);
-  background-size: var(--tile) var(--tile);
-  background-position: 0 0, calc(var(--tile) / 2) calc(var(--tile) / 2);
-  border: 4px solid #2b1d14;
-  box-shadow: inset 0 0 0 3px #a5d67d;
-  image-rendering: pixelated;
-}
+
+
 
 .pixel-bed {
   position: absolute;
@@ -99,30 +82,11 @@
   z-index: 2;
 }
 
-.pixel-zone {
-  position: absolute;
-  display: block;
-  padding: 0;
-  border: 0;
-  outline: 2px dashed transparent;
-  outline-offset: -2px;
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-  /* Plants stand up out of their spots, so tall ones may rise past the zone's top edge. */
-  overflow: visible;
-}
 
-.pixel-zone:hover,
-.pixel-zone:focus-visible {
-  outline-color: #ffe27a;
-  background: rgba(255, 226, 122, 0.12);
-}
 
-.pixel-zone.selected {
-  outline: 2px solid #ffe27a;
-  background: rgba(255, 226, 122, 0.2);
-}
+
+
+
 
 /* One disc per plant, as wide as its spacing: the room that plant gets. */
 .pixel-footprints {
@@ -155,54 +119,19 @@
   filter: drop-shadow(0 0 0 #fff4d6) drop-shadow(1px 0 0 #fff4d6) drop-shadow(-1px 0 0 #fff4d6) drop-shadow(0 1px 0 #fff4d6) drop-shadow(0 -1px 0 #fff4d6);
 }
 
-.pixel-zone-tag {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: 2px;
-  transform: translateX(-50%);
-  max-width: calc(100% - 4px);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 1px 6px;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  color: #2b1d14;
-  background: #fff4d6;
-  border: 2px solid #2b1d14;
-  box-shadow: 2px 2px 0 #b83c5a;
-  pointer-events: none;
-}
 
-.pixel-zone.drag-source {
-  outline: 2px dashed #fff4d6;
-  opacity: 0.75;
-}
 
-.pixel-zone.drop-target {
-  outline: 3px solid #ffe27a;
-  background: rgba(255, 226, 122, 0.3);
-}
+
+
+
 
 /* One line between neighboring sections of a bed. */
-.pixel-zone-divider {
-  position: absolute;
-  background: #3d2312;
-  pointer-events: none;
-}
+
 
 /* Static plots (samples) have no inner highlight rim and no zone hover. */
-.pixel-plot.static .pixel-plot-ground {
-  box-shadow: none;
-}
 
-.pixel-zone.static,
-.pixel-zone.static:hover {
-  cursor: default;
-  outline-color: transparent;
-  background: transparent;
-}
+
+
 
 /* Dimension line between two plants, labeled with their spacing. */
 .pixel-spacing {
@@ -245,17 +174,59 @@
   flex: none;
 }
 
-/* A one-line note or heading with Rosie in front of the text. */
-.rosie-note {
+/* ---------- Rosie says: Rosie with a speech bubble ---------- */
+.rosie-says {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 10px 0 14px;
 }
+.rosie-says .rosie { flex: none; }
 
-/* The header Rosie is 2x (64 px); on narrow phones she drops to 1x, never anything between. */
-@media (max-width: 480px) {
-  .logo .rosie {
-    width: 32px;
-    height: 32px;
-  }
+/* Rosie hovers: a slow bob of a few pixels, so she feels alive without pulling focus. */
+.rosie-float {
+  animation: rosie-float 2.8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes rosie-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rosie-float { animation: none; }
+}
+.rosie-bubble {
+  position: relative;
+  margin: 0 0 18px;
+  max-width: 48ch;
+  padding: 10px 14px;
+  background: #fffdf5;
+  color: var(--al-ink, #2b2118);
+  border: 3px solid var(--al-ink, #2b2118);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--al-ink, #2b2118);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+/* The tail points down-left at Rosie: an outlined triangle, then the fill on top. */
+.rosie-bubble::before,
+.rosie-bubble::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+.rosie-bubble::before {
+  left: -15px;
+  bottom: 6px;
+  border-width: 10px 15px 0 0;
+  border-color: transparent var(--al-ink, #2b2118) transparent transparent;
+}
+.rosie-bubble::after {
+  left: -9px;
+  bottom: 9px;
+  border-width: 6px 9px 0 0;
+  border-color: transparent #fffdf5 transparent transparent;
 }

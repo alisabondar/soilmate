@@ -1,12 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Download, Upload } from "lucide-react";
-import { backupFileName, createBackup, isBackupKey, parseBackup } from "../../../lib/backup";
-import type { AwardResult } from "../../../lib/progress";
-import { loadProgress, PROGRESS_EVENT } from "../progress/store";
-import { Rosie } from "../Rosie";
-import { ALBUMS_EVENT } from "./store";
+import { useState } from "react";
+import { Download } from "lucide-react";
+import { backupFileName, createBackup, isBackupKey } from "../../../lib/backup";
 import "./albums.css";
 
 function savedKeys(): string[] {
@@ -18,84 +14,38 @@ function savedKeys(): string[] {
   return keys;
 }
 
-/** Download everything saved on this device to a file, or load it back (e.g. on a new phone). */
-export default function BackupBar() {
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [status, setStatus] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
-
-  function download() {
-    const entries: Record<string, string> = {};
-    for (const key of savedKeys()) {
-      entries[key] = window.localStorage.getItem(key) ?? "null";
-    }
-    const backup = createBackup(entries);
-    if (!Object.keys(backup.data).length) {
-      setStatus({ tone: "error", text: "Nothing is saved on this device yet. Plan a garden first." });
-      return;
-    }
-    const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = backupFileName();
-    link.click();
-    URL.revokeObjectURL(url);
-    setStatus({ tone: "ok", text: "Backup downloaded. Open it here on any device to bring your albums along." });
+/** Downloads everything saved on this device to a backup file; false when nothing is saved yet. */
+export function downloadBackup(): boolean {
+  const entries: Record<string, string> = {};
+  for (const key of savedKeys()) {
+    entries[key] = window.localStorage.getItem(key) ?? "null";
   }
-
-  async function restore(file: File) {
-    const parsed = parseBackup(await file.text());
-    if (!parsed.ok) {
-      setStatus({ tone: "error", text: parsed.error });
-      return;
-    }
-    const existing = savedKeys();
-    if (
-      existing.length &&
-      !window.confirm("Restoring replaces the albums, levels, and stamps saved on this device with the ones in the backup. Continue?")
-    ) {
-      return;
-    }
-    try {
-      existing.forEach((key) => window.localStorage.removeItem(key));
-      Object.entries(parsed.entries).forEach(([key, value]) => window.localStorage.setItem(key, value));
-    } catch {
-      setStatus({ tone: "error", text: "This browser wouldn't save the backup (storage may be full or turned off)." });
-      return;
-    }
-    window.dispatchEvent(new Event(ALBUMS_EVENT));
-    // Refresh the level badge with the restored progress. No XP was earned, so no toast.
-    const restored: AwardResult = { state: loadProgress(), xpGained: 0, leveledUp: false, newBadges: [] };
-    window.dispatchEvent(new CustomEvent<AwardResult>(PROGRESS_EVENT, { detail: restored }));
-    setStatus({ tone: "ok", text: "Backup restored. Your albums and levels are back." });
+  const backup = createBackup(entries);
+  if (!Object.keys(backup.data).length) {
+    return false;
   }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = backupFileName();
+  link.click();
+  URL.revokeObjectURL(url);
+  return true;
+}
 
+/** "Download backup": everything saved on this device, as one file. */
+export default function DownloadBackupButton() {
+  const [note, setNote] = useState("");
   return (
-    <div className="backup-bar no-print">
-      <p>Albums and levels live in this browser only. Keep a backup or move them to another device.</p>
-      <div className="backup-bar-actions">
-        <button type="button" onClick={download}>
-          <Download size={16} aria-hidden="true" /> Download backup
-        </button>
-        <button type="button" onClick={() => fileInput.current?.click()}>
-          <Upload size={16} aria-hidden="true" /> Restore from file
-        </button>
-        <input
-          ref={fileInput}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          aria-label="Backup file to restore"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = "";
-            if (file) void restore(file);
-          }}
-        />
-      </div>
-      <p className={`backup-bar-status rosie-note ${status?.tone ?? ""}`} role="status">
-        {status ? <Rosie mood={status.tone === "ok" ? "relieved" : "sad"} /> : null}
-        {status?.text}
-      </p>
-    </div>
+    <span className="backup-download no-print">
+      <button
+        type="button"
+        onClick={() => setNote(downloadBackup() ? "" : "Nothing saved yet.")}
+        title="Albums live in this browser only. Keep a copy, or move them to another device."
+      >
+        <Download size={16} aria-hidden="true" /> Download backup
+      </button>
+      {note ? <span role="status">{note}</span> : null}
+    </span>
   );
 }

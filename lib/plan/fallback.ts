@@ -18,7 +18,9 @@ export function fallbackPlantNames(selectedPlants: string[]): string[] {
 
 export function fallbackPlants(input: PlannerInput, beds: Bed[]): Plant[] {
   const names = fallbackPlantNames(input.selectedPlants);
-  const source = names.length ? names : ["Marigold", "Basil", "Leaf Lettuce"];
+  // A first garden stays small: three kinds at most.
+  const limit = (input.experience ?? "first") === "first" ? 3 : 10;
+  const source = (names.length ? names : ["Marigold", "Basil", "Leaf Lettuce"]).slice(0, limit);
   return source.map((name, index) => ({
     id: `plant-${index + 1}`,
     name,

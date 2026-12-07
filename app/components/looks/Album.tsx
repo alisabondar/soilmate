@@ -7,11 +7,11 @@ import { groupGuideByTiming, slugify, startingAmountLabel } from "../../../lib/g
 import { frostTonight } from "../../../lib/climate";
 import { findPlantFacts } from "../../../lib/plant-facts";
 import type { Plant, PlantSunNeeds } from "../../../lib/types";
+import { downloadBackup } from "../albums/BackupBar";
 import BedEditor from "../BedEditor";
 import GardenerPanel from "../progress/GardenerPanel";
 import { recordProgress } from "../progress/store";
 import PixelSprite from "../PixelSprite";
-import { Rosie } from "../Rosie";
 import type { LookDashboardProps } from "./types";
 import "./album.css";
 
@@ -91,13 +91,27 @@ function buildCards(plants: Plant[]): AlbumCard[] {
 const LEVEL_TITLES: Record<string, string> = {
   now: "Plant now",
   next_month: "Next month",
-  next_season: "Later",
+  next_season: "Plant later",
 };
+
+/** The card's stats already show days to harvest, so the guide drops its "Ready in about N days." */
+function withoutReadyIn(text: string): string {
+  return text.replace(/\s*Ready in about \d+ days\.?/i, "").trim();
+}
+
+/** A stage's title: the shared timing ("Plant this spring") when every plant in it agrees, else the generic one. */
+function levelTitle(key: string, items: { timingLabel?: string }[]): string {
+  const labels = new Set(items.map((item) => item.timingLabel?.trim()).filter(Boolean));
+  if (key === "next_season" && labels.size === 1) return [...labels][0] as string;
+  return LEVEL_TITLES[key] ?? key;
+}
 
 export default function AlbumDashboard({
   plan,
   climate,
-  sourceLabel,
+  recommendedSetup,
+  amounts,
+  onAmountsChange,
   warning,
   inputSummary,
   editHref,
@@ -109,6 +123,7 @@ export default function AlbumDashboard({
   onSwapPlant,
   onSwapZones,
   onLayoutChange,
+  savedNote,
 }: LookDashboardProps) {
   const cards = useMemo(() => buildCards(plan.layout.plants), [plan.layout.plants]);
   const storageKey = useMemo(
@@ -215,16 +230,45 @@ export default function AlbumDashboard({
         ) : null}
         <button type="button" className="album-btn" onClick={onCalendar}>Add to calendar</button>
         <button type="button" className="album-btn" onClick={onPrint}>Print</button>
+        <button type="button" className="album-btn" onClick={() => downloadBackup()}>Download backup</button>
         <a className="album-btn album-btn-ghost" href={editHref}>Edit inputs</a>
       </div>
 
       {/* 1. The spread: what this plan is (top) and the garden itself, full width, below it. */}
       <div className="album-binder album-binder-stacked">
         <div className="album-page album-page-left">
-          <p className="album-source px">{sourceLabel}</p>
-          <h1 id="album-headline" className="album-headline"><Rosie mood="happy" size={64} className="no-print" />{headline}</h1>
-          {plan.summary ? <p className="album-lead">{plan.summary}</p> : null}
-          {inputSummary ? <p className="album-inputs">{inputSummary}</p> : null}
+          <h1 id="album-headline" className="album-headline">{headline}</h1>
+          {savedNote ? (
+            <p className="album-saved no-print">
+              Saved to your albums. They live in this browser only, so download a backup to keep them safe.
+              <button type="button" className="album-btn" onClick={() => downloadBackup()}>Download backup</button>
+            </p>
+          ) : null}
+          {inputSummary ? (
+            <p className="album-inputs">
+              {inputSummary}
+              {recommendedSetup ? <> · <strong>Best fit: {recommendedSetup}</strong></> : null}
+            </p>
+          ) : null}
+          {amounts && onAmountsChange ? (
+            <div className="album-amounts no-print" role="radiogroup" aria-label="How many plants">
+              {(["starter", "ambitious"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  role="radio"
+                  aria-checked={amounts === mode}
+                  className={amounts === mode ? "is-on" : undefined}
+                  onClick={() => onAmountsChange(mode)}
+                  title={mode === "starter" ? "A manageable first planting" : "Every bed planted full"}
+                >
+                  {mode === "starter" ? "Starter" : "Ambitious"}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {/* Starter plans all share one generic summary, so only an AI plan's own summary is shown. */}
+          {plan.summary && !warning ? <p className="album-lead">{plan.summary}</p> : null}
           {warning ? <p className="album-warning" role="note">{warning}</p> : null}
           {climate ? (
             <dl className="album-turf-chips" aria-label="Home turf">
@@ -239,10 +283,7 @@ export default function AlbumDashboard({
             </dl>
           ) : null}
           {frostTonight(climate?.forecast) ? (
-            <p className="album-frost rosie-note">
-              <Rosie mood="worried" className="no-print" />
-              Frost is in the forecast. Cover tender plants tonight.
-            </p>
+            <p className="album-frost">Frost is in the forecast. Cover tender plants tonight.</p>
           ) : null}
         </div>
 
@@ -298,7 +339,7 @@ export default function AlbumDashboard({
                 {guide ? (
                   <details className="album-guide" id={`guide-${slugify(card.name)}`}>
                     <summary>Planting guide</summary>
-                    <p>{guide.timingDetails}</p>
+                    <p>{withoutReadyIn(guide.timingDetails)}</p>
                     <dl>
                       <dt>Sow</dt>
                       <dd>{guide.sowingAmount || `Sow a few extra; thin to ${card.quantity}.`}</dd>
@@ -344,7 +385,7 @@ export default function AlbumDashboard({
                   <span className="album-level-num px" aria-hidden="true">{index + 1}</span>
                   <div>
                     <h3>
-                      <span className="px">Stage {index + 1}:</span> {LEVEL_TITLES[level.key] ?? level.title}
+                      <span className="px">Stage {index + 1}:</span> {levelTitle(level.key, level.items)}
                     </h3>
                     <ul className="album-quests">
                       {level.items.map((item) => {
@@ -366,10 +407,7 @@ export default function AlbumDashboard({
               ))}
             </ol>
           ) : (
-            <p className="rosie-note">
-              <Rosie mood="sleepy" className="no-print" />
-              No planting windows yet.
-            </p>
+            <p>No planting windows yet.</p>
           )}
         </section>
 

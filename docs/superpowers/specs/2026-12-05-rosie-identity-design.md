@@ -85,3 +85,10 @@ File names, alt text ("Rosie the radish"), exact header spacing, and small pixel
 ## Done when
 
 The favicon, header and chat show Rosie on soilmate.dev; the link preview shows SoilMate with Rosie; typecheck, lint, unit and e2e tests pass; Alisa has seen it live.
+
+## Revisions (2026-12-07, Alisa's review)
+
+- **Fewer Rosies.** The header logo is the plain "SoilMate" wordmark; the favicon stays the 16 px Rosie. Rosie appears in three places only: peeking over the example garden on the home page, the planner (a speech bubble per step, the thinking Rosie while generating), and the garden chat. She introduces herself once, in planner step 1.
+- **Speech bubbles replace small descriptions.** `RosieSays` (Rosie at 64 px, floating gently, with a bubble) carries the planner's step copy; the old field descriptions are gone.
+- **Home page.** The cover is a book cover: the headline "Collect a garden that fits your space and climate." in cream, no plate, no second wordmark. Albums moved to their own page (`/albums`), with "Download backup" in its heading row; restoring from a file was removed.
+- **Brand colour.** Rosie's pink (#b83c5a) replaced brick red site-wide.

@@ -43,10 +43,9 @@
 
 .album-shelf-open {
   display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 10px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 3px;
+  align-items: start;
   text-align: left;
   border: 0;
   background: transparent;
@@ -57,11 +56,13 @@
 }
 
 .album-shelf-art {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  height: 64px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
   border: 2px solid var(--al-ink);
   border-radius: 6px;
   background: linear-gradient(#dcebd5 0 68%, #7a4a2a 68%);
@@ -139,3 +140,16 @@
 .backup-bar-status { flex-basis: 100%; min-height: 1.2em; }
 .backup-bar-status.ok { color: #cfe8c0; }
 .backup-bar-status.error { color: #ffc9b8; }
+
+/* Heading row: title on the left, "Download backup" on the far right. */
+.album-shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; flex-basis: 100%; }
+.backup-download { display: inline-flex; align-items: center; gap: 8px; color: #5d5142; font-size: 0.9rem; }
+.backup-download button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; cursor: pointer;
+  border: 2px solid var(--al-ink); border-radius: 20px; background: var(--al-paper); color: var(--al-ink);
+  font-family: var(--font-body); font-size: 0.95rem;
+}
+.backup-download button:hover { background: var(--al-gold); }
+.backup-download button:focus-visible { outline: 3px solid var(--al-gold); outline-offset: 2px; }
+.album-shelf-meta { font-size: 0.85rem; color: var(--al-ink); }
+.album-shelf-kinds { font-size: 0.8rem; color: var(--al-green); }

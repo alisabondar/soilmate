@@ -4,6 +4,8 @@ import { createFallbackGardenPlan, normalizeGardenPlan } from "./garden-plan";
 
 const input = {
   zipCode: "80123",
+  // Not a first garden, so the fallback plan keeps every category's plants.
+  experience: "some",
   gardenType: "raised_beds",
   plantTypes: ["vegetables", "herbs", "flowers", "medicinal", "easy_care"],
   selectedPlants: ["Vegetables", "Herbs", "Flowers", "Medicinal Plants", "Easy-Care Plants"],

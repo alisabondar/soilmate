@@ -5,13 +5,14 @@ import { CalendarRange, LayoutGrid } from "lucide-react";
 import { startingAmountLabel } from "../../lib/plan/shopping";
 import { layoutTableRows } from "../../lib/plan/view";
 import { zoneCapacity } from "../../lib/plan/fill";
+import { resizeZone } from "../../lib/plan/resize-zone";
 import { layoutToSvgModel } from "../../lib/garden-layout";
 import type { FollowUpOption } from "../../lib/season";
 import { MAX_PLANT_QUANTITY } from "../../lib/planner-config";
 import type { AlternativesByBed, ClimateContext, Layout, Plant } from "../../lib/types";
 import { SelectControl } from "./FormControls";
 import GardenDiorama from "./GardenDiorama";
-import PixelPlot from "./PixelPlot";
+import ZoneCards from "./ZoneCards";
 
 interface BedEditorProps {
   layout: Layout;
@@ -65,7 +66,6 @@ export default function BedEditor({
   const [newPlantName, setNewPlantName] = useState(layout.plants?.[0]?.name || "");
   const [newPlantBedId, setNewPlantBedId] = useState(layout.beds?.[0]?.id || "");
   const [newPlantQuantity, setNewPlantQuantity] = useState(1);
-  const [showTable, setShowTable] = useState(false);
   const latestLayoutRef = useRef(localLayout);
 
   useEffect(() => {
@@ -88,7 +88,6 @@ export default function BedEditor({
   }, [layout]);
 
   const tableRows = useMemo(() => layoutTableRows(localLayout), [localLayout]);
-  const bedsById = useMemo(() => new Map(localLayout.beds.map((bed) => [bed.id, bed])), [localLayout.beds]);
   const templateOptions = useMemo(
     () => templateCatalog.map((plant) => ({ value: plant.name, label: plant.name })),
     [templateCatalog],
@@ -145,6 +144,15 @@ export default function BedEditor({
       plant.quantity = quantity;
     }
     commitLayout(next);
+  }
+
+  function setPlantQuantity(plantId: string, quantity: number) {
+    const plant = latestLayoutRef.current.plants.find((item) => item.id === plantId);
+    if (plant) adjustPlantQuantity(plantId, Math.round(quantity) - (Number(plant.quantity) || 1));
+  }
+
+  function setZoneArea(plantId: string, squareFeet: number) {
+    commitLayout(resizeZone(latestLayoutRef.current, plantId, squareFeet));
   }
 
   function addPlantGroup() {
@@ -206,7 +214,7 @@ export default function BedEditor({
             <span className="garden-tabs-end">{viewSwitch}</span>
           </div>
           <div className="garden-panel">
-            <PixelPlot layout={localLayout} stage={3} maxTile={72} maxHeight={640} onZoneSelect={onZoneSelect} onSwapZones={onSwapZones} />
+            <ZoneCards layout={localLayout} onZoneSelect={onZoneSelect} onSwapZones={onSwapZones} />
             <p className="garden-panel-footer no-print">{hint}</p>
           </div>
         </div>
@@ -216,140 +224,165 @@ export default function BedEditor({
         <summary className="garden-sketch-editor-heading">
           <div>
             <strong>Edit plant groups</strong>
-            <span>Swap plants or change how many of each.</span>
           </div>
         </summary>
 
-        <div className="plant-group-adjustments">
-          {localLayout.plants.map((plant) => (
-            <div className="plant-group-adjustment" key={plant.id}>
-              <div>
-                {alternatives?.[plant.bedId]?.length && onSwapPlant ? (
-                  <SelectControl
-                    id={`swap-${plant.id}`}
-                    value={plant.name}
-                    onValueChange={(name) => {
-                      if (name !== plant.name) {
-                        onSwapPlant(plant.id, name);
-                      }
-                    }}
-                    options={[
-                      { value: plant.name, label: plant.name },
-                      ...alternatives[plant.bedId]
-                        .filter((item) => item.name !== plant.name)
-                        .map((item) => ({ value: item.name, label: item.name, description: item.reason })),
-                    ]}
-                    ariaLabel={`Swap ${plant.name} in ${bedsById.get(plant.bedId)?.name || "this area"}`}
-                  />
-                ) : (
-                  <strong>{plant.name}</strong>
-                )}
-                <span>{bedsById.get(plant.bedId)?.name || "Growing area"}</span>
-              </div>
-              <div className="plant-group-count">
-                <div className="quantity-stepper" aria-label={`${plant.name} mature plants`}>
-                  <button type="button" onClick={() => adjustPlantQuantity(plant.id, -1)} aria-label={`Decrease ${plant.name}`}>
-                    −
-                  </button>
-                  <output>{plant.quantity || 1}</output>
-                  <button type="button" onClick={() => adjustPlantQuantity(plant.id, 1)} aria-label={`Increase ${plant.name}`}>
-                    +
-                  </button>
-                </div>
-                <span className="plant-group-count-label">
-                  plants · {startingAmountLabel(plant.name, plant.quantity || 1)}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="garden-sketch-editor-fields">
-          <div className="sketch-editor-field">
-            <label htmlFor="sketch-add-plant">Plant</label>
-            <SelectControl
-              id="sketch-add-plant"
-              value={newPlantName}
-              onValueChange={setNewPlantName}
-              options={templateOptions}
-              placeholder="Choose a plant"
-            />
-          </div>
-          <div className="sketch-editor-field">
-            <label htmlFor="sketch-add-bed">Growing area</label>
-            <SelectControl
-              id="sketch-add-bed"
-              value={newPlantBedId}
-              onValueChange={setNewPlantBedId}
-              options={bedOptions}
-              placeholder="Choose an area"
-            />
-          </div>
-          <div className="sketch-editor-field">
-            <label>Starting quantity</label>
-            <div className="quantity-stepper new-group-stepper">
-              <button
-                type="button"
-                onClick={() => setNewPlantQuantity((value) => Math.max(1, value - 1))}
-                aria-label="Decrease starting quantity"
-              >
-                −
-              </button>
-              <output>{newPlantQuantity}</output>
-              <button
-                type="button"
-                onClick={() => setNewPlantQuantity((value) => Math.min(MAX_PLANT_QUANTITY, value + 1))}
-                aria-label="Increase starting quantity"
-              >
-                +
-              </button>
-            </div>
-          </div>
-          <button type="button" className="sketch-add-btn" onClick={addPlantGroup}>
-            + Add group
-          </button>
-        </div>
-
-        <div className="garden-sketch-view-toggles">
-          <button
-            type="button"
-            className="sketch-toggle"
-            aria-pressed={showTable}
-            aria-controls="garden-layout-table"
-            onClick={() => setShowTable((value) => !value)}
-          >
-            View as table
-          </button>
-        </div>
-      </details>
-
-      {showTable ? (
-        <div className="garden-layout-table-wrap no-print">
-          <table id="garden-layout-table" className="garden-layout-table">
-            <caption>Garden layout by plant group</caption>
+        {/* One editable table: swap the plant, set how many, or give it more or less room. */}
+        <div className="garden-layout-table-wrap">
+          <table id="garden-layout-table" className="garden-layout-table plant-group-table" aria-label="Plant groups">
             <thead>
               <tr>
-                <th scope="col">Growing area</th>
+                <th scope="col">Area</th>
                 <th scope="col">Plant</th>
                 <th scope="col">Quantity</th>
-                <th scope="col">Spacing (in)</th>
-                <th scope="col">Allocated size (ft)</th>
+                <th scope="col">Spacing</th>
+                <th scope="col">Room</th>
               </tr>
             </thead>
             <tbody>
-              {tableRows.map((row) => (
-                <tr key={row.id}>
-                  <td>{row.area}</td>
-                  <th scope="row">{row.plant}</th>
-                  <td>{row.quantity}</td>
-                  <td>{row.spacingInches}</td>
-                  <td>{row.size}</td>
-                </tr>
-              ))}
+              {tableRows.map((row) => {
+                const plant = localLayout.plants.find((item) => item.id === row.id);
+                if (!plant) return null;
+                const swaps = alternatives?.[plant.bedId] ?? [];
+                return (
+                  <tr key={row.id}>
+                    <td>{row.area}</td>
+                    <th scope="row">
+                      {swaps.length && onSwapPlant ? (
+                        <SelectControl
+                          id={`swap-${plant.id}`}
+                          value={plant.name}
+                          onValueChange={(name) => {
+                            if (name !== plant.name) onSwapPlant(plant.id, name);
+                          }}
+                          options={[
+                            { value: plant.name, label: plant.name },
+                            ...swaps
+                              .filter((item) => item.name !== plant.name)
+                              .map((item) => ({ value: item.name, label: item.name, description: item.reason })),
+                          ]}
+                          ariaLabel={`Swap ${plant.name} in ${row.area}`}
+                        />
+                      ) : (
+                        plant.name
+                      )}
+                    </th>
+                    <td>
+                      <NumberCell
+                        value={row.quantity}
+                        min={0}
+                        max={MAX_PLANT_QUANTITY}
+                        label={`${plant.name} plants`}
+                        onCommit={(value) => setPlantQuantity(plant.id, value)}
+                      />
+                      <span className="plant-group-hint">{startingAmountLabel(plant.name, row.quantity)}</span>
+                    </td>
+                    <td>{row.spacingInches} in</td>
+                    <td>
+                      <NumberCell
+                        value={row.squareFeet}
+                        min={1}
+                        label={`Square feet for ${plant.name}`}
+                        suffix="sq ft"
+                        onCommit={(value) => setZoneArea(plant.id, value)}
+                      />
+                      <span className="plant-group-hint">{row.size}</span>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
+            <tfoot>
+              {/* Add a group, in the same columns as the groups above it. */}
+              <tr className="plant-group-add">
+                <td>
+                  <SelectControl
+                    id="sketch-add-bed"
+                    value={newPlantBedId}
+                    onValueChange={setNewPlantBedId}
+                    options={bedOptions}
+                    placeholder="Area"
+                    ariaLabel="Area for the new group"
+                  />
+                </td>
+                <td>
+                  <SelectControl
+                    id="sketch-add-plant"
+                    value={newPlantName}
+                    onValueChange={setNewPlantName}
+                    options={templateOptions}
+                    placeholder="Choose a plant"
+                    ariaLabel="Plant for the new group"
+                  />
+                </td>
+                <td>
+                  <NumberCell
+                    value={newPlantQuantity}
+                    min={1}
+                    max={MAX_PLANT_QUANTITY}
+                    label="How many in the new group"
+                    onCommit={setNewPlantQuantity}
+                  />
+                </td>
+                <td colSpan={2}>
+                  <button type="button" className="sketch-add-btn" onClick={addPlantGroup}>
+                    + Add group
+                  </button>
+                </td>
+              </tr>
+            </tfoot>
           </table>
         </div>
-      ) : null}
+
+      </details>
+
     </div>
+  );
+}
+
+/** A number you can type into; it applies on Enter or when you leave the field, and Esc undoes. */
+function NumberCell({
+  value,
+  min,
+  max,
+  label,
+  suffix,
+  onCommit,
+}: {
+  value: number;
+  min: number;
+  max?: number;
+  label: string;
+  suffix?: string;
+  onCommit: (value: number) => void;
+}) {
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => setDraft(String(value)), [value]);
+  function commit() {
+    const parsed = Math.floor(Number(draft));
+    if (!Number.isFinite(parsed) || parsed === value) {
+      setDraft(String(value));
+      return;
+    }
+    onCommit(Math.min(max ?? Number.MAX_SAFE_INTEGER, Math.max(min, parsed)));
+  }
+  return (
+    <span className="number-cell">
+      <input
+        type="number"
+        inputMode="numeric"
+        min={min}
+        max={max}
+        value={draft}
+        aria-label={label}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={commit}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") event.currentTarget.blur();
+          if (event.key === "Escape") setDraft(String(value));
+        }}
+      />
+      {suffix ? <span>{suffix}</span> : null}
+    </span>
   );
 }

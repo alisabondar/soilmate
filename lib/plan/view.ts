@@ -8,6 +8,8 @@ export interface LayoutTableRow {
   quantity: number;
   spacingInches: number;
   size: string;
+  /** The zone's area, rounded to whole square feet. */
+  squareFeet: number;
 }
 
 const TIMING_GROUPS: { key: PlantingWindow; title: string }[] = [
@@ -55,6 +57,7 @@ export function layoutTableRows(layout: Layout): LayoutTableRow[] {
         quantity: Number(plant.quantity) || 1,
         spacingInches: plant.spacingInches,
         size: `${roundToQuarter(patch.width)} × ${roundToQuarter(patch.height)} ft`,
+        squareFeet: Math.max(1, Math.round(patch.width * patch.height)),
       };
     })
     .filter((row): row is LayoutTableRow => row !== null);

@@ -2,11 +2,10 @@
 
 import { Leaf, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CropRotation from "../../components/CropRotation";
 import GardenChat from "../../components/GardenChat";
 import AlbumDashboard from "../../components/looks/Album";
-import AlbumShelf from "../../components/albums/AlbumShelf";
 import NotesTabs from "../../components/NotesTabs";
 import { saveAlbum } from "../../components/albums/store";
 import NavAlbumsLink from "../../components/albums/NavAlbumsLink";
@@ -29,6 +28,8 @@ import {
   swapZones,
 } from "../../../lib/garden-plan";
 import { LOADING_STAGES, providerLabel, readPlanStream } from "../../../lib/plan/read-plan-stream";
+import { AI_OFF_WARNING } from "../../../lib/plan/warnings";
+import { applyAmounts, defaultAmounts } from "../../../lib/plan/amounts";
 import {
   getAreaCopy,
   getGardenMethodLabel,
@@ -39,6 +40,7 @@ import {
   writeSessionJson,
 } from "../../../lib/session-storage";
 import type {
+  AmountsMode,
   ChatMessage,
   ClimateContext,
   GardenPlan,
@@ -114,7 +116,7 @@ function GardenLoadingPage({
     <div className="planner-page planner-loading-page">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home"><Rosie size={64} />SoilMate</Link>
+          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
           {input ? (
             <a href={editHref} className="planner-back-link">Edit Inputs</a>
           ) : null}
@@ -162,7 +164,6 @@ function TipsSection({ tips }: { tips: PlanTips | undefined }) {
 
   const allGroups: { key: TipGroupKey; title: string }[] = [
     { key: "preferenceHelp", title: "Based on your preferences" },
-    { key: "companionPlanting", title: "Good neighbors" },
     { key: "avoid", title: "What to avoid" },
     { key: "watering", title: "Watering wisely" },
     { key: "commonMistakes", title: "Common beginner mistakes" },
@@ -178,10 +179,7 @@ function TipsSection({ tips }: { tips: PlanTips | undefined }) {
       <div className="result-section-heading">
         <span>03</span>
         <div>
-          <h2 className="rosie-note">
-            <Rosie mood="wink" className="no-print" />
-            Tips for this garden
-          </h2>
+          <h2>Tips for this garden</h2>
         </div>
       </div>
 
@@ -255,6 +253,27 @@ function TipsSection({ tips }: { tips: PlanTips | undefined }) {
   );
 }
 
+/** The plan with Starter or Ambitious amounts, its planting guide counts kept in step. */
+function planWithAmounts(plan: GardenPlan, amounts: AmountsMode): GardenPlan {
+  const layout = applyAmounts(plan.layout, amounts);
+  const byName = new Map<string, number>();
+  layout.plants.forEach((plant) => {
+    const key = plant.name.toLowerCase();
+    byName.set(key, (byName.get(key) || 0) + (Number(plant.quantity) || 1));
+  });
+  return {
+    ...plan,
+    layout,
+    plantingGuide: plan.plantingGuide.map((item) => ({ ...item, quantity: byName.get(item.plantName.toLowerCase()) || 0 })),
+  };
+}
+
+/** Older saved albums carry the old "Custom planning is off" wording; show today's. */
+function planWarning(result: StoredPlannerResult): string {
+  const warning = result.apiWarning || "";
+  return /custom planning is off/i.test(warning) ? AI_OFF_WARNING : warning;
+}
+
 const STARTER_PLAN_SOURCES = new Set(["fallback-example", "starter-plan"]);
 
 /** "Starter plan", "Saved result", or "AI plan · Gemini"; empty before a plan exists. */
@@ -293,6 +312,19 @@ export default function PlannerResultPage() {
   // "Saved to your albums" shows once, when a plan first lands in the albums; reopening one stays quiet.
   const [savedNote, setSavedNote] = useState(false);
 
+  // Handlers read the latest result from here, so saving (which notifies the nav's album count)
+  // happens in the event handler, never inside a setState updater during render.
+  const resultRef = useRef<StoredPlannerResult | null>(null);
+  useEffect(() => {
+    resultRef.current = result;
+  }, [result]);
+
+  function commitResult(nextResult: StoredPlannerResult) {
+    resultRef.current = nextResult;
+    persistResult(nextResult);
+    setResult(nextResult);
+  }
+
   useEffect(() => {
     setResult(readStoredResult());
     setHydrated(true);
@@ -324,9 +356,11 @@ export default function PlannerResultPage() {
           throw new Error(data.error || "Failed to generate a garden plan.");
         }
 
+        const amounts = defaultAmounts(currentResult.plannerInput?.experience);
         const nextResult: StoredPlannerResult = {
           ...currentResult,
-          plan: data.plan,
+          plan: planWithAmounts(data.plan, amounts),
+          amounts,
           modelUsed: data.modelUsed || "unknown",
           apiWarning: data.warning || "",
           climate: data.climate || null,
@@ -350,11 +384,13 @@ export default function PlannerResultPage() {
     const plan = result?.plannerInput
       ? createFallbackGardenPlan(result.plannerInput, { climate: result.climate || null })
       : createExampleGardenPlan();
+    const amounts = defaultAmounts(result?.plannerInput?.experience);
     const nextResult: StoredPlannerResult = {
       ...result,
       generatedAt: result?.generatedAt || new Date().toISOString(),
       selectedPlants: result?.selectedPlants || ["Vegetables", "Herbs", "Flowers"],
-      plan,
+      plan: plan ? planWithAmounts(plan, amounts) : plan,
+      amounts,
       modelUsed: "starter-plan",
       apiWarning: "",
       cached: false,
@@ -367,45 +403,48 @@ export default function PlannerResultPage() {
   }
 
   function handleSketchLayoutChange(nextLayout: Layout) {
-    setResult((previous) => {
-      if (!previous?.plan) {
-        return previous;
-      }
-      const quantityByPlant = new Map<string, number>();
-      nextLayout.plants.forEach((plant) => {
-        const key = plant.name.toLowerCase();
-        quantityByPlant.set(
-          key,
-          (quantityByPlant.get(key) || 0) + (Number(plant.quantity) || 1),
-        );
-      });
-      const nextResult: StoredPlannerResult = {
-        ...previous,
-        plan: {
-          ...previous.plan,
-          layout: nextLayout,
-          plantingGuide: previous.plan.plantingGuide.map((item) => ({
-            ...item,
-            quantity: quantityByPlant.get(item.plantName.toLowerCase()) || 0,
-          })),
-        },
-      };
-      persistResult(nextResult);
-      return nextResult;
+    const previous = resultRef.current;
+    if (!previous?.plan) {
+      return;
+    }
+    const quantityByPlant = new Map<string, number>();
+    nextLayout.plants.forEach((plant) => {
+      const key = plant.name.toLowerCase();
+      quantityByPlant.set(
+        key,
+        (quantityByPlant.get(key) || 0) + (Number(plant.quantity) || 1),
+      );
     });
+    const nextResult: StoredPlannerResult = {
+      ...previous,
+      plan: {
+        ...previous.plan,
+        layout: nextLayout,
+        plantingGuide: previous.plan.plantingGuide.map((item) => ({
+          ...item,
+          quantity: quantityByPlant.get(item.plantName.toLowerCase()) || 0,
+        })),
+      },
+    };
+    commitResult(nextResult);
+  }
+
+  function handleAmountsChange(amounts: AmountsMode) {
+    const previous = resultRef.current;
+    if (!previous?.plan || previous.amounts === amounts) {
+      return;
+    }
+    commitResult({ ...previous, amounts, plan: planWithAmounts(previous.plan, amounts) });
   }
 
   function updatePlan(transform: PlanTransform) {
-    setResult((previous) => {
-      if (!previous?.plan) {
-        return previous;
-      }
-      const nextResult = {
-        ...previous,
-        plan: transform(previous.plan, { climate: previous.climate || null }),
-      };
-      persistResult(nextResult);
-      return nextResult;
+    const previous = resultRef.current;
+    if (!previous?.plan) {
+      return;
+    }
+    commitResult({
+      ...previous,
+      plan: transform(previous.plan, { climate: previous.climate || null }),
     });
   }
 
@@ -422,14 +461,11 @@ export default function PlannerResultPage() {
   }
 
   function handleChatMessagesChange(nextMessages: ChatMessage[]) {
-    setResult((previous) => {
-      if (!previous) {
-        return previous;
-      }
-      const nextResult = { ...previous, chat: nextMessages };
-      persistResult(nextResult);
-      return nextResult;
-    });
+    const previous = resultRef.current;
+    if (!previous) {
+      return;
+    }
+    commitResult({ ...previous, chat: nextMessages });
   }
 
   // Guides live on the plant cards as folded details: open the card's guide, then scroll to it.
@@ -484,7 +520,7 @@ export default function PlannerResultPage() {
     <div className="planner-page planner-result-page">
       <nav>
         <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home"><Rosie size={64} />SoilMate</Link>
+          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
           <div className="planner-nav-actions">
             <NavAlbumsLink />
             <LevelBadge />
@@ -501,19 +537,18 @@ export default function PlannerResultPage() {
       <main className={plan ? "look-root look-album" : undefined}>
         {plan && result ? (
           <div className="container look-dashboard-container">
-            {savedNote ? (
-              <p className="album-saved rosie-note no-print">
-                <Rosie mood="love" />
-                Saved to your albums on this device.
-              </p>
-            ) : null}
             <AlbumDashboard
               plan={plan}
               climate={result.climate || null}
               plannerInput={result.plannerInput}
               sourceLabel={planSourceLabel(result).label}
-              warning={result.apiWarning || ""}
-              inputSummary={inputSummary(result.plannerInput)}
+              warning={planWarning(result)}
+              recommendedSetup={
+                result.plannerInput?.gardenType === "any" && plan.recommendedGardenType
+                  ? getGardenMethodLabel(plan.recommendedGardenType)
+                  : undefined
+              }
+              inputSummary={result.plannerInput ? inputSummary(result.plannerInput) : ""}
               editHref={editHref}
               canShuffle={Object.values(plan.alternatives || {}).some((list) => list.length > 0)}
               onShuffle={handleShuffle}
@@ -523,12 +558,10 @@ export default function PlannerResultPage() {
               onSwapZones={handleSwapZones}
               onLayoutChange={handleSketchLayoutChange}
               onOpenGuide={(plantItem) => scrollToGuide(guideIdFor(plantItem.name))}
+              savedNote={savedNote}
+              amounts={result.amounts ?? "ambitious"}
+              onAmountsChange={handleAmountsChange}
             />
-            {result.plannerInput?.gardenType === "any" && plan.recommendedGardenType ? (
-              <p className="garden-method-recommendation">
-                <strong>Recommended setup:</strong> {getGardenMethodLabel(plan.recommendedGardenType)}
-              </p>
-            ) : null}
           </div>
         ) : (
           <section className="hero planner-result-hero">
@@ -547,7 +580,7 @@ export default function PlannerResultPage() {
                   <>
                     <div className="result-actions result-state-card result-state-compact no-print">
                       <div className="generation-state">
-                        {status === "error" ? <Rosie mood="sad" /> : <Sparkles size={18} aria-hidden="true" />}
+                        <Sparkles size={18} aria-hidden="true" />
                         {status === "loading" ? <span>Designing your garden…</span> : null}
                         {status === "error" ? <span className="ai-error">{apiError}</span> : null}
                       </div>
@@ -569,7 +602,7 @@ export default function PlannerResultPage() {
                       title="Garden notes"
                       tabs={[
                         { id: "shopping", label: "Shopping list", content: <ShoppingList layout={plan.layout} /> },
-                        { id: "neighbors", label: "Neighbors", content: <NeighborCheck layout={plan.layout} /> },
+                        { id: "neighbors", label: "Neighbors", content: <NeighborCheck layout={plan.layout} pairingTips={plan.tips?.companionPlanting || []} /> },
                         { id: "tips", label: "Tips", content: <TipsSection tips={plan.tips} /> },
                         {
                           id: "rotation",
@@ -594,13 +627,11 @@ export default function PlannerResultPage() {
                         onApplySwap={handleSwapPlant}
                       />
                     </div>
-                    <AlbumShelf currentId={planId} heading="Your other albums" />
                   </>
                 ) : null}
               </>
             ) : (
               <div className="empty-state result-state-card result-state-compact">
-                <Rosie mood="surprised" size={64} />
                 <p>No planner inputs were found.</p>
                 <a href="/planner" className="btn">Open Planner</a>
                 <button type="button" className="btn secondary-action" onClick={loadStarterPlan}>

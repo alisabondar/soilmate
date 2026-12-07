@@ -3,8 +3,6 @@ import Link from "next/link";
 import GardenDiorama from "./components/GardenDiorama";
 import NavAlbumsLink from "./components/albums/NavAlbumsLink";
 import LevelBadge from "./components/progress/LevelBadge";
-import AlbumShelf from "./components/albums/AlbumShelf";
-import BackupBar from "./components/albums/BackupBar";
 import PixelSprite from "./components/PixelSprite";
 import { Rosie } from "./components/Rosie";
 import { createExampleGardenPlan } from "../lib/garden-plan";
@@ -68,7 +66,6 @@ export default function Home() {
       <nav>
         <div className="container nav-inner">
           <Link className="logo" href="/" aria-label="SoilMate home">
-            <Rosie size={64} />
             SoilMate
           </Link>
           <div className="nav-links">
@@ -93,10 +90,7 @@ export default function Home() {
                 <span />
               </div>
               <div className="home-cover-body">
-                <div className="home-plate">
-                  <h1 id="home-title">SoilMate</h1>
-                  <p className="home-tagline">Collect a garden that fits your space and climate.</p>
-                </div>
+                <h1 id="home-title" className="home-title">Collect a garden that fits your space and climate.</h1>
                 <p className="home-cover-lead">
                   Three quick questions, then a planted garden with dates for your frost zone.
                 </p>
@@ -126,6 +120,10 @@ export default function Home() {
 
               {examplePlan ? (
                 <figure className="home-sample">
+                  {/* Rosie peeks over the card's top edge; she introduces herself in the planner. */}
+                  <span className="home-rosie-peek" aria-hidden="true">
+                    <Rosie mood="hello" size={64} className="rosie-float" />
+                  </span>
                   <figcaption className="home-kicker">Example garden · drag through the season</figcaption>
                   {/* Opens in July, when most of the sample is ready to pick. */}
                   <GardenDiorama layout={examplePlan.layout} initialMonth={6} showTasks={false} showLabels={false} />
@@ -134,12 +132,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* Saved plans on this device (an empty shelf says where they'll go), plus backup/restore. */}
-        <div className="container home-albums" id="albums">
-          <AlbumShelf showEmpty />
-          <BackupBar />
-        </div>
 
 
         <section className="home-section" id="features" aria-labelledby="features-title">

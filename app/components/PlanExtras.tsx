@@ -26,7 +26,7 @@ function pairLabel(plants: string[]) {
   return plants.join(" + ");
 }
 
-export function NeighborCheck({ layout }: { layout: Layout }) {
+export function NeighborCheck({ layout, pairingTips = [] }: { layout: Layout; pairingTips?: { title: string; detail: string }[] }) {
   const areas = useMemo(() => checkNeighbors(layout), [layout]);
 
   return (
@@ -63,9 +63,22 @@ export function NeighborCheck({ layout }: { layout: Layout }) {
             </article>
           ))}
         </div>
-      ) : (
+      ) : pairingTips.length ? null : (
         <p className="neighbor-empty">No known pairings or conflicts here.</p>
       )}
+      {/* General pairing advice lives here, with the pairs, instead of in Tips. */}
+      {pairingTips.length ? (
+        <article className="neighbor-area neighbor-tips">
+          <h3>{areas.length ? "More pairing tips" : "Pairing tips"}</h3>
+          <ul>
+            {pairingTips.map((tip) => (
+              <li className="neighbor-helpful" key={tip.title}>
+                <strong>{tip.title}.</strong> {tip.detail}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
     </section>
   );
 }

@@ -10,7 +10,8 @@ import LevelBadge from "../components/progress/LevelBadge";
 import AreaPreview, { previewAreas } from "../components/AreaPreview";
 import SunSidePicker from "../components/SunSidePicker";
 import PixelSprite from "../components/PixelSprite";
-import { Rosie } from "../components/Rosie";
+import { RosieSays } from "../components/RosieSays";
+import { EXPERIENCE_OPTIONS } from "../../lib/experience";
 import "./planner-album.css";
 import {
   firstInvalidStep,
@@ -101,6 +102,7 @@ const ALL_KEY = "all";
 
 const INITIAL_FORM: PlannerFormValues = {
   zipCode: "",
+  experience: "first",
   gardenType: "",
   preferences: "",
   plantTypes: [],
@@ -141,6 +143,7 @@ function formFromPlannerInput(input: Partial<PlannerInput> | undefined): Planner
 
   return {
     zipCode: input?.zipCode || "",
+    experience: input?.experience ?? "first",
     gardenType,
     preferences: input?.preferences || "",
     plantTypes: Array.isArray(input?.plantTypes) ? input.plantTypes : [],
@@ -189,7 +192,6 @@ function PlannerRestoreLoading() {
       <nav>
         <div className="container nav-inner">
           <Link className="logo" href="/" aria-label="SoilMate home">
-            <Rosie size={64} />
             SoilMate
           </Link>
         </div>
@@ -369,6 +371,7 @@ function PlannerForm() {
     // validate() passed, so the select-backed string fields hold one of their known values.
     const plannerInput: PlannerInput = {
       zipCode: formValues.zipCode.trim(),
+      experience: formValues.experience,
       gardenType: formValues.gardenType as GardenType,
       gardenTypeLabel: getGardenTypeLabel(formValues.gardenType),
       plantTypes: [...formValues.plantTypes],
@@ -425,7 +428,6 @@ function PlannerForm() {
       <nav>
         <div className="container nav-inner">
           <Link className="logo" href="/" aria-label="SoilMate home">
-            <Rosie size={64} />
             SoilMate
           </Link>
           <div className="planner-nav-actions">
@@ -441,11 +443,10 @@ function PlannerForm() {
             <div className="panel form-panel pa-page">
               <span className="pa-rings" aria-hidden="true" />
               <div className="panel-title-wrap">
-                <h1 className="pa-title rosie-note">
-                  <Rosie mood="curious" size={64} />
-                  Garden Planner
-                </h1>
-                <p>Three quick steps and your garden is ready.</p>
+                <h1 className="pa-title">Garden Planner</h1>
+                <RosieSays mood={Object.keys(errors).length > 0 ? "oops" : "curious"} live>
+                  {Object.keys(errors).length > 0 ? "Hmm, a few answers need a look." : ROSIE_STEP_LINES[step]}
+                </RosieSays>
               </div>
 
               <form onSubmit={handleSubmit} noValidate>
@@ -469,12 +470,6 @@ function PlannerForm() {
                     ))}
                   </ol>
                 </div>
-                {Object.keys(errors).length > 0 ? (
-                  <p className="planner-oops rosie-note">
-                    <Rosie mood="oops" />
-                    A few answers need a look.
-                  </p>
-                ) : null}
 
                 {step === 0 ? (
                   <div className="planner-step">
@@ -508,6 +503,28 @@ function PlannerForm() {
                         ) : null}
                       </div>
                     </div>
+
+                    <fieldset className="experience-fieldset">
+                      <legend>Experience</legend>
+                      <div className="experience-options">
+                        {EXPERIENCE_OPTIONS.map((option) => (
+                          <label
+                            key={option.value}
+                            className={`experience-option${formValues.experience === option.value ? " is-checked" : ""}`}
+                          >
+                            <input
+                              type="radio"
+                              name="experience"
+                              value={option.value}
+                              checked={formValues.experience === option.value}
+                              onChange={() => updateField("experience", option.value)}
+                            />
+                            <b>{option.label}</b>
+                            <span>{option.detail}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
                   </div>
                 ) : null}
 
@@ -516,9 +533,6 @@ function PlannerForm() {
                     {formValues.gardenType === "in_ground" ? (
                       <fieldset className="conditional-fieldset">
                         <legend>In-ground plot</legend>
-                        <p className="field-help">
-                          Enter the full usable plot size. Sections will be arranged inside it.
-                        </p>
                         <div className="input-grid">
                           <label className="field">
                             Width (feet) *
@@ -593,11 +607,6 @@ function PlannerForm() {
                     {repeatableType ? (
                       <fieldset className="conditional-fieldset">
                         <legend>{areaCopy.formLabel} details</legend>
-                        <p className="field-help">
-                          {formValues.gardenType === "any"
-                            ? "Describe each space you could use. SoilMate will recommend in-ground planting, raised beds, or containers based on these dimensions and your preferences."
-                            : `Add one card per ${formValues.gardenType === "containers" ? "container" : "bed"}. Each card becomes one correctly scaled rectangle in the sketch.`}
-                        </p>
                         <div className="garden-unit-list">
                           {formValues.units.map((unit, index) => (
                             <article className="garden-unit-card pa-sleeve" key={unit.id}>
@@ -775,6 +784,13 @@ function PlannerForm() {
     </div>
   );
 }
+
+/** What Rosie says at each planner step (mockup copy, 2026-12-05). */
+const ROSIE_STEP_LINES = [
+  "Hi, I'm Rosie! Three quick steps and your garden is ready. First, where is it? Your ZIP code tells me your zone and frost dates.",
+  "How big is each bed and which side gets the most sun?",
+  "Tap the plants you'd love to grow. Got favorites or rules, like low watering? Add them under Preferences.",
+];
 
 export default function PlannerPage() {
   return (

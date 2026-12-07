@@ -38,8 +38,15 @@ export interface GrowingUnitInput {
 }
 
 /** Normalized planner input, as produced by normalizePlannerInput. */
+/** How much gardening someone has done; shapes plant choices and the default amounts. */
+export type ExperienceLevel = "first" | "some" | "big";
+/** Starter: household-sized amounts. Ambitious: every zone planted to capacity. */
+export type AmountsMode = "starter" | "ambitious";
+
 export interface PlannerInput {
   zipCode: string;
+  /** Missing on plans made before levels existed; treated as "first". */
+  experience?: ExperienceLevel;
   gardenType: GardenType;
   gardenTypeLabel: string;
   plantTypes: string[];
@@ -283,6 +290,8 @@ export interface StoredPlannerResult {
   generatedAt: string;
   aiGeneratedAt?: string;
   selectedPlants?: string[];
+  /** Which amounts the plan shows; missing means the plan predates the switch (Ambitious). */
+  amounts?: AmountsMode;
 }
 
 // ---------- AI providers ----------
@@ -335,6 +344,7 @@ export interface PlannerFormUnit {
 
 export interface PlannerFormValues {
   zipCode: string;
+  experience: ExperienceLevel;
   gardenType: string;
   preferences: string;
   plantTypes: string[];

@@ -9,7 +9,6 @@ import type { FollowUpOption } from "../../lib/season";
 import type { SeasonStage } from "../../lib/season";
 import type { ClimateContext, Layout, Plant } from "../../lib/types";
 import PixelSprite from "./PixelSprite";
-import { Rosie } from "./Rosie";
 import "./diorama.css";
 
 interface GardenDioramaProps {
@@ -446,17 +445,13 @@ function AfterHarvest({
             ) : onFollowUp ? (
               <p className="diorama-after-line">
                 <span className="diorama-tag free">Rest</span>
-                <span className="diorama-after-text">
-                  <Rosie mood="worried" className="no-print" />
-                  Too late for another crop before frost. Mulch the space or sow a cover crop.
-                </span>
+                <span className="diorama-after-text">Too late for another crop before frost. Mulch the space or sow a cover crop.</span>
               </p>
             ) : null}
             <div className="diorama-after-line">
               <span className="diorama-tag seeds">Seeds</span>
               <span className="diorama-after-text">
               {seeds.tip}
-              {seeds.canSaveNow && onSeedsSaved && plant.seedsSaved ? <Rosie mood="love" className="no-print" /> : null}
               {seeds.canSaveNow && onSeedsSaved ? (
                 <button
                   type="button"

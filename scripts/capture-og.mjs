@@ -13,12 +13,11 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await page.goto(url, { waitUntil: "networkidle" });
-  // Rosie in the header must be drawn before the shot, and the pixel font loaded.
-  await page.locator("a.logo img.rosie").evaluate((img) => img.decode());
+  // Rosie (peeking over the example garden) must be drawn before the shot, and the pixel font loaded.
+  await page.locator(".home-rosie-peek img.rosie").evaluate((img) => img.decode());
   await page.evaluate(() => document.fonts.ready);
-  // The header is sticky: scrolling past the hero's top padding keeps the whole header (and Rosie)
-  // in the picture while bringing the hero's "Start planning" button inside the 630 px frame.
-  await page.evaluate(() => window.scrollTo(0, 40));
+  // From the top, so Rosie peeking over the example garden isn't hidden under the sticky header.
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(300);
   await page.screenshot({ path: out, type: "jpeg", quality: 90 });
   console.log(`wrote ${out}`);

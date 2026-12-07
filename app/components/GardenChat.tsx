@@ -4,6 +4,7 @@ import { Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { recordProgress } from "./progress/store";
 import { Rosie } from "./Rosie";
+import { completeQuestion } from "../../lib/chat/complete";
 import { moodForMessage } from "../../lib/chat/mood";
 import { answerFromPlan } from "../../lib/chat/plan-answers";
 import { CHAT_MESSAGE_MAX_LENGTH } from "../../lib/chat/prompt";
@@ -129,6 +130,10 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
   }
 
   const plantIds = new Set(plan.layout.plants.map((plant) => plant.id));
+  const plantNames = [...new Set(plan.layout.plants.map((plant) => plant.name))];
+  // Tab (or → at the end) accepts the grey completion, like a code editor.
+  const completion = pending ? null : completeQuestion(draft, plantNames);
+  const completionTail = completion ? completion.slice(draft.length).slice(0, CHAT_MESSAGE_MAX_LENGTH - draft.length) : "";
 
   return (
     <section className="result-content-section garden-chat-section no-print" aria-labelledby="garden-chat-title">
@@ -209,15 +214,36 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
         <label htmlFor="garden-chat-input" className="visually-hidden">
           Ask a question about your garden
         </label>
-        <input
-          id="garden-chat-input"
-          type="text"
-          value={draft}
-          maxLength={CHAT_MESSAGE_MAX_LENGTH}
-          onChange={(event) => setDraft(event.target.value)}
-          placeholder="e.g. How far apart should I plant the basil?"
-          disabled={pending}
-        />
+        <span className="garden-chat-input-wrap">
+          <input
+            id="garden-chat-input"
+            type="text"
+            value={draft}
+            maxLength={CHAT_MESSAGE_MAX_LENGTH}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={(event) => {
+              const atEnd = event.currentTarget.selectionStart === draft.length;
+              if (completionTail && (event.key === "Tab" || (event.key === "ArrowRight" && atEnd)) && !event.shiftKey) {
+                event.preventDefault();
+                setDraft(draft + completionTail);
+              }
+            }}
+            placeholder="e.g. How far apart should I plant the basil?"
+            aria-describedby={completionTail ? "garden-chat-completion" : undefined}
+            autoComplete="off"
+            disabled={pending}
+          />
+          {completionTail ? (
+            <span className="garden-chat-ghost" aria-hidden="true">
+              <span className="garden-chat-ghost-typed">{draft}</span>
+              {completionTail}
+              <kbd>Tab</kbd>
+            </span>
+          ) : null}
+          <span id="garden-chat-completion" className="visually-hidden">
+            {completionTail ? `Press Tab to complete: ${draft}${completionTail}` : ""}
+          </span>
+        </span>
         <span className="garden-chat-count" aria-hidden="true">
           {draft.length}/{CHAT_MESSAGE_MAX_LENGTH}
         </span>

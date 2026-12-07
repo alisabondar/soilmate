@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import { levelFor } from "../../../lib/progress";
 import type { AwardResult } from "../../../lib/progress";
-import type { RosieMood } from "../../../lib/rosie";
-import { Rosie } from "../Rosie";
 import { PROGRESS_EVENT } from "./store";
 import "./progress.css";
 
@@ -13,8 +11,6 @@ interface Toast {
   text: string;
   kind: "xp" | "level" | "badge";
 }
-
-const TOAST_MOOD: Record<Toast["kind"], RosieMood> = { xp: "happy", level: "excited", badge: "proud" };
 
 /** Short pop-ups for XP, level-ups, and new badges. Announced politely to screen readers. */
 export default function ProgressToasts() {
@@ -46,8 +42,7 @@ export default function ProgressToasts() {
   return (
     <div className="progress-toasts no-print" role="status" aria-live="polite">
       {toasts.map((toast) => (
-        <p key={toast.id} className={`progress-toast rosie-note ${toast.kind}`}>
-          <Rosie mood={TOAST_MOOD[toast.kind]} />
+        <p key={toast.id} className={`progress-toast ${toast.kind}`}>
           {toast.text}
         </p>
       ))}
