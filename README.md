@@ -1,8 +1,8 @@
 # SoilMate
 
-![SoilMate demo](docs/florascape-demo.gif)
+![SoilMate home page](app/opengraph-image.jpg)
 
-SoilMate helps beginner gardeners turn a real growing space into an illustrated garden blueprint and planting guide. The planner combines user-provided dimensions and sunlight with real climate data and AI plant recommendations, then shows the result as a Collector's Album with an editable, animated pixel-art garden.
+SoilMate helps beginner gardeners turn a real growing space into an illustrated garden blueprint and planting guide. The planner combines user-provided dimensions and sunlight with real climate data and AI plant recommendations, then shows the result as a Collector's Album with an editable, animated pixel-art garden. Rosie the radish guides the planner and answers questions about the plan.
 
 **Try it:** [soilmate.dev](https://soilmate.dev)
 
@@ -14,8 +14,8 @@ The application is written in strict TypeScript and intentionally separates prob
 2. The server looks up the ZIP's USDA hardiness zone (phzmapi.org), median frost dates and growing-season length (Open-Meteo history), and a 7-day frost forecast (Open-Meteo). Each lookup has a timeout and is optional.
 3. That climate data is injected into the prompt as authoritative context. The AI recommends plant groups, placement reasons, per-area alternatives, care tips, and planting-guide content using a structured response schema.
 4. Server-side code validates the response and owns all bed geometry. Model-generated coordinates are never trusted or rendered. Plant spacing is clamped to ranges from the curated plant-facts file.
-5. The layout engine allocates plant zones, tops up thin areas, and fills every zone to its spacing capacity so no growing space is left empty.
-6. The pixel garden draws each bed as one-foot soil tiles with animated plant sprites, while regular React controls handle editing and accessibility.
+5. The layout engine allocates plant zones, tops up thin areas, and sets each group's quantity: **Ambitious** fills every zone to its spacing capacity; **Starter** plants a household-sized amount (`lib/plan/amounts.ts`).
+6. The garden is drawn two ways: an isometric pixel-art Season view with animated plant sprites, and a to-scale Layout view (blueprint-style beds). Regular React controls handle editing and accessibility.
 
 ### Code layout
 
@@ -30,7 +30,8 @@ The application is written in strict TypeScript and intentionally separates prob
 | `lib/companions.json` | Curated helpful and conflicting plant pairs with reasons |
 | `lib/season.ts` | Season view timeline (plant / growing / pick / finished) and follow-up crops |
 | `lib/ai/` | Gemini and OpenAI-compatible providers, the fallback chain, the TTL caches, and the rate limiter |
-| `lib/chat/` | Garden chat: plan-based answers, plan summary, prompt, and swap filtering |
+| `lib/chat/` | Garden chat: plan-based answers, plan summary, prompt, swap filtering, and Tab completion |
+| `lib/rosie.ts` | Rosie's pixel-art generator (14 moods), exported to `public/rosie/` |
 
 ## Local setup
 
@@ -56,7 +57,8 @@ Providers are tried in order: Gemini, Groq, then OpenRouter. With none configure
 
 ## Planner behavior
 
-- The planner has three steps (Location & type, Your space, What to grow) with a progress indicator; Next checks only the current step, and finished steps can be revisited.
+- The planner has three steps (Location & type, Your space, What to grow) with a progress indicator; Next checks only the current step, and finished steps can be revisited. Rosie explains each step in a speech bubble.
+- Step 1 asks for experience: **First garden** (easy plants, about 3 kinds), **I've grown a few things** (4–5 kinds), or **Going big this year** (6+ kinds, trickier crops). It shapes the AI's plant choices and the starter plan, and sets the default amounts (Starter, or Ambitious for "going big").
 - In-ground gardens collect total dimensions, the sunniest side (picked on a compass around the plot), and an optional section count.
 - Raised beds and containers use repeatable dimension and sunlight cards, each with a **Duplicate** button.
 - “Any” lets the AI recommend in-ground planting, raised beds, or containers from the available areas and preferences.
@@ -65,32 +67,31 @@ Providers are tried in order: Gemini, Groq, then OpenRouter. With none configure
 
 ## Results and editing
 
-- A badge shows where the plan came from: an AI provider, the starter plan, or a saved (cached) result.
+- The header shows the inputs, the recommended setup ("Best fit") when the gardener picked "Any", and a short note when the plan is a starter plan because the AI was off or rate-limited.
+- A **Starter / Ambitious** switch changes every group's quantity; the plant cards, planting guide, shopping list, and both garden views follow.
 - Results open as a **Collector's Album**: one trading card per plant (difficulty, spacing, days to harvest, sun, what to buy) with Planted / Growing / Harvested stamps saved on this device and a folded planting guide on each card. The page reads top to bottom: the plan summary and frost dates beside the garden (plant-group editing folds under "Edit plant groups"), the plant cards, season quests beside your level, then Garden notes tabs (shopping list, neighbors, tips, crop rotation) and the garden helper.
-- **Saved albums:** every plan is saved automatically on this device (up to 12, newest first) and listed under "Your albums" on the homepage and below each results page, so levels and stamps always have a plan to come back to (`lib/saved-albums.ts`).
+- **Saved albums:** every plan is saved automatically on this device (up to 12, newest first) and listed on the **Your albums** page (`/albums`) with each plan's plants, ZIP, setup and bed sizes, so levels and stamps always have a plan to come back to (`lib/saved-albums.ts`).
 - **Gardener levels:** earn XP for real gardening steps — a new plan, stamping cards Planted/Growing/Harvested, ticking off season quests, saving a season, keeping your crop rotation, and asking the garden helper (capped daily). Ten levels from Seed Saver to Master Gardener, nine badges, and small pop-ups for XP and level-ups; each reward pays out once per action, and progress is stored on this device (`lib/progress.ts`).
-- **The bed these cards fill** is the garden editor: an animated pixel garden (44 plant sprites in `public/sprites/`, close look-alikes for the other plants) with plant dropdowns, +/− counts, add-a-group, and a table view. Binder tabs switch between beds.
-- **Season view** shows each bed as an isometric 3D pixel garden. Drag the month slider (or press play) to watch every patch go from planting to growing, harvest, and finished, with a list of jobs for that month. **Layout view** keeps the flat plan with drag-to-swap.
+- **The bed these cards fill** is the garden editor: an animated pixel garden (44 plant sprites in `public/sprites/`, close look-alikes for the other plants) with an **Edit plant groups** table: swap a group's plant, type a new quantity or a new size in square feet (its bed-mates share the rest, `lib/plan/resize-zone.ts`), or add a group in the table's last row. Binder tabs switch between beds.
+- **Season view** shows each bed as an isometric 3D pixel garden. Drag the month slider (or press play) to watch every patch go from planting to growing, harvest, and finished, with a list of jobs for that month. **Layout view** draws every bed to scale as a brown blueprint sheet, each plant group labeled with its count, area, and how many would fit; click a group for its guide or drag one onto another to swap.
 - **Follow-up crops:** after harvest, finished patches suggest a second crop that still matures before your first frost (matched to season, sun, and crop family), with seed-saving tips and a "seeds saved" mark. Follow-ups appear in later months and on the shopping list (`lib/season.ts`).
 - The results page shows the hardiness zone, frost dates, growing-season length, and a frost warning when frost is forecast.
-- Every zone is filled to the number of plants its size and spacing allow; areas of 8 sq ft or more get at least three plant groups.
-- Toggle **View as table** for an accessible table of each group's area, quantity, spacing, and allocated size.
-- Click a patch to jump to its planting guide, or drag one patch onto another (mouse or pen) to swap them, within a bed or across beds; both areas refill to capacity.
+- On Ambitious, every zone is filled to the number of plants its size and spacing allow; areas of 8 sq ft or more get at least three plant groups.
+- Click a patch to jump to its planting guide, or (in Layout view) drag one group onto another to swap them, within a bed or across beds.
 - Hover a garden patch to see its quantity, what to buy, spacing, allocated size, and placement reason.
 - Select a zone to jump to its planting-guide entry.
 - Use a group's plant dropdown to swap in one of that area's alternatives (suited to its sun, your categories, preferences, and the season). The new plant takes over the same zone at its own spacing.
 - Use **Shuffle Plants** to swap every area's plants for different alternatives instantly, without another AI call.
-- Use the +/− controls to rebalance or remove plant groups, or add another recommended group to a growing area.
 - Use Edit Inputs to change bed or container geometry and regenerate the plan.
 - The planting guide is grouped into Plant now, Plant next month, and Plant later, with plant counts.
 - **Add to calendar** downloads an `.ics` file with a sowing or planting date for each plant (from frost dates and frost tolerance) and the date its harvest window opens.
-- The **Neighbor check** lists commonly recommended pairings and conflicts among plants sharing an area, from the curated `lib/companions.json` table.
+- The **Neighbors** tab lists commonly recommended pairings and conflicts among plants sharing an area, from the curated `lib/companions.json` table, plus general pairing tips.
 - The **Shopping list** shows seeds to sow (with a germination buffer) or nursery starts to buy, plus soil-mix and compost volumes per area with an estimated bag count.
 - **Crop rotation**: save each season's plan on this device (up to 8, in `localStorage`). The next plan is checked against the most recent other season, area by area (matched by name), and flags crops returning to the same rotation group (fruiting → legume → leafy → root). Each flagged area recommends the next group and offers one-click swaps from its alternatives.
-- **Ask about my garden** answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available. Set `SOILMATE_CHAT=off` to close the AI route.
+- **Ask about my garden** answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available. While typing, a grey completion suggests a full question about a plant in the plan; Tab (or →) accepts it. Set `SOILMATE_CHAT=off` to close the AI route.
 - Print the album, garden, planting guide, tips, neighbor check, and shopping list as a compact landscape plan.
 
-Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** on the homepage saves all of it to a JSON file, and **Restore from file** loads it on another browser or device (`lib/backup.ts`). All keys start with `soilmate_`. The app was called FloraScape until December 2026; on the first visit after the rename, `instrumentation-client.ts` moves any `florascape_*` entries to their `soilmate_*` names before the page loads, and backups made under the old name still restore.
+Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** (on the albums page, in each plan's toolbar, and in the note shown when a plan is first saved) saves all of it to a JSON file (`lib/backup.ts`). All keys start with `soilmate_`. The app was called FloraScape until December 2026; on the first visit after the rename, `instrumentation-client.ts` moves any `florascape_*` entries to their `soilmate_*` names before the page loads.
 
 ## Reliability
 
@@ -122,7 +123,7 @@ Specs and audit records live in `docs/` and `AUDIT.md`; early design mockups are
 
 `docs/demo.mp4` is recorded by clicking through the app. With the offline server running (`bun run dev:e2e`) and `ffmpeg` on your PATH, run `node scripts/record-demo.mjs`. It uses a fresh browser profile, so your saved albums and XP aren't touched.
 
-The demo at the top of this README is `docs/florascape-demo.gif` (GitHub autoplays GIFs but not videos), made from the full-quality `docs/florascape-demo.mp4` with:
+The older demo GIF, `docs/florascape-demo.gif` (from before the December 2026 redesign; the top of this README shows the current home page instead), was made from `docs/florascape-demo.mp4` with:
 
 ```bash
 ffmpeg -i docs/florascape-demo.mp4 -vf "setpts=PTS/2,fps=12,scale=1200:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" docs/florascape-demo.gif
