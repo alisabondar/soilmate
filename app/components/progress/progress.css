@@ -137,6 +137,44 @@
   min-width: 0;
 }
 
+/* Featured: the row's headline box when the badges outnumber the quests. */
+.gardener-panel.featured {
+  padding: 22px 24px;
+}
+
+.gardener-panel.featured .gardener-level-num {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+}
+
+.gardener-panel.featured h2 {
+  font-size: 1.7rem;
+}
+
+.gardener-panel.featured .gardener-xp {
+  font-size: 0.95rem;
+}
+
+.gardener-panel.featured .gardener-bar {
+  height: 16px;
+}
+
+.gardener-panel.featured .gardener-badges {
+  gap: 8px;
+}
+
+.gardener-panel.featured .gardener-badges li {
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.gardener-panel.featured .gardener-badge-icon {
+  width: 30px;
+  height: 30px;
+  font-size: 0.95rem;
+}
+
 /* Narrow shelves: icon above the name, so long names wrap between words, not inside them. */
 @media (max-width: 520px) {
   .gardener-badges li {

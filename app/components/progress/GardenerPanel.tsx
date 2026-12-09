@@ -4,13 +4,13 @@ import { BADGES, levelFor } from "../../../lib/progress";
 import { useGardenerProgress } from "./store";
 import "./progress.css";
 
-/** Level, XP toward the next level, and the badge shelf. */
-export default function GardenerPanel() {
+/** Level, XP toward the next level, and the badge shelf. `featured` makes it the row's headline box. */
+export default function GardenerPanel({ featured = false }: { featured?: boolean }) {
   const progress = useGardenerProgress();
   const level = levelFor(progress.xp);
   const percent = Math.round(level.progress * 100);
   return (
-    <section className="gardener-panel" aria-labelledby="gardener-title">
+    <section className={`gardener-panel${featured ? " featured" : ""}`} aria-labelledby="gardener-title">
       <div className="gardener-level">
         <span className="gardener-level-num px" aria-hidden="true">
           {level.level}

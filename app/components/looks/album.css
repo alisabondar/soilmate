@@ -404,8 +404,8 @@
 .look-album .album-guide dd { margin: 0; }
 .look-album .album-guide-note { color: var(--al-muted); }
 
-/* Both boxes share a height so the row ends on one clean line. */
-.look-album .album-lower { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+/* Column widths come from the content (set inline as --lower-cols); each box is only as tall as it needs. */
+.look-album .album-lower { grid-template-columns: var(--lower-cols, minmax(0, 1fr) minmax(0, 1fr)); align-items: start; }
 
 /* Folded editor: the heading is the toggle. */
 .look-album .garden-sketch-editor > summary { cursor: pointer; list-style: none; }
@@ -456,17 +456,17 @@
   100% { outline: 4px solid transparent; outline-offset: 4px; }
 }
 
+/* The box shrink-wraps its plants: a small set is a small shelf, a big set fills the page and wraps. */
 .album-totals {
-  margin-top: 28px; background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 12px;
+  margin-top: 28px; width: fit-content; max-width: 100%; box-sizing: border-box;
+  background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 12px;
   padding: 18px clamp(14px, 3vw, 28px);
 }
-/* Plants share the row evenly, but a small set stays a centred group instead of drifting apart. */
 .album-totals-row {
-  list-style: none; margin: 0 auto 16px; padding: 0; display: grid; gap: 14px 8px;
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-  max-width: calc(var(--plant-count, 10) * 150px);
+  list-style: none; margin: 0 0 16px; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px;
 }
-.album-totals-row li { display: grid; justify-items: center; align-content: end; gap: 2px; min-width: 0; text-align: center; }
+.album-totals-row li { display: grid; justify-items: center; align-content: end; gap: 2px; width: 84px; text-align: center; }
 .album-totals-name { font-size: 0.8rem; color: var(--al-muted); }
 
 @media (prefers-reduced-motion: reduce) {

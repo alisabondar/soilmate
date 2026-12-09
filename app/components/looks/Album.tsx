@@ -9,6 +9,7 @@ import { findPlantFacts } from "../../../lib/plant-facts";
 import type { Plant, PlantSunNeeds } from "../../../lib/types";
 import { downloadBackup } from "../albums/BackupBar";
 import BedEditor from "../BedEditor";
+import { BADGES } from "../../../lib/progress";
 import GardenerPanel from "../progress/GardenerPanel";
 import { recordProgress } from "../progress/store";
 import PixelSprite from "../PixelSprite";
@@ -222,6 +223,51 @@ export default function AlbumDashboard({
     return () => window.removeEventListener("beforeprint", openAll);
   }, []);
 
+  // Quests and badges share a row; the box with more items gets more of the width.
+  const questCount = levels.reduce((total, level) => total + level.items.length, 0);
+  const levelLeads = questCount <= BADGES.length;
+  const questWeight = Math.min(1.6, Math.max(0.6, questCount / BADGES.length));
+  const questsBox = (
+    <section className="album-box" aria-labelledby="album-season-title">
+      <h2 id="album-season-title">Season quests</h2>
+      {levels.length ? (
+        <ol className="album-levels">
+          {levels.map((level, index) => {
+            const doneCount = level.items.filter((item) => quests.includes(item.plantName.toLowerCase())).length;
+            return (
+            <li key={level.key} className="album-level">
+              <div className="album-level-head">
+                <span className="album-level-num px" aria-hidden="true">{index + 1}</span>
+                <h3>
+                  <span className="album-sr">Stage {index + 1}: </span>{levelTitle(level.key, level.items)}
+                </h3>
+                <span className="album-level-count px">{doneCount}/{level.items.length} done</span>
+              </div>
+                <ul className="album-quests">
+                  {level.items.map((item) => {
+                    const done = quests.includes(item.plantName.toLowerCase());
+                    const id = `quest-${level.key}-${item.plantName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+                    return (
+                      <li key={item.plantName} className={done ? "done" : undefined}>
+                        <input id={id} type="checkbox" checked={done} onChange={() => toggleQuest(item.plantName)} />
+                        <label htmlFor={id}>
+                          {level.key === "now" ? "Plant" : level.key === "next_month" ? "Get ready to plant" : "Plan to plant"} {item.plantName}
+                          <span className="album-quest-xp px"> +15 XP</span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+            </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <p>No planting windows yet.</p>
+      )}
+    </section>
+  );
+
   return (
     <section className="look-dashboard album-dash" aria-labelledby="album-headline">
       <div className="album-toolbar no-print" role="toolbar" aria-label="Plan actions">
@@ -375,53 +421,33 @@ export default function AlbumDashboard({
       </section>
 
       {/* 3. What to do next, and how far along you are. */}
-      <div className="album-lower">
-        <section className="album-box" aria-labelledby="album-season-title">
-          <h2 id="album-season-title">Season quests</h2>
-          {levels.length ? (
-            <ol className="album-levels">
-              {levels.map((level, index) => {
-                const doneCount = level.items.filter((item) => quests.includes(item.plantName.toLowerCase())).length;
-                return (
-                <li key={level.key} className="album-level">
-                  <div className="album-level-head">
-                    <span className="album-level-num px" aria-hidden="true">{index + 1}</span>
-                    <h3>
-                      <span className="album-sr">Stage {index + 1}: </span>{levelTitle(level.key, level.items)}
-                    </h3>
-                    <span className="album-level-count px">{doneCount}/{level.items.length} done</span>
-                  </div>
-                    <ul className="album-quests">
-                      {level.items.map((item) => {
-                        const done = quests.includes(item.plantName.toLowerCase());
-                        const id = `quest-${level.key}-${item.plantName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-                        return (
-                          <li key={item.plantName} className={done ? "done" : undefined}>
-                            <input id={id} type="checkbox" checked={done} onChange={() => toggleQuest(item.plantName)} />
-                            <label htmlFor={id}>
-                              {level.key === "now" ? "Plant" : level.key === "next_month" ? "Get ready to plant" : "Plan to plant"} {item.plantName}
-                              <span className="album-quest-xp px"> +15 XP</span>
-                            </label>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                </li>
-                );
-              })}
-            </ol>
-          ) : (
-            <p>No planting windows yet.</p>
-          )}
-        </section>
-
-        <GardenerPanel />
+      {/* Whichever box has more to show (quests or badges) gets the wider, first column. */}
+      <div
+        className="album-lower"
+        data-lead={levelLeads ? "level" : "quests"}
+        style={{
+          "--lower-cols": levelLeads
+            ? `minmax(0, 1fr) minmax(0, ${questWeight}fr)`
+            : `minmax(0, ${questWeight}fr) minmax(0, 1fr)`,
+        } as CSSProperties}
+      >
+        {levelLeads ? (
+          <>
+            <GardenerPanel featured />
+            {questsBox}
+          </>
+        ) : (
+          <>
+            {questsBox}
+            <GardenerPanel />
+          </>
+        )}
       </div>
 
       {/* 4. The totals: the whole set fully grown, the only moving sprites on the page. */}
       <section className="album-totals" aria-labelledby="album-totals-title">
         <h2 id="album-totals-title" className="album-section-title">Your set at harvest</h2>
-        <ul className="album-totals-row" style={{ "--plant-count": cards.length } as CSSProperties}>
+        <ul className="album-totals-row">
           {cards.map((card, index) => (
             <li key={card.name}>
               <PixelSprite plantName={card.name} motion="sway" delay={index * 0.2} />
