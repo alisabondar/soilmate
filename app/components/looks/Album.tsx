@@ -380,13 +380,17 @@ export default function AlbumDashboard({
           <h2 id="album-season-title">Season quests</h2>
           {levels.length ? (
             <ol className="album-levels">
-              {levels.map((level, index) => (
+              {levels.map((level, index) => {
+                const doneCount = level.items.filter((item) => quests.includes(item.plantName.toLowerCase())).length;
+                return (
                 <li key={level.key} className="album-level">
-                  <span className="album-level-num px" aria-hidden="true">{index + 1}</span>
-                  <div>
+                  <div className="album-level-head">
+                    <span className="album-level-num px" aria-hidden="true">{index + 1}</span>
                     <h3>
-                      <span className="px">Stage {index + 1}:</span> {levelTitle(level.key, level.items)}
+                      <span className="album-sr">Stage {index + 1}: </span>{levelTitle(level.key, level.items)}
                     </h3>
+                    <span className="album-level-count px">{doneCount}/{level.items.length} done</span>
+                  </div>
                     <ul className="album-quests">
                       {level.items.map((item) => {
                         const done = quests.includes(item.plantName.toLowerCase());
@@ -402,9 +406,9 @@ export default function AlbumDashboard({
                         );
                       })}
                     </ul>
-                  </div>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           ) : (
             <p>No planting windows yet.</p>
@@ -417,7 +421,7 @@ export default function AlbumDashboard({
       {/* 4. The totals: the whole set fully grown, the only moving sprites on the page. */}
       <section className="album-totals" aria-labelledby="album-totals-title">
         <h2 id="album-totals-title" className="album-section-title">Your set at harvest</h2>
-        <ul className="album-totals-row">
+        <ul className="album-totals-row" style={{ "--plant-count": cards.length } as CSSProperties}>
           {cards.map((card, index) => (
             <li key={card.name}>
               <PixelSprite plantName={card.name} motion="sway" delay={index * 0.2} />
@@ -427,9 +431,12 @@ export default function AlbumDashboard({
           ))}
         </ul>
         <div className="album-progress">
-          <p className="px" id="album-progress-label">
-            {collected} of {cards.length} cards collected · {totalPlants} plants
-          </p>
+          <div className="album-progress-head">
+            <p className="px" id="album-progress-label">
+              {collected} of {cards.length} cards collected · {totalPlants.toLocaleString()} plants
+            </p>
+            <p className="album-hint">Stamp cards as you plant to earn XP.</p>
+          </div>
           <div
             className="album-bar"
             role="progressbar"
@@ -440,8 +447,7 @@ export default function AlbumDashboard({
           >
             <i style={{ width: `${percent}%` }} />
           </div>
-          <p className="album-hint">Stamp cards as you plant to earn XP.</p>
-          </div>
+        </div>
       </section>
     </section>
   );
