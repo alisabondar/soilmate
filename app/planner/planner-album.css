@@ -166,19 +166,6 @@
 .planner-album .sun-compass-result { font-family: var(--font-body); color: var(--al-green-dark); font-size: 1rem; }
 .planner-album .sun-compass-hint { color: var(--al-muted); }
 
-/* ---- Area preview ---- */
-.planner-album .area-preview {
-  background: transparent; border: 0; box-shadow: none; padding: 0; margin-top: 0.5rem;
-}
-.planner-album .area-preview svg { shape-rendering: crispEdges; }
-.planner-album .area-preview rect.area-preview-bed { stroke: var(--al-ink); stroke-width: 3; }
-.planner-album .area-preview .area-preview-soil-a { fill: #7a5532; stroke: none; }
-.planner-album .area-preview .area-preview-soil-b { fill: #5e3f24; stroke: none; }
-.planner-album .area-preview-name,
-.planner-album .area-preview-size { font-family: var(--font-body); font-size: 12px; fill: var(--al-ink); }
-.planner-album .area-preview-name { fill: var(--al-green-dark); font-weight: 700; }
-.planner-album .area-preview figcaption { font-family: var(--font-body); color: var(--al-muted); font-size: 0.85rem; }
-
 /* ---- Plant categories as collectible cards ---- */
 .planner-album .plant-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
 .planner-album .pa-plant-card {
@@ -275,11 +262,6 @@
 
 /* Duplicate and Remove sit together at the right of a card's heading. */
 .planner-album .garden-unit-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-
-/* Dimension lines and section labels in the live preview. */
-.planner-album .area-preview .area-preview-dim { stroke: var(--al-muted); stroke-width: 1.5; }
-.planner-album .area-preview .area-preview-divider { stroke: #f3ead2; stroke-width: 2; stroke-dasharray: 5 4; }
-.planner-album .area-preview .area-preview-inner { font-family: var(--font-body); font-size: 12px; fill: #fff4d6; }
 
 /* Step buttons: readable text, Back sized like a real button next to the wide primary. */
 .planner-album .planner-step-actions .btn.btn {

@@ -7,7 +7,6 @@ import { Suspense, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import NavAlbumsLink from "../components/albums/NavAlbumsLink";
 import LevelBadge from "../components/progress/LevelBadge";
-import AreaPreview, { previewAreas } from "../components/AreaPreview";
 import SunSidePicker from "../components/SunSidePicker";
 import PixelSprite from "../components/PixelSprite";
 import { RosieSays } from "../components/RosieSays";
@@ -692,10 +691,6 @@ function PlannerForm() {
                           Add another {areaCopy.singular}
                         </button>
                       </fieldset>
-                    ) : null}
-
-                    {formValues.gardenType ? (
-                      <AreaPreview areas={previewAreas(formValues, areaCopy.drawingLabel)} />
                     ) : null}
                   </div>
                 ) : null}

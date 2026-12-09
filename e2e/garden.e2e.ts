@@ -20,7 +20,6 @@ async function planGarden(page: Page, experience = "First garden") {
   await page.getByLabel("Width (feet) *").first().fill("8");
   await page.getByLabel("Length (feet) *").first().fill("4");
   await choose(page, "Sun exposure *", "Full sun (6+ hours)");
-  await expect(page.getByRole("img", { name: /Preview: .*8 by 4 feet/ })).toBeVisible();
   await page.getByRole("button", { name: "Next: What to grow" }).click();
 
   await expect(page.getByText("Step 3 of 3")).toBeVisible();
