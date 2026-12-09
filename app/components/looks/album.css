@@ -73,15 +73,6 @@
 .album-warning {
   background: #fff4d6; border: 2px dashed #8a5a00; border-radius: 8px; padding: 8px 12px; color: #5a3b00;
 }
-.album-progress { margin-top: 22px; }
-.album-progress p { margin: 0; }
-.album-progress-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-.album-bar { height: 18px; border: 3px solid var(--al-ink); background: #fff; margin-top: 6px; }
-.album-bar i {
-  display: block; height: 100%; transition: width 0.3s;
-  background: repeating-linear-gradient(90deg, #7cc35a 0 12px, #5ea53e 12px 16px);
-}
-.album-hint { font-size: 0.85rem; color: var(--al-muted); }
 
 .album-sleeves {
   list-style: none; margin: 0; padding: 0; display: grid;
@@ -125,21 +116,6 @@
 }
 .album-stamp-btn[aria-pressed="true"] { background: var(--al-green); color: #fff; }
 
-.album-lower {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 36px;
-}
-.album-box { background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 10px; padding: 18px; min-width: 0; }
-.album-box h2 { font-family: var(--font-body); font-weight: 400; font-size: 1.5rem; color: var(--al-green); margin: 0 0 12px; }
-.album-levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.album-level + .album-level { border-top: 2px dotted #2b211866; padding-top: 14px; }
-.album-level-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.album-level-num {
-  width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; background: var(--al-gold);
-  border: 3px solid var(--al-ink); font-size: 1rem; font-weight: 700;
-}
-.album-level h3 { margin: 0; font-size: 1.05rem; flex: 1; min-width: 0; }
-.album-level-count { font-size: 0.78rem; color: var(--al-muted); white-space: nowrap; }
-.album-level p { margin: 2px 0 0; }
 
 /* Shared sections below the dashboard: each reads as a cream album page. */
 .look-album .result-shell-section { background: transparent; padding-top: 28px; }
@@ -315,7 +291,6 @@
   .album-binder::before { display: none; }
   .album-page, .album-page-left, .album-page-right { padding: 22px 18px; }
   .album-page-left { border-bottom: 3px dashed #d6caa8; }
-  .album-lower { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
   .album-sleeves { grid-template-columns: 1fr; }
@@ -355,17 +330,6 @@
   .look-album.look-album .garden-sketch-meta { flex-wrap: wrap; }
 }
 
-/* Season quests: checkable planting tasks under each stage. */
-/* Quests flow into as many columns as fit, so a long stage doesn't leave the box half empty. */
-.album-quests {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: 6px 18px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-}
-.album-quests li { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.album-quests label { cursor: pointer; }
-.album-quests input { width: 18px; height: 18px; accent-color: var(--al-green); flex-shrink: 0; }
-.album-quests li.done label { text-decoration: line-through; color: var(--al-muted); }
-.album-quest-xp { color: var(--al-red); font-size: 0.75rem; }
 
 /* ===== Results layout: spread → plant cards → quests + level → notes tabs → chat ===== */
 .look-album .album-binder { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); }
@@ -404,8 +368,6 @@
 .look-album .album-guide dd { margin: 0; }
 .look-album .album-guide-note { color: var(--al-muted); }
 
-/* Column widths come from the content (set inline as --lower-cols); each box is only as tall as it needs. */
-.look-album .album-lower { grid-template-columns: var(--lower-cols, minmax(0, 1fr) minmax(0, 1fr)); align-items: start; }
 
 /* Folded editor: the heading is the toggle. */
 .look-album .garden-sketch-editor > summary { cursor: pointer; list-style: none; }
@@ -435,7 +397,6 @@
   .look-album .album-binder { grid-template-columns: minmax(0, 1fr); }
   .look-album .album-binder::before { display: none; }
   .look-album .album-cards-section .album-sleeves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .look-album .album-lower { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .look-album .album-cards-section .album-sleeves { grid-template-columns: minmax(0, 1fr); }
@@ -456,24 +417,10 @@
   100% { outline: 4px solid transparent; outline-offset: 4px; }
 }
 
-/* The box shrink-wraps its plants: a small set is a small shelf, a big set fills the page and wraps. */
-.album-totals {
-  margin-top: 28px; width: fit-content; max-width: 100%; box-sizing: border-box;
-  background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 12px;
-  padding: 18px clamp(14px, 3vw, 28px);
-}
-.album-totals-row {
-  list-style: none; margin: 0 0 16px; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px;
-}
-.album-totals-row li { display: grid; justify-items: center; align-content: end; gap: 2px; width: 84px; text-align: center; }
-.album-totals-name { font-size: 0.8rem; color: var(--al-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .album-card.is-spotlit { animation: none; outline: 4px solid var(--al-gold); outline-offset: 4px; }
 }
-.album-totals .album-section-title { color: var(--al-ink); }
-.album-totals .album-section-title { margin-top: 0; }
 
 .garden-helper { margin-top: 28px; }
 
@@ -544,3 +491,91 @@
 
 /* Inside Garden notes the tab already names the section, so its own heading is dropped on screen. */
 @media screen { .notes-tabs .result-section-heading { display: none; } }
+
+/* ===== Season progress: level banner → quests | badges → harvest shelf =====
+   A fixed structure (like Duolingo's profile cards or Steam's achievement page):
+   the content changes, the layout doesn't. */
+.album-season { margin-top: 40px; display: grid; gap: 16px; }
+.album-season > .album-section-title { margin-bottom: 0; }
+
+.album-box {
+  background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 12px;
+  padding: 18px 20px; min-width: 0; display: flex; flex-direction: column;
+}
+.album-box-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid #2b21181f;
+}
+.album-box-head h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--al-green); }
+.album-box-meta { font-size: 0.8rem; color: var(--al-muted); }
+.album-box-empty { margin: 0; color: var(--al-muted); }
+
+/* Banner: who you are (level) on the left, the season in four numbers on the right. */
+.album-hero {
+  display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.6fr); align-items: center; gap: 20px 28px;
+  background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 12px; padding: 18px 22px;
+}
+.album-hero-stats {
+  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.album-hero-stats li {
+  display: grid; gap: 2px; padding: 10px 12px; border: 2px solid #2b211833; border-radius: 10px; background: #fffdf5;
+}
+.album-hero-stats strong { font-size: 1.5rem; line-height: 1.1; color: var(--al-ink); }
+.album-hero-stats small { font-size: 0.95rem; color: var(--al-muted); }
+.album-hero-stats span { font-size: 0.78rem; color: var(--al-muted); }
+
+/* Quests and badges: equal columns, equal heights. */
+.look-album .album-lower { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+
+.album-stages { display: grid; gap: 12px; }
+.album-stage-title { margin: 0 0 4px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--al-red); }
+.album-quests { list-style: none; margin: 0; padding: 0; }
+.album-quests li {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 2px; border-bottom: 1px dashed #2b211833;
+}
+.album-quests li:last-child { border-bottom: 0; }
+.album-quests input { width: 18px; height: 18px; margin: 0; accent-color: var(--al-green); flex-shrink: 0; cursor: pointer; }
+.album-quests label { flex: 1; min-width: 0; cursor: pointer; }
+.album-quests li.done label { text-decoration: line-through; color: var(--al-muted); }
+.album-quest-xp {
+  flex-shrink: 0; font-size: 0.72rem; color: var(--al-ink); background: #f6d98a; border: 2px solid var(--al-ink);
+  border-radius: 999px; padding: 1px 8px;
+}
+.album-quests li.done .album-quest-xp { background: transparent; color: var(--al-muted); border-color: #2b211855; }
+/* Pinned to the card's bottom, so a short list still ends level with the badges. */
+.album-quests-foot { margin-top: auto; padding-top: 12px; display: grid; gap: 12px; }
+.album-quests-progress { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 2px solid #2b21181f; }
+.album-quests-progress span { flex-shrink: 0; font-size: 0.8rem; color: var(--al-muted); }
+.album-mini-bar { flex: 1; height: 12px; border: 2px solid var(--al-ink); border-radius: 999px; background: #fffdf5; overflow: hidden; }
+.album-mini-bar i {
+  display: block; height: 100%; transition: width 0.3s;
+  background: repeating-linear-gradient(90deg, #7cc35a 0 12px, #5ea53e 12px 16px);
+}
+.album-quests-more {
+  justify-self: start; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-weight: 700; color: var(--al-green); text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* Harvest shelf: the finished set standing on a ledge. */
+.album-totals-row {
+  position: relative; list-style: none; margin: 0; padding: 4px 0 14px;
+  display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 8px 12px;
+}
+.album-totals-row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+  background: #a8774a; border-radius: 3px; box-shadow: inset 0 -3px 0 #6f4b2c;
+}
+.album-totals-row li { display: grid; justify-items: center; align-content: end; width: 92px; padding-bottom: 6px; text-align: center; }
+.album-totals-count { font-size: 0.85rem; }
+.album-totals-name { font-size: 0.78rem; color: var(--al-muted); }
+.album-totals-row li.stamped .album-totals-name { color: var(--al-green); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .album-hero { grid-template-columns: minmax(0, 1fr); }
+  .look-album .album-lower { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .album-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-totals-row li { width: 80px; }
+}
