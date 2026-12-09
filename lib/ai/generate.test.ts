@@ -34,6 +34,7 @@ describe("provider fallback", () => {
       prompt: "p",
       schema: {},
       parse,
+      retryDelayMs: 0,
     });
     expect(calls).toEqual(["a", "a", "b", "b", "c"]);
     expect(result.provider).toBe("c");
@@ -65,6 +66,43 @@ describe("provider fallback", () => {
     });
     expect(result.plan).toBeNull();
     expect(result.busy).toBe(true);
+  });
+
+  test("reports busy from the last provider's failure, not an earlier one", async () => {
+    // A retired custom model answering 429/503 must not relabel a later validation failure as "busy".
+    const deadThenInvalid = await generateWithProviders({
+      providers: [
+        fakeProvider("retired", [{ ok: false, status: 429 }], []),
+        fakeProvider("default", [{ ok: true, status: 200, text: "junk" }], []),
+      ],
+      prompt: "p",
+      schema: {},
+      parse,
+      retryDelayMs: 0,
+    });
+    expect(deadThenInvalid.busy).toBe(false);
+
+    const missingThenOverloaded = await generateWithProviders({
+      providers: [
+        fakeProvider("missing", [{ ok: false, status: 404 }], []),
+        fakeProvider("overloaded", [{ ok: false, status: 503 }], []),
+      ],
+      prompt: "p",
+      schema: {},
+      parse,
+      retryDelayMs: 0,
+    });
+    expect(missingThenOverloaded.busy).toBe(true);
+  });
+
+  test("keeps the provider's error message on failed attempts", async () => {
+    const result = await generateWithProviders({
+      providers: [fakeProvider("gone", [{ ok: false, status: 404, error: "models/old is not found" }], [])],
+      prompt: "p",
+      schema: {},
+      parse,
+    });
+    expect(result.attempts[0]).toMatchObject({ outcome: "http-404", detail: "models/old is not found" });
   });
 
   test("orders configured providers Gemini, Groq, then OpenRouter and skips missing keys", () => {

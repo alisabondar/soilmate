@@ -1,6 +1,8 @@
+import { errorText } from "./error-text";
 import type { AiProvider } from "../types";
 
 interface ChatCompletionResponse {
+  error?: { message?: string; status?: string };
   choices?: { message?: { content?: unknown }; finish_reason?: string }[];
 }
 
@@ -40,6 +42,7 @@ export function createOpenAICompatibleProvider({ name, baseUrl, apiKey, model }:
         status: response.status,
         text: response.ok ? String(choice?.message?.content || "").trim() : "",
         finishReason: choice?.finish_reason || "unknown",
+        error: response.ok ? undefined : errorText(data?.error),
       };
     },
   };

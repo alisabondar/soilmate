@@ -309,6 +309,8 @@ export interface AiGenerateResult {
   status: number;
   text: string;
   finishReason: string;
+  /** The provider's own error message on a failed call, for the server logs. */
+  error?: string;
 }
 
 export interface AiProvider {

@@ -29,6 +29,8 @@ export interface CreatePlanResponseOptions {
    * Returning false skips the AI call and serves the starter plan (rate limiting).
    */
   allowAi?: () => boolean;
+  /** Pause before retrying a busy provider; tests pass 0. */
+  retryDelayMs?: number;
 }
 
 export const RATE_LIMITED_WARNING =
@@ -47,6 +49,7 @@ export async function createPlanResponse({
   emit = () => {},
   now = new Date(),
   allowAi = () => true,
+  retryDelayMs,
 }: CreatePlanResponseOptions): Promise<PlanResponseBody> {
   const cacheKey = planCacheKey(plannerInput);
   const cached = getCachedPlan(cacheKey);
@@ -84,6 +87,7 @@ export async function createPlanResponse({
     schema: GARDEN_PLAN_RESPONSE_SCHEMA,
     parse: (text) => parseGardenPlanFromLlmText(text, plannerInput, { climate, today: now }),
     onProvider: (provider) => emit({ type: "generating", provider }),
+    retryDelayMs,
   });
 
   if (result.plan) {

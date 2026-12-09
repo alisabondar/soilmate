@@ -21,6 +21,8 @@ export interface GenerateOptions<T> {
   parse: (text: string) => T | null;
   fetchImpl?: typeof fetch;
   onProvider?: (name: string) => void;
+  /** Pause before retrying a 429/5xx, so an overloaded model gets a moment to recover. */
+  retryDelayMs?: number;
 }
 
 export type GenerateOutcome<T> =
@@ -34,8 +36,11 @@ export async function generateWithProviders<T>({
   parse,
   fetchImpl,
   onProvider,
+  retryDelayMs = 1500,
 }: GenerateOptions<T>): Promise<GenerateOutcome<T>> {
   const attempts: AiAttempt[] = [];
+  // Set by each failed attempt, so the result describes the last failure (the fallback model's),
+  // not an earlier provider's: a retired custom model must not label every failure "busy".
   let busy = false;
 
   for (const provider of providers) {
@@ -57,9 +62,10 @@ export async function generateWithProviders<T>({
 
       if (!result.ok) {
         const retryable = result.status === 429 || result.status >= 500;
-        busy ||= retryable;
-        attempts.push({ provider: provider.name, attempt, outcome: `http-${result.status}` });
+        busy = retryable;
+        attempts.push({ provider: provider.name, attempt, outcome: `http-${result.status}`, detail: result.error });
         if (retryable) {
+          if (attempt === 1 && retryDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
           continue;
         }
         break;
@@ -70,6 +76,7 @@ export async function generateWithProviders<T>({
         attempts.push({ provider: provider.name, attempt, outcome: "ok" });
         return { plan, provider: provider.name, attempts };
       }
+      busy = false;
       attempts.push({
         provider: provider.name,
         attempt,

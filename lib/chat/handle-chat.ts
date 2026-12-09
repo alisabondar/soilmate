@@ -27,6 +27,8 @@ export interface HandleChatOptions {
   providers: AiProvider[];
   fetchImpl?: typeof fetch;
   now?: number;
+  /** Pause before retrying a busy provider; tests pass 0. */
+  retryDelayMs?: number;
 }
 
 const CHAT_CACHE_TTL_MS = 60 * 60 * 1000;
@@ -73,6 +75,7 @@ export async function handleChat({
   providers,
   fetchImpl,
   now = Date.now(),
+  retryDelayMs,
 }: HandleChatOptions): Promise<{ status: number; body: ChatResponseBody }> {
   const summary = chatPlanSummary(plan);
   const history = recentMessages(messages);
@@ -101,6 +104,7 @@ export async function handleChat({
     schema: CHAT_RESPONSE_SCHEMA,
     parse: (text) => parseChatResponse(text, plan),
     fetchImpl,
+    retryDelayMs,
   });
   if (!result.plan) {
     console.warn("Garden chat fell back to the unavailable reply", { attempts: result.attempts });

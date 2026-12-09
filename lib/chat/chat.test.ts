@@ -113,7 +113,7 @@ describe("handleChat", () => {
     expect(none).toEqual({ status: 200, body: { reply: UNAVAILABLE_REPLY, suggestions: [], unavailable: true } });
 
     const failing: AiProvider = { name: "down", generate: async () => ({ ok: false, status: 503, text: "", finishReason: "unknown" }) };
-    const failed = await handleChat({ plan, messages: ask("Is this a good layout?"), providers: [failing] });
+    const failed = await handleChat({ plan, messages: ask("Is this a good layout?"), providers: [failing], retryDelayMs: 0 });
     expect(failed.body.unavailable).toBe(true);
   });
 

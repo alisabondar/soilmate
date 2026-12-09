@@ -1,3 +1,4 @@
+import { errorText } from "./error-text";
 import type { AiProvider } from "../types";
 
 interface GeminiCandidate {
@@ -6,6 +7,7 @@ interface GeminiCandidate {
 }
 
 interface GeminiResponse {
+  error?: { message?: string; status?: string };
   candidates?: GeminiCandidate[];
 }
 
@@ -45,6 +47,7 @@ export function createGeminiProvider({ apiKey, model = DEFAULT_GEMINI_MODEL }: {
         status: response.status,
         text: response.ok ? extractText(candidate) : "",
         finishReason: candidate?.finishReason || "unknown",
+        error: response.ok ? undefined : errorText(data?.error),
       };
     },
   };

@@ -56,7 +56,7 @@ describe("plan progress events", () => {
 
   test("reports climate, then each provider tried, in order", async () => {
     const { events, emit } = collect();
-    const body = await createPlanResponse({ plannerInput, providers: [failing("down:a"), valid], lookupClimate, emit, now });
+    const body = await createPlanResponse({ plannerInput, providers: [failing("down:a"), valid], lookupClimate, emit, now, retryDelayMs: 0 });
     expect(events.map((event) => [event.type, event.provider ?? null])).toEqual([
       ["climate", null],
       ["generating", "down:a"],
