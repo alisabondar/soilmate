@@ -52,16 +52,59 @@
 .album-page-right { padding-left: 40px; }
 
 .look-album .album-headline {
-  font-family: var(--font-body); font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem);
-  line-height: 1.05; margin: 10px 0; color: var(--al-green);
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  line-height: 1; margin: 0; color: var(--al-green-dark);
+}
+
+/* The header: the title and tallies, with the plan's seed packets fanned out beside them. */
+.album-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; margin: 0 0 16px; }
+.album-tally { margin: 14px 0 0; font-size: 1.15rem; color: var(--al-ink); }
+.album-tally strong { color: var(--al-red); font-weight: 700; }
+.album-head .album-inputs { margin: 10px 0 0; color: #5d5142; font-size: 0.95rem; }
+.album-packets { list-style: none; margin: 0; padding: 22px 28px 14px; display: flex; }
+.album-packet {
+  width: 122px; position: relative; margin-inline: -8px; background: #fbf4df;
+  border: 3px solid var(--al-ink); border-radius: 3px 3px 8px 8px; box-shadow: 0 6px 0 #142219;
+  --off: calc(var(--i) - (var(--n) - 1) / 2);
+  transform: rotate(calc(var(--off) * 6deg)) translateY(calc(var(--off) * var(--off) * 5px));
+}
+.album-packet-top {
+  height: 30px; padding: 5px 8px 0; background: var(--rar); color: #fff;
+  font-family: var(--font-display); font-size: 0.78rem;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 92% 100%, 84% 72%, 76% 100%, 68% 72%, 60% 100%, 52% 72%, 44% 100%, 36% 72%, 28% 100%, 20% 72%, 12% 100%, 4% 72%, 0 90%);
+}
+.album-packet-window {
+  margin: 4px 8px 0; height: 78px; border: 2px solid var(--al-ink);
+  border-radius: 50% 50% 5px 5px / 28% 28% 5px 5px;
+  background: linear-gradient(var(--bg) 70%, #7a5532 70% 73%, #8a6240 73%);
+  display: grid; place-items: end center; padding-bottom: 18px; overflow: hidden;
+}
+.album-packet-name { font-family: var(--font-display); font-size: 0.98rem; margin: 6px 8px 0; color: var(--al-ink); }
+.album-packet-qty { margin: 0 8px 8px; font-size: 0.78rem; color: #5d5142; }
+@media (max-width: 860px) {
+  .album-head { grid-template-columns: 1fr; gap: 8px; }
+  .album-packets { justify-content: center; padding-inline: 12px; }
+}
+@media (max-width: 560px) {
+  .album-packets { padding: 16px 8px 8px; }
+  .album-packet { width: 68px; margin-inline: -7px; border-width: 2px; box-shadow: 0 4px 0 #142219; }
+  .album-packet-top { height: 18px; font-size: 0.5rem; padding: 3px 4px 0; }
+  .album-packet-window { height: 62px; margin: 3px 4px 0; padding-bottom: 8px; border-width: 2px; }
+  /* Scale 2 instead of 3: the sprite sets its size inline, so override the variables it reads. */
+  .album-packet-window .pixel-sprite { --sprite-w: 32px !important; --sprite-h: 48px !important; }
+  .album-packet-name { font-size: 0.68rem; line-height: 1.1; margin: 4px 4px 0; overflow-wrap: anywhere; }
+  .album-packet-qty { font-size: 0.58rem; margin: 1px 4px 5px; }
+}
+@media print {
+  .album-packets { display: none; }
+  .album-head { grid-template-columns: 1fr; }
 }
 /* One-time note under the headline, the first time a plan lands in the albums. */
 .album-saved {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: fit-content; max-width: 100%;
-  background: #fff4d6; border: 2px solid var(--al-ink); border-radius: 8px; padding: 6px 8px 6px 12px;
-  color: var(--al-ink); font-weight: 600; margin: 0 0 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; max-width: 100%;
+  color: #5d5142; font-size: 0.85rem; margin: 0 0 12px;
 }
-.album-saved .album-btn { padding: 2px 14px; font-size: 0.95rem; box-shadow: 0 3px 0 var(--al-green-dark); }
+.album-saved .album-btn { padding: 1px 10px; font-size: 0.8rem; box-shadow: 0 2px 0 var(--al-green-dark); }
 /* The forecast's frost note under the turf chips. */
 .album-frost {
   background: #fff4d6; border: 2px solid var(--al-ink); border-radius: 8px; padding: 6px 12px;

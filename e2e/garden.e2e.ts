@@ -43,7 +43,7 @@ const groupQuantities = (page: Page) => page.locator(".plant-group-table tbody t
 test("the three planner steps produce a starter plan", async ({ page }) => {
   await planGarden(page);
   await expect(page.locator("main.look-album")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Your garden" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your garden", exact: true })).toBeVisible();
   await expect(page.locator(".diorama-patch").first()).toBeVisible();
   expect((await groupNames(page)).length).toBeGreaterThanOrEqual(3);
 });

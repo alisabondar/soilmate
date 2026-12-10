@@ -13,6 +13,7 @@ import { BADGES, XP_REWARDS } from "../../../lib/progress";
 import { BadgeShelf, GardenerLevel, useEarnedBadgeCount } from "../progress/GardenerPanel";
 import { recordProgress } from "../progress/store";
 import PixelSprite from "../PixelSprite";
+import SeedPacketFan from "./SeedPacketFan";
 import type { LookDashboardProps } from "./types";
 import "./album.css";
 
@@ -209,9 +210,7 @@ export default function AlbumDashboard({
   const collected = cards.filter((card) => stamps[card.name.toLowerCase()]).length;
   const levels = groupGuideByTiming(plan.plantingGuide);
   const totalPlants = cards.reduce((sum, card) => sum + card.quantity, 0);
-  const headline = cards.length
-    ? `Your ${cards.length}-card garden set`
-    : "Your garden album";
+  const headline = cards.length ? "Your garden set" : "Your garden album";
 
   const guideByName = useMemo(
     () => new Map(plan.plantingGuide.map((entry) => [entry.plantName.toLowerCase(), entry])),
@@ -319,17 +318,30 @@ export default function AlbumDashboard({
       {/* 1. The spread: what this plan is (top) and the garden itself, full width, below it. */}
       <div className="album-binder album-binder-stacked">
         <div className="album-page album-page-left">
-          <h1 id="album-headline" className="album-headline">{headline}</h1>
+          <header className="album-head">
+            <div className="album-head-text">
+              <h1 id="album-headline" className="album-headline">{headline}</h1>
+              {cards.length ? (
+                <p className="album-tally">
+                  <strong>{cards.length} {cards.length === 1 ? "packet" : "packets"}</strong> to plant,{" "}
+                  <strong>{totalPlants.toLocaleString()} {totalPlants === 1 ? "plant" : "plants"}</strong> to grow
+                </p>
+              ) : null}
+              {inputSummary ? (
+                <p className="album-inputs">
+                  {inputSummary}
+                  {recommendedSetup ? <> · <strong>Best fit: {recommendedSetup}</strong></> : null}
+                </p>
+              ) : null}
+            </div>
+            <SeedPacketFan
+              packets={cards.map((card) => ({ name: card.name, quantity: card.quantity, ...RARITY_COLORS[card.rarity] }))}
+            />
+          </header>
           {savedNote ? (
             <p className="album-saved no-print">
               Saved to your albums. They live in this browser only, so download a backup to keep them safe.
               <button type="button" className="album-btn" onClick={() => downloadBackup()}>Download backup</button>
-            </p>
-          ) : null}
-          {inputSummary ? (
-            <p className="album-inputs">
-              {inputSummary}
-              {recommendedSetup ? <> · <strong>Best fit: {recommendedSetup}</strong></> : null}
             </p>
           ) : null}
           {amounts && onAmountsChange ? (
