@@ -192,6 +192,11 @@
   color: #fff8e8;
 }
 
+.progress-toast.notice {
+  background: var(--al-page);
+  color: var(--al-ink);
+}
+
 @keyframes toast-in {
   from { transform: translateY(8px); opacity: 0; }
   to { transform: none; opacity: 1; }

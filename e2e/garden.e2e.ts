@@ -173,11 +173,10 @@ test("Rosie guides the planner and says oops until the answers are fixed", async
   await expect(rosie).toHaveAttribute("src", "/rosie/curious.svg");
 });
 
-test("the first save says where albums live, once", async ({ page }) => {
+test("the first save shows a quiet saved pop-up, once", async ({ page }) => {
   await planGarden(page);
-  const saved = page.locator("p.album-saved");
-  await expect(saved).toContainText("Saved to your albums. They live in this browser only");
-  await expect(saved.getByRole("button", { name: "Download backup" })).toBeVisible();
+  const saved = page.locator(".progress-toast.notice", { hasText: "Saved to your albums" });
+  await expect(saved).toBeVisible();
 
   await page.reload();
   await expect(page.locator("#album-headline")).toBeVisible();
@@ -241,7 +240,7 @@ test("no 'saved' note when the browser won't store the album", async ({ page }) 
   await planGarden(page);
   await expect.poll(() => page.evaluate(() => (window as unknown as { albumWrites: number }).albumWrites)).toBeGreaterThan(0);
   await expect(page.locator("#album-headline")).toBeVisible();
-  await expect(page.locator("p.album-saved")).toHaveCount(0);
+  await expect(page.locator(".progress-toast.notice")).toHaveCount(0);
 });
 
 test("sample gardens float without a lawn, and tabs name the beds instead of a label", async ({ page }) => {

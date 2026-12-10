@@ -57,10 +57,11 @@
 }
 
 /* The header: the title and tallies, with the plan's seed packets fanned out beside them. */
-.album-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; margin: 0 0 16px; }
+.album-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; margin: 0 0 30px; }
 .album-tally { margin: 14px 0 0; font-size: 1.15rem; color: var(--al-ink); }
 .album-tally strong { color: var(--al-red); font-weight: 700; }
 .album-head .album-inputs { margin: 10px 0 0; color: #5d5142; font-size: 0.95rem; }
+.album-head .album-amounts { margin: 18px 0 0; }
 .album-packets { list-style: none; margin: 0; padding: 22px 28px 14px; display: flex; }
 .album-packet {
   width: 122px; position: relative; margin-inline: -8px; background: #fbf4df;
@@ -86,6 +87,7 @@
   .album-packets { justify-content: center; padding-inline: 12px; }
 }
 @media (max-width: 560px) {
+  .album-tally { font-size: 1rem; text-wrap: balance; }
   .album-packets { padding: 16px 8px 8px; }
   .album-packet { width: 68px; margin-inline: -7px; border-width: 2px; box-shadow: 0 4px 0 #142219; }
   .album-packet-top { height: 18px; font-size: 0.5rem; padding: 3px 4px 0; }
@@ -385,14 +387,20 @@
 .look-album .album-section-title,
 .look-album .notes-tabs-title { color: var(--al-page); }
 
+/* Home turf: one strip of four facts under the header, divided like a seed-packet label. */
 .look-album .album-turf-chips {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 6px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0 6px;
+  border: 2px solid var(--al-ink); border-radius: 10px; background: #fffdf5; overflow: hidden;
 }
-.look-album .album-turf-chips div {
-  border: 2px solid var(--al-ink); border-radius: 8px; background: #fffdf5; padding: 6px 10px;
+.look-album .album-turf-chips div { padding: 10px 14px; }
+.look-album .album-turf-chips div + div { border-left: 2px dashed #d6caa8; }
+.look-album .album-turf-chips dt { font-size: 0.8rem; color: #5d5142; }
+.look-album .album-turf-chips dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.25rem; color: var(--al-green-dark); }
+@media (max-width: 560px) {
+  .look-album .album-turf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .look-album .album-turf-chips div:nth-child(3) { border-left: 0; }
+  .look-album .album-turf-chips div:nth-child(n + 3) { border-top: 2px dashed #d6caa8; }
 }
-.look-album .album-turf-chips dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--al-muted); }
-.look-album .album-turf-chips dd { margin: 0; font-size: 1rem; color: var(--al-ink); }
 
 .look-album .album-cards-section { margin-top: 34px; }
 .look-album .album-cards-section .album-sleeves { grid-template-columns: repeat(3, minmax(0, 1fr)); }

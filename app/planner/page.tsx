@@ -744,7 +744,7 @@ function PlannerForm() {
                       <textarea
                         rows={4}
                         maxLength={PREFERENCES_MAX_LENGTH}
-                        placeholder="Tomatoes, pollinator friendly, low watering, budget conscious..."
+                        placeholder="Tomatoes, pollinator-friendly, drought-tolerant, budget-friendly..."
                         value={formValues.preferences}
                         onChange={(event) => updateField("preferences", event.target.value)}
                       />
@@ -784,7 +784,7 @@ function PlannerForm() {
 const ROSIE_STEP_LINES = [
   "Hi, I'm Rosie! Three quick steps and your garden is ready. First, where is it? Your ZIP code tells me your zone and frost dates.",
   "How big is each bed and which side gets the most sun?",
-  "Tap the plants you'd love to grow. Got favorites or rules, like low watering? Add them under Preferences.",
+  "Tap the plants you'd love to grow. Got favorites or needs, like drought-tolerant plants? Add them under Preferences.",
 ];
 
 export default function PlannerPage() {

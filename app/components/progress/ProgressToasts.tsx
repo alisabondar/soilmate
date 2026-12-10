@@ -3,16 +3,16 @@
 import { useEffect, useState } from "react";
 import { levelFor } from "../../../lib/progress";
 import type { AwardResult } from "../../../lib/progress";
-import { PROGRESS_EVENT } from "./store";
+import { NOTICE_EVENT, PROGRESS_EVENT } from "./store";
 import "./progress.css";
 
 interface Toast {
   id: number;
   text: string;
-  kind: "xp" | "level" | "badge";
+  kind: "xp" | "level" | "badge" | "notice";
 }
 
-/** Short pop-ups for XP, level-ups, and new badges. Announced politely to screen readers. */
+/** Short pop-ups for XP, level-ups, new badges and quiet notices. Announced politely to screen readers. */
 export default function ProgressToasts() {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -35,8 +35,22 @@ export default function ProgressToasts() {
         setToasts((current) => current.filter((toast) => !added.some((item) => item.id === toast.id)));
       }, 3600);
     }
+    function onNotice(event: Event) {
+      const text = (event as CustomEvent<string>).detail;
+      if (!text) return;
+      const toast: Toast = { id: nextId++, text, kind: "notice" };
+      // The same notice twice in a row (e.g. an effect re-running) shows once.
+      setToasts((current) =>
+        current.some((item) => item.kind === "notice" && item.text === text) ? current : [...current, toast].slice(-4),
+      );
+      window.setTimeout(() => setToasts((current) => current.filter((item) => item.id !== toast.id)), 4000);
+    }
     window.addEventListener(PROGRESS_EVENT, onProgress);
-    return () => window.removeEventListener(PROGRESS_EVENT, onProgress);
+    window.addEventListener(NOTICE_EVENT, onNotice);
+    return () => {
+      window.removeEventListener(PROGRESS_EVENT, onProgress);
+      window.removeEventListener(NOTICE_EVENT, onNotice);
+    };
   }, []);
 
   return (

@@ -11,7 +11,7 @@ import { downloadBackup } from "../albums/BackupBar";
 import BedEditor from "../BedEditor";
 import { BADGES, XP_REWARDS } from "../../../lib/progress";
 import { BadgeShelf, GardenerLevel, useEarnedBadgeCount } from "../progress/GardenerPanel";
-import { recordProgress } from "../progress/store";
+import { recordProgress, showNotice } from "../progress/store";
 import PixelSprite from "../PixelSprite";
 import SeedPacketFan from "./SeedPacketFan";
 import type { LookDashboardProps } from "./types";
@@ -137,6 +137,10 @@ export default function AlbumDashboard({
     [cards],
   );
   const [stamps, setStamps] = useState<Record<string, Stamp>>({});
+  // The first save of a plan gets a quiet pop-up, not a banner.
+  useEffect(() => {
+    if (savedNote) showNotice("Saved to your albums");
+  }, [savedNote]);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
 
   useEffect(() => {
@@ -333,37 +337,30 @@ export default function AlbumDashboard({
                   {recommendedSetup ? <> · <strong>Best fit: {recommendedSetup}</strong></> : null}
                 </p>
               ) : null}
+              {amounts && onAmountsChange ? (
+                <div className="album-amounts no-print" role="radiogroup" aria-label="How many plants">
+                  {(["starter", "ambitious"] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      role="radio"
+                      aria-checked={amounts === mode}
+                      className={amounts === mode ? "is-on" : undefined}
+                      onClick={() => onAmountsChange(mode)}
+                      title={mode === "starter" ? "A manageable first planting" : "Every bed planted full"}
+                    >
+                      {mode === "starter" ? "Starter" : "Ambitious"}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </div>
             <SeedPacketFan
               packets={cards.map((card) => ({ name: card.name, quantity: card.quantity, ...RARITY_COLORS[card.rarity] }))}
             />
           </header>
-          {savedNote ? (
-            <p className="album-saved no-print">
-              Saved to your albums. They live in this browser only, so download a backup to keep them safe.
-              <button type="button" className="album-btn" onClick={() => downloadBackup()}>Download backup</button>
-            </p>
-          ) : null}
-          {amounts && onAmountsChange ? (
-            <div className="album-amounts no-print" role="radiogroup" aria-label="How many plants">
-              {(["starter", "ambitious"] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  role="radio"
-                  aria-checked={amounts === mode}
-                  className={amounts === mode ? "is-on" : undefined}
-                  onClick={() => onAmountsChange(mode)}
-                  title={mode === "starter" ? "A manageable first planting" : "Every bed planted full"}
-                >
-                  {mode === "starter" ? "Starter" : "Ambitious"}
-                </button>
-              ))}
-            </div>
-          ) : null}
           {/* Starter plans all share one generic summary, so only an AI plan's own summary is shown. */}
           {plan.summary && !warning ? <p className="album-lead">{plan.summary}</p> : null}
-          {warning ? <p className="album-warning" role="note">{warning}</p> : null}
           {climate ? (
             <dl className="album-turf-chips" aria-label="Home turf">
               <div><dt>Zone</dt><dd className="px">{climate.hardinessZone || "Unknown"}</dd></div>

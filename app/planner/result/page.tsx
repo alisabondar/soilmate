@@ -592,7 +592,6 @@ export default function PlannerResultPage() {
                         ) : null}
                       </div>
                     </div>
-                    {result.apiWarning ? <p className="result-warning">{result.apiWarning}</p> : null}
                   </>
                 ) : null}
 

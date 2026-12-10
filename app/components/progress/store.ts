@@ -6,6 +6,12 @@ import type { AwardResult, ProgressEvent, ProgressState } from "../../../lib/pro
 
 const STORAGE_KEY = "soilmate_progress";
 export const PROGRESS_EVENT = "soilmate:progress";
+/** A short, quiet confirmation (e.g. "Saved to your albums") shown with the progress pop-ups. */
+export const NOTICE_EVENT = "soilmate:notice";
+
+export function showNotice(text: string) {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(NOTICE_EVENT, { detail: text }));
+}
 
 export function loadProgress(): ProgressState {
   if (typeof window === "undefined") {
