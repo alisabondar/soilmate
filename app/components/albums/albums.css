@@ -94,6 +94,23 @@
   cursor: pointer;
 }
 
+.album-shelf-undo {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--al-ink);
+}
+
+.album-shelf-undo button {
+  margin-left: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--al-red);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .nav-albums-link {
   color: inherit;
   font-weight: 700;

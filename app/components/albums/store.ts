@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { hasAlbum, parseAlbums, removeAlbum, upsertAlbum } from "../../../lib/saved-albums";
+import { albumId, hasAlbum, parseAlbums, removeAlbum, restoreAlbum, upsertAlbum } from "../../../lib/saved-albums";
 import type { SavedAlbum } from "../../../lib/saved-albums";
 import { PLANNER_RESULT_KEY, writeSessionJson } from "../../../lib/session-storage";
 import type { StoredPlannerResult } from "../../../lib/types";
@@ -46,6 +46,16 @@ export function saveAlbum(result: StoredPlannerResult): "created" | "updated" | 
 
 export function deleteAlbum(id: string) {
   storeAlbums(removeAlbum(loadAlbums(), id));
+}
+
+/** Undoes deleteAlbum. */
+export function putBackAlbum(album: SavedAlbum) {
+  storeAlbums(restoreAlbum(loadAlbums(), album));
+}
+
+/** The saved copy of this garden, if there is one. */
+export function savedCopy(result: StoredPlannerResult): StoredPlannerResult | undefined {
+  return loadAlbums().find((album) => album.id === albumId(result))?.result;
 }
 
 /** Opens a saved album on the results page. */

@@ -29,7 +29,11 @@ export function recordProgress(event: ProgressEvent): AwardResult {
   const current = loadProgress();
   const result = award(current, event);
   if (result.state !== current) {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(result.state));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(result.state));
+    } catch {
+      // Storage full or disabled: this XP won't be kept.
+    }
   }
   if (result.xpGained > 0 || result.newBadges.length > 0) {
     window.dispatchEvent(new CustomEvent<AwardResult>(PROGRESS_EVENT, { detail: result }));

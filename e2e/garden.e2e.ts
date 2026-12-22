@@ -224,7 +224,7 @@ test("Tab completes a chat question", async ({ page }) => {
   await expect(input).toHaveValue(/^how far apart should I plant the .+\?$/);
 });
 
-test("no 'saved' note when the browser won't store the album", async ({ page }) => {
+test("says so when the browser won't store the album", async ({ page }) => {
   // Storage full or blocked: every write of the albums fails.
   await page.addInitScript(() => {
     const setItem = Storage.prototype.setItem;
@@ -240,7 +240,8 @@ test("no 'saved' note when the browser won't store the album", async ({ page }) 
   await planGarden(page);
   await expect.poll(() => page.evaluate(() => (window as unknown as { albumWrites: number }).albumWrites)).toBeGreaterThan(0);
   await expect(page.locator("#album-headline")).toBeVisible();
-  await expect(page.locator(".progress-toast.notice")).toHaveCount(0);
+  await expect(page.locator(".progress-toast.notice", { hasText: "Saved to your albums" })).toHaveCount(0);
+  await expect(page.locator(".progress-toast.notice")).toContainText("This garden couldn't be saved");
 });
 
 test("sample gardens float without a lawn, and tabs name the beds instead of a label", async ({ page }) => {
@@ -250,4 +251,108 @@ test("sample gardens float without a lawn, and tabs name the beds instead of a l
   await expect(page.locator(".diorama-lawn")).toHaveCount(0);
   await expect(page.getByRole("tab", { name: /Bed 1/ })).toBeVisible();
   await expect(stage.locator(".diorama-bed-name")).toHaveCount(0);
+});
+
+const stampButton = (page: Page, card: number, name: string) =>
+  page.locator(".album-card").nth(card).getByRole("button", { name, exact: true });
+const pressedStamps = (page: Page) => page.locator('.album-stamp-btn[aria-pressed="true"]');
+const doneQuests = (page: Page) => page.locator(".album-quests input:checked");
+const xp = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("soilmate_progress") ?? "{}").xp as number);
+
+test("stamps, quests and XP survive swapping a plant", async ({ page }) => {
+  await planGarden(page);
+  const beforeStamps = await page.evaluate(() => sessionStorage.getItem("soilmate_planner_result") ?? "");
+  const cards = await page.locator(".album-card").count();
+  for (let index = 0; index < cards; index += 1) await stampButton(page, index, "Planted").click();
+  const quests = page.locator(".album-quests input");
+  for (let index = 0; index < cards; index += 1) await quests.nth(index).check();
+
+  // Swap the first plant: only its own card starts over.
+  await page.locator(".album-dash details").evaluateAll((all) => all.forEach((item) => { (item as HTMLDetailsElement).open = true; }));
+  await page.locator(".plant-group-table tbody tr").first().getByRole("combobox").click();
+  await page.getByRole("option").nth(1).click();
+  await expect(pressedStamps(page)).toHaveCount(cards - 1);
+  await expect(doneQuests(page)).toHaveCount(cards - 1);
+
+  // Taking a stamp off and on again pays nothing more, even after the swap.
+  const earned = await xp(page);
+  const kept = await page.locator(".album-card", { has: pressedStamps(page) }).first().locator(".album-card-name").innerText();
+  const keptStamp = page.locator(".album-card", { hasText: kept }).getByRole("button", { name: "Planted", exact: true });
+  await keptStamp.click();
+  await expect(pressedStamps(page)).toHaveCount(cards - 2);
+  await keptStamp.click();
+  await expect(pressedStamps(page)).toHaveCount(cards - 1);
+  expect(await xp(page)).toBe(earned);
+
+  await page.reload();
+  await expect(pressedStamps(page)).toHaveCount(cards - 1);
+
+  // A phone bringing back an old tab still shows the saved stamps.
+  await page.evaluate((old) => sessionStorage.setItem("soilmate_planner_result", old), beforeStamps);
+  await page.reload();
+  await expect(pressedStamps(page)).toHaveCount(cards - 1);
+});
+
+/** Makes a plan, then rewrites the saved copy, as if it had been made earlier or by an older version. */
+async function planGardenThen(page: Page, change: string) {
+  await planGarden(page);
+  await page.evaluate((body) => {
+    const result = JSON.parse(sessionStorage.getItem("soilmate_planner_result") ?? "{}");
+    new Function("result", body)(result);
+    localStorage.removeItem("soilmate_albums");
+    sessionStorage.setItem("soilmate_planner_result", JSON.stringify(result));
+  }, change);
+}
+
+test("stamps saved before they moved into the garden still show", async ({ page }) => {
+  await planGardenThen(page, `
+    delete result.stamps; delete result.quests; delete result.progressKey; delete result.updatedAt;
+    const names = [...new Set(result.plan.layout.plants.map((plant) => plant.name.toLowerCase()))].sort();
+    let hash = 5381;
+    for (const letter of names.join("|")) hash = ((hash << 5) + hash + letter.charCodeAt(0)) | 0;
+    const key = "soilmate_album_" + (hash >>> 0).toString(36);
+    localStorage.setItem(key, JSON.stringify({ [names[0]]: "growing" }));
+    localStorage.setItem(key + "_quests", JSON.stringify([names[0]]));
+  `);
+  await page.reload();
+  await expect(pressedStamps(page)).toHaveText(["Growing"]);
+  await expect(doneQuests(page)).toHaveCount(1);
+});
+
+const DENVER = `{ hardinessZone: "5b", temperatureRange: null, forecast: null,
+  frost: { lastSpringFrost: "05-04", firstFallFrost: "10-07", growingSeasonDays: 156, yearsAnalyzed: 5 } }`;
+
+test("a winter plan opened in spring says what to plant now, and warns of tonight's frost", async ({ page }) => {
+  await page.route("**/api/climate", (route) => route.fulfill({
+    json: { climate: { hardinessZone: "5b", temperatureRange: null, frost: null,
+      forecast: { days: [{ date: "2027-05-10", minC: -1, maxC: 12 }], frostDays: ["2027-05-10"], frostWarning: true } } },
+  }));
+  await planGardenThen(page, `
+    result.generatedAt = result.aiGeneratedAt = "2026-12-22T12:00:00.000Z";
+    result.climate = ${DENVER};
+    result.plan.plantingGuide.forEach((entry) => Object.assign(entry, { whenToPlant: "next_season", timingLabel: "Plant this winter" }));
+  `);
+  await page.clock.setFixedTime(new Date("2027-05-10T12:00:00"));
+  await page.reload();
+  await expect(page.locator(".album-when").first()).toBeVisible();
+  await expect(page.locator(".album-when", { hasText: "Plant this winter" })).toHaveCount(0);
+  await expect(page.locator(".album-stage-title").first()).toHaveText("Plant now");
+  await expect(page.locator(".album-frost")).toBeVisible();
+});
+
+test("a removed album can be put back", async ({ page }) => {
+  await planGarden(page);
+  await stampButton(page, 0, "Planted").click();
+  await page.goto("/albums");
+  const albums = page.locator(".album-shelf-item");
+  await page.getByRole("button", { name: /^Remove album/ }).click();
+  await expect(albums).toHaveCount(0);
+  const undo = page.getByRole("button", { name: "Undo" });
+  await expect(undo).toBeFocused();
+  await undo.click();
+  await expect(albums).toHaveCount(1);
+  await expect(undo).toHaveCount(0);
+
+  await page.locator(".album-shelf-open").click();
+  await expect(pressedStamps(page)).toHaveCount(1);
 });

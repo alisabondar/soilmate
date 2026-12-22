@@ -359,31 +359,34 @@ export function plantingWindowDays(fact: PlantFact, climate: Climate): DayWindow
   };
 }
 
+/** A typical temperate season, for when the ZIP's frost dates are unknown (the Season view uses the same). */
+const TYPICAL_FROST_CLIMATE: Climate = {
+  hardinessZone: "",
+  temperatureRange: null,
+  frost: { lastSpringFrost: "04-15", firstFallFrost: "10-15", growingSeasonDays: 183, yearsAnalyzed: 0 },
+  forecast: null,
+};
+/** A window that opens further off than this belongs to next year's season. */
+const NEXT_YEAR_DAYS = 180;
+
 /** Chooses now / next_month / next_season from frost tolerance and the local frost dates. */
 export function plantingWindowFromFacts(fact: PlantFact, climate: Climate, today: Date = new Date()): PlantingTiming {
-  const lastSpring = monthDayToDayOfYear(climate?.frost?.lastSpringFrost);
-  const firstFall = monthDayToDayOfYear(climate?.frost?.firstFallFrost);
   const now = dayOfYear(today);
   const tender = fact.frostTolerance === "tender";
+  const window = plantingWindowDays(fact, climate);
 
-  if (lastSpring === null && firstFall === null) {
-    if (climate?.frost) {
-      return { whenToPlant: "now", timingLabel: "Plant now", timingDetails: "Your area rarely sees frost." };
-    }
-    return {
-      whenToPlant: "next_season",
-      timingLabel: `Plant this ${seasonName((now + 60) % 365)}`,
-      timingDetails: `${tender ? "Frost-tender: plant after your last spring frost." : "Tolerates light frost."}`,
-    };
+  if (!window && climate?.frost) {
+    return { whenToPlant: "now", timingLabel: "Plant now", timingDetails: "Your area rarely sees frost." };
   }
 
-  const earlyOffset = frostOffsetDays(fact);
-  // Non-null: at least one frost date is known past the check above.
-  const { start, end } = plantingWindowDays(fact, climate) as DayWindow;
   const frostNote = tender
     ? `Frost-tender: plant after the last spring frost${climate?.frost?.lastSpringFrost ? ` (around ${formatMonthDay(climate.frost.lastSpringFrost)})` : ""}.`
-    : `Tolerates ${fact.frostTolerance === "hardy" ? "frost" : "light frost"}; plant up to ${earlyOffset / 7} weeks before the last spring frost.`;
-  const details = `${frostNote} Ready in about ${fact.daysToMaturity} days.`;
+    : `Tolerates ${fact.frostTolerance === "hardy" ? "frost" : "light frost"}; plant up to ${frostOffsetDays(fact) / 7} weeks before the last spring frost.`;
+  const details = window
+    ? `${frostNote} Ready in about ${fact.daysToMaturity} days.`
+    : tender ? "Frost-tender: plant after your last spring frost." : "Tolerates light frost.";
+  // Non-null: a typical season always has a window.
+  const { start, end } = window ?? (plantingWindowDays(fact, TYPICAL_FROST_CLIMATE) as DayWindow);
 
   if (now >= start && now <= end) {
     return { whenToPlant: "now", timingLabel: "Plant now", timingDetails: details };
@@ -394,7 +397,7 @@ export function plantingWindowFromFacts(fact: PlantFact, climate: Climate, today
   }
   return {
     whenToPlant: "next_season",
-    timingLabel: `Plant this ${seasonName(Math.max(0, start) % 365)}`,
+    timingLabel: `Plant ${untilStart > NEXT_YEAR_DAYS ? "next" : "this"} ${seasonName(Math.max(0, start) % 365)}`,
     timingDetails: details,
   };
 }

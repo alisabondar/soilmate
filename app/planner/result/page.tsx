@@ -2,17 +2,18 @@
 
 import { Leaf, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CropRotation from "../../components/CropRotation";
 import GardenChat from "../../components/GardenChat";
 import AlbumDashboard from "../../components/looks/Album";
 import NotesTabs from "../../components/NotesTabs";
-import { saveAlbum } from "../../components/albums/store";
+import { saveAlbum, savedCopy } from "../../components/albums/store";
 import NavAlbumsLink from "../../components/albums/NavAlbumsLink";
 import LevelBadge from "../../components/progress/LevelBadge";
-import { recordProgress } from "../../components/progress/store";
+import { recordProgress, showNotice } from "../../components/progress/store";
 import PixelSprite from "../../components/PixelSprite";
 import { Rosie } from "../../components/Rosie";
+import { useFreshClimate } from "./useFreshClimate";
 import "./result-states.css";
 import {
   downloadPlantingCalendar,
@@ -22,11 +23,14 @@ import {
 import {
   createExampleGardenPlan,
   createFallbackGardenPlan,
+  refreshGuideTiming,
   shufflePlan,
   slugify,
   swapPlant,
   swapZones,
 } from "../../../lib/garden-plan";
+import { currentClimate } from "../../../lib/climate";
+import { loadGardenProgress, newerResult, startProgress, toggleQuest, toggleStamp } from "../../../lib/garden-progress";
 import { LOADING_STAGES, providerLabel, readPlanStream } from "../../../lib/plan/read-plan-stream";
 import { AI_OFF_WARNING } from "../../../lib/plan/warnings";
 import { applyAmounts, defaultAmounts } from "../../../lib/plan/amounts";
@@ -36,6 +40,7 @@ import {
 } from "../../../lib/planner-config";
 import {
   PLANNER_RESULT_KEY,
+  readLocalJson,
   readSessionJson,
   writeSessionJson,
 } from "../../../lib/session-storage";
@@ -73,7 +78,7 @@ function isStoredResult(value: unknown): value is StoredPlannerResult {
 
 function readStoredResult(): StoredPlannerResult | null {
   const value: unknown = readSessionJson(PLANNER_RESULT_KEY);
-  return isStoredResult(value) ? value : null;
+  return isStoredResult(value) ? loadGardenProgress(newerResult(value, savedCopy(value)), readLocalJson) : null;
 }
 
 function inputSummary(input: PlannerInput | undefined) {
@@ -319,11 +324,22 @@ export default function PlannerResultPage() {
     resultRef.current = result;
   }, [result]);
 
-  function commitResult(nextResult: StoredPlannerResult) {
+  function commitResult(change: StoredPlannerResult) {
+    const nextResult = { ...change, updatedAt: new Date().toISOString() };
     resultRef.current = nextResult;
-    persistResult(nextResult);
+    noteSaved(persistResult(nextResult));
     setResult(nextResult);
   }
+
+  // A plan the browser won't store would otherwise be lost silently; say so once per visit.
+  const warnedUnsaved = useRef(false);
+  const noteSaved = useCallback((outcome: ReturnType<typeof saveAlbum>) => {
+    if (outcome === "created") setSavedNote(true);
+    if (outcome === null && !warnedUnsaved.current) {
+      warnedUnsaved.current = true;
+      showNotice("This garden couldn't be saved: your browser's storage is full or turned off.");
+    }
+  }, []);
 
   useEffect(() => {
     setResult(readStoredResult());
@@ -357,6 +373,7 @@ export default function PlannerResultPage() {
         }
 
         const amounts = defaultAmounts(currentResult.plannerInput?.experience);
+        const madeAt = new Date().toISOString();
         const nextResult: StoredPlannerResult = {
           ...currentResult,
           plan: planWithAmounts(data.plan, amounts),
@@ -366,9 +383,11 @@ export default function PlannerResultPage() {
           climate: data.climate || null,
           cached: Boolean(data.cached),
           chat: [],
-          aiGeneratedAt: new Date().toISOString(),
+          aiGeneratedAt: madeAt,
+          updatedAt: madeAt,
+          ...startProgress(madeAt),
         };
-        if (persistResult(nextResult) === "created") setSavedNote(true);
+        noteSaved(persistResult(nextResult));
         setResult(nextResult);
         setStatus("success");
       } catch (error) {
@@ -378,13 +397,14 @@ export default function PlannerResultPage() {
     }
 
     generatePlan();
-  }, [result, status]);
+  }, [result, status, noteSaved]);
 
   function loadStarterPlan() {
     const plan = result?.plannerInput
       ? createFallbackGardenPlan(result.plannerInput, { climate: result.climate || null })
       : createExampleGardenPlan();
     const amounts = defaultAmounts(result?.plannerInput?.experience);
+    const madeAt = new Date().toISOString();
     const nextResult: StoredPlannerResult = {
       ...result,
       generatedAt: result?.generatedAt || new Date().toISOString(),
@@ -395,9 +415,11 @@ export default function PlannerResultPage() {
       apiWarning: "",
       cached: false,
       chat: [],
-      aiGeneratedAt: new Date().toISOString(),
+      aiGeneratedAt: madeAt,
+      updatedAt: madeAt,
+      ...startProgress(madeAt),
     };
-    if (persistResult(nextResult) === "created") setSavedNote(true);
+    noteSaved(persistResult(nextResult));
     setResult(nextResult);
     setStatus("success");
   }
@@ -444,8 +466,12 @@ export default function PlannerResultPage() {
     }
     commitResult({
       ...previous,
-      plan: transform(previous.plan, { climate: previous.climate || null }),
+      plan: transform(previous.plan, { climate: currentClimate(previous.climate, freshClimate) }),
     });
+  }
+
+  function updateProgress(change: (current: StoredPlannerResult) => StoredPlannerResult) {
+    if (resultRef.current) commitResult(change(resultRef.current));
   }
 
   function handleSwapPlant(plantId: string, plantName: string) {
@@ -483,8 +509,17 @@ export default function PlannerResultPage() {
     window.setTimeout(() => card?.classList.remove("is-spotlit"), 2400);
   }
 
-  const plan = result?.plan;
   const planId = result?.aiGeneratedAt || result?.generatedAt;
+  const freshClimate = useFreshClimate(result?.plan ? result.plannerInput?.zipCode : undefined, planId);
+  const climate = useMemo(() => currentClimate(result?.climate, freshClimate), [result?.climate, freshClimate]);
+  // The saved plan keeps its timing from the day it was made; what's shown follows today's date.
+  const savedPlan = result?.plan;
+  const plan = useMemo(
+    () => savedPlan && planId
+      ? { ...savedPlan, plantingGuide: refreshGuideTiming(savedPlan.plantingGuide, climate, new Date(planId)) }
+      : savedPlan,
+    [savedPlan, climate, planId],
+  );
 
   // A new plan is a new album page: +XP once per plan.
   useEffect(() => {
@@ -497,10 +532,10 @@ export default function PlannerResultPage() {
 
   // Every plan is saved to this device's albums (also covers plans opened from an older session).
   useEffect(() => {
-    if (result?.plan && saveAlbum(result) === "created") {
-      setSavedNote(true);
+    if (result?.plan) {
+      noteSaved(saveAlbum(result));
     }
-  }, [result]);
+  }, [result, noteSaved]);
   const editHref = result?.plannerInput
     ? `/planner?edit=1&type=${encodeURIComponent(result.plannerInput.gardenType)}#planner`
     : "/planner?edit=1#planner";
@@ -539,7 +574,7 @@ export default function PlannerResultPage() {
           <div className="container look-dashboard-container">
             <AlbumDashboard
               plan={plan}
-              climate={result.climate || null}
+              climate={climate}
               plannerInput={result.plannerInput}
               sourceLabel={planSourceLabel(result).label}
               warning={planWarning(result)}
@@ -552,13 +587,18 @@ export default function PlannerResultPage() {
               editHref={editHref}
               canShuffle={Object.values(plan.alternatives || {}).some((list) => list.length > 0)}
               onShuffle={handleShuffle}
-              onCalendar={() => downloadPlantingCalendar(plan, result.climate || null)}
+              onCalendar={() => downloadPlantingCalendar(plan, climate)}
               onPrint={() => window.print()}
               onSwapPlant={handleSwapPlant}
               onSwapZones={handleSwapZones}
               onLayoutChange={handleSketchLayoutChange}
               onOpenGuide={(plantItem) => scrollToGuide(guideIdFor(plantItem.name))}
               savedNote={savedNote}
+              stamps={result.stamps ?? {}}
+              quests={result.quests ?? []}
+              progressKey={result.progressKey ?? planId ?? ""}
+              onStamp={(name, stamp) => updateProgress((current) => toggleStamp(current, name, stamp))}
+              onQuest={(name) => updateProgress((current) => toggleQuest(current, name))}
               amounts={result.amounts ?? "ambitious"}
               onAmountsChange={handleAmountsChange}
             />
@@ -620,7 +660,7 @@ export default function PlannerResultPage() {
                     <div className="garden-helper no-print">
                       <GardenChat
                         plan={plan}
-                        climate={result.climate || null}
+                        climate={climate}
                         messages={result.chat || []}
                         onMessagesChange={handleChatMessagesChange}
                         onApplySwap={handleSwapPlant}

@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PixelSprite from "../PixelSprite";
 import type { SavedAlbum } from "../../../lib/saved-albums";
-import { deleteAlbum, openAlbum, useSavedAlbums } from "./store";
+import { deleteAlbum, openAlbum, putBackAlbum, useSavedAlbums } from "./store";
 import "./albums.css";
 
 interface AlbumShelfProps {
@@ -64,7 +64,15 @@ export default function AlbumShelf({ currentId, heading = "Your albums", showEmp
   // Albums load from storage after the first render; wait for that so the empty shelf doesn't flash.
   const [loaded, setLoaded] = useState(false);
   useEffect(() => setLoaded(true), []);
-  if (!albums.length) {
+  // Albums removed on this visit, latest last: each can be put back until the page is left.
+  const [removed, setRemoved] = useState<SavedAlbum[]>([]);
+  const lastRemoved = removed.at(-1);
+  const undoRef = useRef<HTMLButtonElement>(null);
+  // The pressed Remove button is gone, so focus moves to the way back.
+  useEffect(() => {
+    if (lastRemoved) undoRef.current?.focus();
+  }, [lastRemoved]);
+  if (!albums.length && !lastRemoved) {
     return showEmpty && loaded ? (
       <section className="album-shelf album-shelf-empty no-print" aria-labelledby="album-shelf-title">
         <div className="album-shelf-head">
@@ -80,6 +88,21 @@ export default function AlbumShelf({ currentId, heading = "Your albums", showEmp
         <h2 id="album-shelf-title">{heading}</h2>
         {action}
       </div>
+      {lastRemoved ? (
+        <p className="album-shelf-undo">
+          <span role="status">Removed {albumDetails(lastRemoved).plants}.</span>
+          <button
+            ref={undoRef}
+            type="button"
+            onClick={() => {
+              putBackAlbum(lastRemoved);
+              setRemoved((list) => list.slice(0, -1));
+            }}
+          >
+            Undo
+          </button>
+        </p>
+      ) : null}
       <ul>
         {albums.map((album) => {
           const details = albumDetails(album);
@@ -99,7 +122,10 @@ export default function AlbumShelf({ currentId, heading = "Your albums", showEmp
               <button
                 type="button"
                 className="album-shelf-remove"
-                onClick={() => deleteAlbum(album.id)}
+                onClick={() => {
+                  setRemoved((list) => [...list, album]);
+                  deleteAlbum(album.id);
+                }}
                 aria-label={`Remove album ${details.plants}`}
               >
                 Remove

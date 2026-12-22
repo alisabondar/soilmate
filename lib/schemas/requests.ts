@@ -2,13 +2,14 @@ import { z } from "zod";
 import { GARDEN_TYPE_OPTIONS } from "../planner-config";
 
 const gardenTypes = GARDEN_TYPE_OPTIONS.map((option) => option.value);
+export const zipCode = z.string().trim().regex(/^\d{5}$/, "must be a 5-digit ZIP code");
 const dimension = z.union([z.number(), z.string()]);
 
 // Loose objects: the routes' existing normalization still applies its detailed rules
 // and drops unknown fields, so this layer only rejects malformed envelopes.
 export const planRequest = z.object({
   plannerInput: z.looseObject({
-    zipCode: z.string().trim().regex(/^\d{5}$/, "must be a 5-digit ZIP code"),
+    zipCode,
     gardenType: z.enum(gardenTypes),
     selectedPlants: z.array(z.string()).min(1).max(10),
     plantTypes: z.array(z.string()).max(10).optional(),

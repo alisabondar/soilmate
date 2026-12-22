@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createFallbackGardenPlan } from "./garden-plan";
-import { albumTitle, hasAlbum, MAX_SAVED_ALBUMS, parseAlbums, removeAlbum, upsertAlbum } from "./saved-albums";
+import { albumTitle, hasAlbum, parseAlbums, removeAlbum, restoreAlbum, upsertAlbum } from "./saved-albums";
 import type { StoredPlannerResult } from "./types";
 
 const plannerInput = {
@@ -26,7 +26,7 @@ describe("saved albums", () => {
     expect(albumTitle(result("a"))).toMatch(/^80205 · 1 raised bed · \d+ plants?$/);
   });
 
-  test("saving the same plan updates it in place at the front; at most 12 are kept", () => {
+  test("saving the same plan updates it in place at the front, and no plan pushes another out", () => {
     let albums = upsertAlbum([], result("a"));
     albums = upsertAlbum(albums, result("b"));
     albums = upsertAlbum(albums, result("a"));
@@ -34,8 +34,18 @@ describe("saved albums", () => {
     for (let index = 0; index < 20; index += 1) {
       albums = upsertAlbum(albums, result(`plan-${index}`));
     }
-    expect(albums).toHaveLength(MAX_SAVED_ALBUMS);
+    expect(albums).toHaveLength(22);
     expect(albums[0].id).toBe("plan-19");
+    expect(albums.at(-1)?.id).toBe("b");
+  });
+
+  test("a removed album goes back to its place, once", () => {
+    const at = (day: number) => new Date(Date.UTC(2026, 11, day));
+    const albums = [3, 2, 1].reduceRight((list, day) => upsertAlbum(list, result(`p${day}`), at(day)), upsertAlbum([], { generatedAt: "none" }));
+    const removed = albums[1];
+    const restored = restoreAlbum(removeAlbum(albums, removed.id), removed);
+    expect(restored).toEqual(albums);
+    expect(restoreAlbum(restored, removed)).toEqual(albums);
   });
 
   test("plans without a plan body are not saved, and albums can be removed", () => {

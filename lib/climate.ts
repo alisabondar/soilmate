@@ -153,6 +153,26 @@ export function frostTonight(forecast: ForecastSummary | null | undefined, now =
   return forecast.frostDays.includes(localDay(now)) || forecast.frostDays.includes(localDay(tomorrow));
 }
 
+/**
+ * A saved plan's climate as of now. Its frost dates stand (they are averages over years), but a
+ * forecast only lasts a week: use the fresh one, or the saved one while it still covers today.
+ */
+export function currentClimate(
+  saved: ClimateContext | null | undefined,
+  fresh: ClimateContext | null | undefined,
+  now = new Date(),
+): ClimateContext | null {
+  if (!saved) {
+    return fresh ?? null;
+  }
+  const covers = saved.forecast?.days.some((day) => day.date >= localDay(now));
+  return {
+    ...saved,
+    frost: saved.frost ?? fresh?.frost ?? null,
+    forecast: fresh?.forecast ?? (covers ? saved.forecast : null),
+  };
+}
+
 export async function fetchHardinessZone(zipCode: string, fetchImpl: FetchImpl = fetch): Promise<HardinessZone> {
   const data = asRecord(await fetchJsonWithTimeout(`https://phzmapi.org/${zipCode}.json`, fetchImpl));
   const coordinates = asRecord(data?.coordinates);

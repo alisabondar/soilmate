@@ -1,4 +1,4 @@
-import type { AmountsMode, ClimateContext, GardenPlan, Layout, Plant, PlannerInput } from "../../../lib/types";
+import type { AmountsMode, ClimateContext, GardenPlan, Layout, Plant, PlannerInput, Stamp } from "../../../lib/types";
 
 /**
  * What the Collector's Album dashboard receives. It replaces the top of the results page
@@ -31,4 +31,10 @@ export interface LookDashboardProps {
   onOpenGuide: (plant: Plant) => void;
   /** True the first time this plan lands in the albums (and the browser stored it): show the saved note. */
   savedNote: boolean;
+  /** Card stamps and finished quests, by lowercase plant name; progressKey names the garden in XP claims. */
+  stamps: Record<string, Stamp>;
+  quests: string[];
+  progressKey: string;
+  onStamp: (plantName: string, stamp: Stamp) => void;
+  onQuest: (plantName: string) => void;
 }

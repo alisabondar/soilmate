@@ -6,7 +6,7 @@ import { getPlantSectionSizes } from "../../../lib/garden-layout";
 import { groupGuideByTiming, slugify, startingAmountLabel } from "../../../lib/garden-plan";
 import { frostTonight } from "../../../lib/climate";
 import { findPlantFacts } from "../../../lib/plant-facts";
-import type { Plant, PlantSunNeeds } from "../../../lib/types";
+import type { Plant, PlantSunNeeds, Stamp } from "../../../lib/types";
 import { downloadBackup } from "../albums/BackupBar";
 import BedEditor from "../BedEditor";
 import { BADGES, XP_REWARDS } from "../../../lib/progress";
@@ -17,7 +17,6 @@ import SeedPacketFan from "./SeedPacketFan";
 import type { LookDashboardProps } from "./types";
 import "./album.css";
 
-type Stamp = "planted" | "growing" | "harvested";
 const STAMPS: { id: Stamp; label: string }[] = [
   { id: "planted", label: "Planted" },
   { id: "growing", label: "Growing" },
@@ -45,16 +44,6 @@ interface AlbumCard {
   spacing: number;
   days: number | null;
   sun: string;
-}
-
-function hashString(value: string): string {
-  let hash = 5381;
-  for (let i = 0; i < value.length; i += 1) hash = ((hash << 5) + hash + value.charCodeAt(i)) | 0;
-  return (hash >>> 0).toString(36);
-}
-
-function isStamp(value: unknown): value is Stamp {
-  return value === "planted" || value === "growing" || value === "harvested";
 }
 
 function formatMonthDay(value: string | null): string {
@@ -130,85 +119,37 @@ export default function AlbumDashboard({
   onSwapZones,
   onLayoutChange,
   savedNote,
+  stamps,
+  quests,
+  progressKey,
+  onStamp,
+  onQuest,
 }: LookDashboardProps) {
   const cards = useMemo(() => buildCards(plan.layout.plants), [plan.layout.plants]);
-  const storageKey = useMemo(
-    () => `soilmate_album_${hashString(cards.map((card) => card.name.toLowerCase()).sort().join("|"))}`,
-    [cards],
-  );
-  const [stamps, setStamps] = useState<Record<string, Stamp>>({});
   // The first save of a plan gets a quiet pop-up, not a banner.
   useEffect(() => {
     if (savedNote) showNotice("Saved to your albums");
   }, [savedNote]);
-  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [showAllQuests, setShowAllQuests] = useState(false);
+  const earnedBadges = useEarnedBadgeCount();
 
-  useEffect(() => {
-    const next: Record<string, Stamp> = {};
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      const parsed: unknown = raw ? JSON.parse(raw) : null;
-      if (parsed && typeof parsed === "object") {
-        for (const [name, value] of Object.entries(parsed)) if (isStamp(value)) next[name] = value;
-      }
-    } catch {
-      // Ignore unreadable storage.
-    }
-    setStamps(next);
-    setLoadedKey(storageKey);
-  }, [storageKey]);
-
-  useEffect(() => {
-    if (loadedKey !== storageKey) return;
-    try {
-      window.localStorage.setItem(storageKey, JSON.stringify(stamps));
-    } catch {
-      // Storage may be full or disabled; stamps just won't persist.
-    }
-  }, [stamps, storageKey, loadedKey]);
-
-  const toggleStamp = (name: string, stamp: Stamp) => {
-    const turningOn = stamps[name] !== stamp;
-    if (turningOn) {
-      // Each stamp pays out once per plant per album, so toggling can't farm XP.
+  const handleStamp = (name: string, stamp: Stamp) => {
+    if (stamps[name] !== stamp) {
+      // Each stamp pays out once per plant per garden, so toggling can't farm XP.
       const allHarvested =
         stamp === "harvested" && cards.every((card) => card.name.toLowerCase() === name || stamps[card.name.toLowerCase()] === "harvested");
-      recordProgress({ kind: `stamp-${stamp}`, key: `stamp:${stamp}:${storageKey}:${name}`, detail: { allHarvested } });
+      recordProgress({ kind: `stamp-${stamp}`, key: `stamp:${stamp}:${progressKey}:${name}`, detail: { allHarvested } });
     }
-    setStamps((current) => {
-      const next = { ...current };
-      if (next[name] === stamp) delete next[name];
-      else next[name] = stamp;
-      return next;
-    });
+    onStamp(name, stamp);
   };
 
   // Planting quests: one per plant in the season map, ticked off as they're done.
-  const questKey = `${storageKey}_quests`;
-  const [quests, setQuests] = useState<string[]>([]);
-  const [showAllQuests, setShowAllQuests] = useState(false);
-  const earnedBadges = useEarnedBadgeCount();
-  useEffect(() => {
-    try {
-      const parsed: unknown = JSON.parse(window.localStorage.getItem(questKey) || "[]");
-      setQuests(Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : []);
-    } catch {
-      setQuests([]);
-    }
-  }, [questKey]);
-
-  const toggleQuest = (plantName: string) => {
+  const handleQuest = (plantName: string) => {
     const id = plantName.toLowerCase();
-    const next = quests.includes(id) ? quests.filter((item) => item !== id) : [...quests, id];
     if (!quests.includes(id)) {
-      recordProgress({ kind: "quest-done", key: `quest:${storageKey}:${id}` });
+      recordProgress({ kind: "quest-done", key: `quest:${progressKey}:${id}` });
     }
-    setQuests(next);
-    try {
-      window.localStorage.setItem(questKey, JSON.stringify(next));
-    } catch {
-      // Storage may be disabled; quests just won't persist.
-    }
+    onQuest(id);
   };
 
   const collected = cards.filter((card) => stamps[card.name.toLowerCase()]).length;
@@ -261,7 +202,7 @@ export default function AlbumDashboard({
                     const id = `quest-${level.key}-${item.plantName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                     return (
                       <li key={item.plantName} className={done ? "done" : undefined}>
-                        <input id={id} type="checkbox" checked={done} onChange={() => toggleQuest(item.plantName)} />
+                        <input id={id} type="checkbox" checked={done} onChange={() => handleQuest(item.plantName)} />
                         <label htmlFor={id}>{verb} {item.plantName}</label>
                         <span className="album-quest-xp px" aria-hidden="true">+{QUEST_XP}</span>
                       </li>
@@ -453,7 +394,7 @@ export default function AlbumDashboard({
                       type="button"
                       className="album-stamp-btn px"
                       aria-pressed={active === stamp.id}
-                      onClick={() => toggleStamp(key, stamp.id)}
+                      onClick={() => handleStamp(key, stamp.id)}
                     >
                       {stamp.label}
                     </button>

@@ -278,6 +278,8 @@ export interface CompanionPair {
 
 // ---------- Stored planner result (sessionStorage) ----------
 
+export type Stamp = "planted" | "growing" | "harvested";
+
 export interface StoredPlannerResult {
   plannerInput?: PlannerInput;
   plan?: GardenPlan | null;
@@ -290,6 +292,14 @@ export interface StoredPlannerResult {
   generatedAt: string;
   aiGeneratedAt?: string;
   selectedPlants?: string[];
+  /** When this copy was last changed, to tell an old browser tab's copy from the saved one. */
+  updatedAt?: string;
+  /** Each plant's card stamp, by lowercase name (see lib/garden-progress). */
+  stamps?: Record<string, Stamp>;
+  /** Plants whose season quest is done, by lowercase name. */
+  quests?: string[];
+  /** Names this garden in XP claims; missing on gardens saved before stamps were kept here. */
+  progressKey?: string;
   /** Which amounts the plan shows; missing means the plan predates the switch (Ambitious). */
   amounts?: AmountsMode;
 }

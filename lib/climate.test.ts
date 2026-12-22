@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from "bun:test";
 import {
   clearClimateCache,
   computeFrostDates,
+  currentClimate,
   frostTonight,
   getClimateContext,
   summarizeForecast,
@@ -122,5 +123,37 @@ describe("frostTonight", () => {
 
   test("tomorrow rolls over month and year ends", () => {
     expect(frostTonight(forecast(["2027-01-01"]), new Date(2026, 11, 31, 22))).toBe(true);
+  });
+});
+
+describe("currentClimate", () => {
+  const today = new Date(2026, 11, 5, 12);
+  const forecast = (first: string, frostDays: string[]) => ({
+    days: [{ date: first, minC: -2, maxC: 9 }], frostDays, frostWarning: frostDays.length > 0,
+  });
+  const stored = {
+    hardinessZone: "5b", temperatureRange: null, forecast: forecast("2026-10-20", ["2026-10-20"]),
+    frost: { lastSpringFrost: "05-04", firstFallFrost: "10-07", growingSeasonDays: 156, yearsAnalyzed: 5 },
+  };
+
+  test("drops a forecast that has run out, and keeps the frost dates", () => {
+    expect(currentClimate(stored, null, today)).toEqual({ ...stored, forecast: null });
+  });
+
+  test("keeps a saved forecast that still covers today", () => {
+    const recent = { ...stored, forecast: forecast("2026-12-05", []) };
+    expect(currentClimate(recent, null, today)).toEqual(recent);
+  });
+
+  test("uses the fresh forecast, but the plan's own frost dates", () => {
+    const fresh = { ...stored, frost: null, forecast: forecast("2026-12-05", ["2026-12-06"]) };
+    expect(currentClimate(stored, fresh, today)).toEqual({ ...stored, forecast: fresh.forecast });
+  });
+
+  test("a plan made while climate data was down picks it up later", () => {
+    const fresh = { ...stored, forecast: forecast("2026-12-05", []) };
+    expect(currentClimate(null, fresh, today)).toEqual(fresh);
+    expect(currentClimate({ ...stored, frost: null }, fresh, today)?.frost).toEqual(stored.frost);
+    expect(currentClimate(null, null, today)).toBeNull();
   });
 });
