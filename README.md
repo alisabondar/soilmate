@@ -108,6 +108,8 @@ Planner state is stored in `sessionStorage`, and saved albums, progress, and sav
 ```bash
 bun run test
 bun run lint
+bun run lint:css
+bun run ui:report --check
 bun run typecheck
 bun run build
 bun run test:e2e
@@ -121,6 +123,8 @@ GitHub Actions runs all of these on every push to `main` and every pull request.
 `bun run test:visual` compares screenshots of every page with reference images, pixel for pixel, using a production build on port 3101 and a saved plan (`e2e/fixtures/plan.json`). The committed images (`e2e/pages.visual.ts-snapshots/*-linux.png`) are drawn by CI. On a Mac, fonts render differently, so make your own first (they're git-ignored): `bun run test:visual --update-snapshots`.
 
 To accept an intended change, delete the affected `*-linux.png` files and push. CI fails and uploads new ones in its `visual-results` artifact; check them, then commit them.
+
+`bun run ui:report` prints how far the app has moved onto the design system in `packages/ui`: raw colors, font sizes, shadows, buttons and more, next to the 1.0 targets. Each stylesheet may only have as many raw values as `ui-budget.json` allows, and `--check` fails if one gains any. Use a token from `packages/ui/src/tokens/tokens.css` instead. After removing raw values, run `bun run ui:report --update` to lower the budget; it refuses to raise one. `bunx stylelint app/home.css` lists what's left in a file.
 
 The plan route streams progress as newline-delimited JSON when the request sends `Accept: application/x-ndjson`; the loading screen shows each stage. Response schemas sent to AI providers are generated from the Zod schemas in `lib/schemas/`, which also validate API request bodies.
 

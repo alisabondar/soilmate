@@ -10,6 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "lint:css": "stylelint \"packages/ui/**/*.css\"",
+    "ui:report": "bun scripts/ui-report/index.ts",
     "test": "bun test",
     "test:e2e": "playwright test",
     "test:visual": "playwright test --config playwright.visual.config.mjs",
@@ -37,6 +39,8 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "9.27.0",
     "eslint-config-next": "15.5.29",
+    "stylelint": "^18.2.0",
+    "stylelint-declaration-strict-value": "^1.13.0",
     "typescript": "5"
   },
   "overrides": {

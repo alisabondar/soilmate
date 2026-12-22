@@ -24,6 +24,11 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun run lint
+      - run: bun run lint:css
+      # Fails when a stylesheet gains raw values. The table shows on the run's summary page.
+      - name: Design system report
+        shell: bash
+        run: bun run --silent ui:report --check | tee -a "$GITHUB_STEP_SUMMARY"
       - run: bun run test
       - run: bun run build
       # After the build, which writes next-env.d.ts and the route types.
