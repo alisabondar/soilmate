@@ -119,6 +119,8 @@ Today's button looks, and where each one goes:
 | Thin border, no shadow: 6px corners in the planner, pill for backups | Duplicate, Remove, Download backup | Quiet, one shape for both (a small visible change), with a danger tone |
 | Underlined text | Album "Remove", season links | Text |
 
+Option names (approved by Alisa, 2026-12-22): `variant` is `primary`, `secondary`, `ghost`, `quiet` or `text`; `tone` is `default`, `gold` or `danger`. A quiet delete button is `quiet` plus `danger`, not a sixth variant.
+
 The dashed "add a bed" slot stays in the app: it is an empty card sleeve, not a button style.
 
 These stay in the app because they are the product, not the system: the 3D garden, zone cards, trading cards, seed-packet fan, binder, sun compass and sprites. They still use tokens for text, borders and backgrounds. Colors that are part of a drawing live in files named `*.art.css`, the only app stylesheets where lint allows raw colors. The card colors set in TypeScript (`Album.tsx`, `app/page.tsx`) are also artwork.
@@ -169,7 +171,7 @@ For phases 4 and 6, a fresh reviewer critiques the rendered pages (cut-off text,
 ## Alisa's part
 
 - **Color token names**, before phase 2. Claude prepares the file with the values filled in and the names left open.
-- **Button's option names**, before phase 3, starting from the five looks above.
+- **Button's option names**, before phase 3, starting from the five looks above. *Done 2026-12-22.*
 - **One GitHub setting**, in phase 5: Settings → Pages → Source → GitHub Actions.
 - Approving screenshot changes in each pull request.
 
