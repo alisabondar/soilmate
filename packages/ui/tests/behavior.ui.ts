@@ -49,3 +49,35 @@ test("an icon button is named by its label", async ({ page }) => {
   const story = await openStory(page, "iconbutton--default");
   await expect(story.getByRole("button", { name: "Play the season" })).toHaveCSS("width", "44px");
 });
+
+test.describe("Field", () => {
+  test("clicking the label focuses the input", async ({ page }) => {
+    const story = await openStory(page, "field--default");
+    await story.getByText("ZIP Code *").click();
+    await expect(story.getByRole("textbox", { name: "ZIP Code *" })).toBeFocused();
+  });
+
+  test("a required field says so", async ({ page }) => {
+    const story = await openStory(page, "field--default");
+    await expect(story.getByRole("textbox")).toHaveAttribute("aria-required", "true");
+    await expect(story.getByRole("textbox")).not.toHaveAttribute("aria-invalid");
+  });
+
+  test("an error is announced with its field, after the hint", async ({ page }) => {
+    const story = await openStory(page, "field--with-error");
+    const input = story.getByRole("textbox", { name: "ZIP Code *" });
+    await expect(input).toHaveAccessibleDescription("Sets your frost dates. Enter a 5-digit ZIP code");
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test("a text area is labelled too", async ({ page }) => {
+    const story = await openStory(page, "field--multi-line");
+    await expect(story.getByRole("textbox", { name: "Anything else?" })).toBeVisible();
+  });
+
+  test("two fields don't share an id", async ({ page }) => {
+    const story = await openStory(page, "field--two-fields");
+    await expect(story.getByRole("spinbutton", { name: "Width (feet)" })).toHaveValue("4");
+    await expect(story.getByRole("spinbutton", { name: "Length (feet)" })).toHaveValue("8");
+  });
+});

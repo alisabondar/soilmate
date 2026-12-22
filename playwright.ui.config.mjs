@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3102;
+const PORT = 6106;
 
 // Checks every component in a real browser, from the built Storybook. Run with `bun run test:ui`,
 // which builds it first.
