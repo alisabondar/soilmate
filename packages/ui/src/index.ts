@@ -12,3 +12,4 @@ export { SpeechBubble, type SpeechBubbleProps } from "./speech-bubble/SpeechBubb
 export { Tabs } from "./tabs";
 export { Textarea } from "./textarea/Textarea";
 export { Toast, ToastList, type ToastProps } from "./toast/Toast";
+export { TopBar, type TopBarProps } from "./top-bar/TopBar";

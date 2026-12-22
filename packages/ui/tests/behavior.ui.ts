@@ -272,3 +272,43 @@ test("a card can be a link", async ({ page }) => {
   const story = await openStory(page, "card--as-link");
   await expect(story.getByRole("link", { name: "Spring beds" })).toHaveCSS("border-top-width", "3px");
 });
+
+test.describe("TopBar", () => {
+  for (const width of [320, 390, 1280]) {
+    test(`is one row at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 600 });
+      const bar = (await openStory(page, "topbar--default")).getByRole("navigation", { name: "Main" });
+      const middles = await bar.locator("a:visible, button:visible, span:visible").evaluateAll((slots) =>
+        slots.map((slot) => { const box = slot.getBoundingClientRect(); return box.top + box.height / 2; }),
+      );
+      expect(middles.length).toBeGreaterThanOrEqual(3);
+      expect(Math.max(...middles) - Math.min(...middles)).toBeLessThanOrEqual(2);
+    });
+  }
+
+  for (const id of ["topbar--default", "topbar--long-action"]) {
+    test(`cuts nothing off at 320 and 561px: ${id}`, async ({ page }) => {
+      for (const width of [320, 561]) {
+        await page.setViewportSize({ width, height: 600 });
+        const bar = (await openStory(page, id)).getByRole("navigation");
+        const outside = await bar.evaluate((nav) => {
+          const frame = nav.getBoundingClientRect();
+          return [...nav.querySelectorAll("a, button, span")]
+            .map((slot) => ({ text: slot.textContent, box: slot.getBoundingClientRect() }))
+            .filter(({ box }) => box.width > 0 && (box.left < frame.left || box.right > frame.right || box.top < frame.top || box.bottom > frame.bottom))
+            .map(({ text }) => text);
+        });
+        expect(outside).toEqual([]);
+      }
+    });
+  }
+
+  test("links and the theme switch leave the tab order on phones", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 600 });
+    const story = await openStory(page, "topbar--default");
+    await page.keyboard.press("Tab");
+    await expect(story.getByRole("link", { name: "SoilMate home" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(story.getByRole("link", { name: "Start planning" })).toBeFocused();
+  });
+});
