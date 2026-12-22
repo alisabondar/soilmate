@@ -1,0 +1,37 @@
+/* The surface a story sits on. Each sets the ring color that shows up on it, as the app's surfaces do. */
+@layer app {
+  body {
+    margin: 0;
+  }
+
+  .story-surface {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: var(--sm-space-6);
+    color: var(--sm-ink);
+    font-family: var(--sm-font);
+    font-size: var(--sm-text-4);
+  }
+
+  .story-surface.is-paper {
+    --sm-focus-ring: var(--sm-focus-on-paper);
+    background: var(--sm-page);
+  }
+
+  .story-surface.is-cloth {
+    --sm-focus-ring: var(--sm-focus-on-cloth);
+    background: var(--sm-cloth);
+    color: var(--sm-page);
+  }
+
+  .story-surface.is-garden {
+    --sm-focus-ring: var(--sm-focus-on-garden);
+    background: var(--sm-garden);
+    color: var(--sm-page);
+  }
+
+  /* On a docs page, several stories share the screen. */
+  .sbdocs .story-surface {
+    min-height: 0;
+  }
+}

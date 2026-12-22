@@ -11,6 +11,8 @@ test.each([
   ["--sm-title", "--sm-page"], ["--sm-action", "--sm-paper"], ["--sm-info", "--sm-paper"],
   ["--sm-danger", "--sm-field"], ["--sm-on-action", "--sm-action"],
   ["--sm-page", "--sm-cloth"], ["--sm-ink", "--sm-highlight"], ["--sm-garden", "--sm-paper"],
+  ["--sm-danger", "--sm-danger-soft"], ["--sm-on-action", "--sm-action-hover"], ["--sm-ink", "--sm-highlight-hover"],
+  ["--sm-ink", "--sm-selected"], ["--sm-placeholder", "--sm-field"],
 ])("%s is readable on %s", (text, surface) => {
   expect(contrastRatio(t[text], t[surface])).toBeGreaterThanOrEqual(4.5);
 });
@@ -18,7 +20,7 @@ test.each([
 test.each([
   ["--sm-focus-on-cloth", "--sm-cloth"], ["--sm-focus-on-cloth", "--sm-frame"],
   ["--sm-focus-on-paper", "--sm-page"], ["--sm-focus-on-paper", "--sm-paper"],
-  ["--sm-focus-on-paper", "--sm-field"],
+  ["--sm-focus-on-paper", "--sm-field"], ["--sm-focus-on-garden", "--sm-garden"],
 ])("%s is visible on %s", (ring, surface) => {
   expect(contrastRatio(t[ring], t[surface])).toBeGreaterThanOrEqual(3);
 });

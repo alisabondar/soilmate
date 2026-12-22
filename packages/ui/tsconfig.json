@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.json",
+  // Storybook's bundler reads this file. The app's setting, "preserve", would leave JSX in its output.
+  "compilerOptions": { "jsx": "react-jsx", "incremental": false, "plugins": [] },
+  "include": ["src", "tests", ".storybook"],
+  "exclude": ["storybook-static"]
+}

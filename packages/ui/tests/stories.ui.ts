@@ -1,0 +1,52 @@
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { collectFocusStops, isVisible } from "../../../e2e/focus-ring";
+import { openStory } from "./open-story";
+
+const index = JSON.parse(readFileSync("packages/ui/storybook-static/index.json", "utf8")) as {
+  entries: Record<string, { id: string; type: "story" | "docs" }>;
+};
+const stories = Object.values(index.entries).filter((entry) => entry.type === "story").map((entry) => entry.id);
+
+test("there are stories to check", () => {
+  expect(stories.length).toBeGreaterThan(0);
+});
+
+for (const id of stories) {
+  test(`${id}: no accessibility problems`, async ({ page }) => {
+    await openStory(page, id);
+    const { violations } = await new AxeBuilder({ page })
+      .include("#storybook-root")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(violations.map((rule) => `${rule.id}: ${rule.nodes.map((node) => node.target).join(", ")}`)).toEqual([]);
+  });
+
+  test(`${id}: every focus ring is visible`, async ({ page }) => {
+    await openStory(page, id);
+    const stops = await collectFocusStops(page);
+    expect(stops.filter((stop) => !isVisible(stop))).toEqual([]);
+  });
+
+  test(`${id}: fits a 320px screen`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await openStory(page, id);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test(`${id}: still when motion is reduced`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const story = await openStory(page, id);
+    const moving = await story.locator("*").evaluateAll((elements) =>
+      elements
+        .filter((element) => {
+          const { transitionDuration, animationName, animationDuration } = getComputedStyle(element);
+          const lasts = (durations: string) => durations.split(",").some((duration) => parseFloat(duration) > 0);
+          return lasts(transitionDuration) || (animationName !== "none" && lasts(animationDuration));
+        })
+        .map((element) => element.outerHTML.slice(0, 80)),
+    );
+    expect(moving).toEqual([]);
+  });
+}

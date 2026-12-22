@@ -13,12 +13,18 @@
     --sm-cream-100: #fff8e8;
     --sm-cream-200: #fbf6e6;
     --sm-cream-300: #f3ead2;
+    --sm-cream-250: #fff4d6;
+    --sm-cream-400: #efe3c2;
     --sm-cream-500: #d8c9a3;
     --sm-brown-900: #2b2118;
     --sm-brown-600: #5d5142;
+    --sm-brown-500: #6b5d48;
+    --sm-red-700: #8c2a45;
     --sm-red-600: #b83c5a;
+    --sm-red-50: #faebe6;
     --sm-blue-600: #2d6c8a;
     --sm-gold-500: #e3a72f;
+    --sm-gold-400: #f0bd55;
   }
 
   /* What each color is for. A theme changes these; [data-surface="day"] keeps something in day colors. */
@@ -37,19 +43,26 @@
     --sm-ink: var(--sm-brown-900);
     --sm-ink-muted: var(--sm-brown-600);
     --sm-title: var(--sm-green-800);
+    --sm-placeholder: var(--sm-brown-500);
     --sm-rule: var(--sm-cream-500);
     --sm-accent-green: var(--sm-green-600);
 
     /* Actions and meaning */
     --sm-action: var(--sm-red-600);
+    --sm-action-hover: var(--sm-red-700);
     --sm-on-action: var(--sm-cream-100);
     --sm-danger: var(--sm-red-600);
+    --sm-danger-soft: var(--sm-red-50);
     --sm-info: var(--sm-blue-600);
     --sm-highlight: var(--sm-gold-500);
+    --sm-highlight-hover: var(--sm-gold-400);
+    --sm-selected: var(--sm-cream-250);
+    --sm-track: var(--sm-cream-400);
 
-    /* Focus ring: gold shows on green, dark green shows on cream. */
+    /* Focus ring: gold shows on the cloth, dark green on cream, cream on the lighter garden green. */
     --sm-focus-on-cloth: var(--sm-gold-500);
     --sm-focus-on-paper: var(--sm-green-900);
+    --sm-focus-on-garden: var(--sm-cream-300);
 
     /* Shadows are solid blocks of color, so they follow the theme too. */
     --sm-shadow-pressed: 2px 2px 0 var(--sm-ink);
@@ -65,6 +78,9 @@
 
   /* Scales, the same in every theme. Breakpoints can't be tokens in CSS: use 560px, 760px and 980px. */
   :root {
+    /* The app loads the font itself and names it --font-jersey. */
+    --sm-font: var(--font-jersey, "Jersey 15"), system-ui, sans-serif;
+
     --sm-text-1: 0.6rem;
     --sm-text-2: 0.75rem;
     --sm-text-3: 0.85rem;
@@ -101,5 +117,12 @@
 
     --sm-fast: 120ms;
     --sm-slow: 200ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --sm-fast: 0ms;
+      --sm-slow: 0ms;
+    }
   }
 }

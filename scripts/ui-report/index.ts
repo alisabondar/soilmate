@@ -24,7 +24,7 @@ async function read(pattern: string): Promise<SourceFile[]> {
 async function countRawValues(): Promise<Record<string, number>> {
   const { results } = await stylelint.lint({
     cwd: root,
-    files: ["app/**/*.css", "packages/ui/**/*.css"],
+    files: ["app/**/*.css", "packages/ui/src/**/*.css"],
     ignoreDisables: true,
   });
   const broken = results.flatMap((result) => [...result.parseErrors, ...result.invalidOptionWarnings]);

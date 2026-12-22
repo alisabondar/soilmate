@@ -13,9 +13,13 @@ bun.lockb
 # Playwright
 /test-results/
 /test-results-visual/
+/test-results-ui/
 /playwright-report/
 # Reference screenshots are compared in CI, on Linux; Mac ones are only for local use.
 /e2e/**/*-darwin.png
+
+# Built component docs
+/packages/ui/storybook-static/
 
 # Next.js generated types
 next-env.d.ts
