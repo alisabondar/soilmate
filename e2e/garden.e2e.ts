@@ -265,6 +265,36 @@ test("stamps, quests and XP survive swapping a plant", async ({ page }) => {
   await expect(pressedStamps(page)).toHaveCount(cards - 1);
 });
 
+test("a garden open in two tabs shows new stamps in both", async ({ page, context }) => {
+  await planGarden(page);
+  const other = await context.newPage();
+  await other.goto("/albums");
+  await other.locator(".album-shelf-open").click();
+  await stampButton(other, 0, "Planted").click();
+  await expect(pressedStamps(page)).toHaveCount(1);
+});
+
+test("a tab that missed another tab's stamps keeps them when it saves", async ({ page, context }) => {
+  // Phones freeze background tabs, so a tab may never hear that the garden changed.
+  await page.addInitScript(() => {
+    for (const type of ["storage", "pageshow", "visibilitychange"]) {
+      window.addEventListener(type, (event) => event.stopImmediatePropagation(), true);
+    }
+  });
+  await planGarden(page);
+  const other = await context.newPage();
+  await other.goto("/albums");
+  await other.locator(".album-shelf-open").click();
+  await stampButton(other, 0, "Planted").click();
+  await expect(pressedStamps(other)).toHaveCount(1);
+  await expect(pressedStamps(page)).toHaveCount(0);
+
+  await page.getByRole("radio", { name: "Ambitious" }).click();
+  await expect(pressedStamps(page)).toHaveCount(1);
+  await other.reload();
+  await expect(pressedStamps(other)).toHaveCount(1);
+});
+
 /** Makes a plan, then rewrites the saved copy, as if it had been made earlier or by an older version. */
 async function planGardenThen(page: Page, change: string) {
   await planGarden(page);

@@ -324,6 +324,12 @@ export default function PlannerResultPage() {
     resultRef.current = result;
   }, [result]);
 
+  /** This tab's garden, or the saved copy when another tab changed it later. Every change starts from it. */
+  function latestResult() {
+    const own = resultRef.current;
+    return own && loadGardenProgress(newerResult(own, savedCopy(own)), readLocalJson);
+  }
+
   function commitResult(change: StoredPlannerResult) {
     const nextResult = { ...change, updatedAt: new Date().toISOString() };
     resultRef.current = nextResult;
@@ -344,6 +350,27 @@ export default function PlannerResultPage() {
   useEffect(() => {
     setResult(readStoredResult());
     setHydrated(true);
+  }, []);
+
+  // Another tab may change this garden while it's open here. A frozen tab misses the storage event,
+  // so look again when it comes back.
+  useEffect(() => {
+    const adoptNewer = () => {
+      const own = resultRef.current;
+      const saved = own && newerResult(own, savedCopy(own));
+      if (!saved || saved === own) return;
+      resultRef.current = saved;
+      writeSessionJson(PLANNER_RESULT_KEY, saved);
+      setResult(saved);
+    };
+    window.addEventListener("storage", adoptNewer);
+    window.addEventListener("pageshow", adoptNewer);
+    document.addEventListener("visibilitychange", adoptNewer);
+    return () => {
+      window.removeEventListener("storage", adoptNewer);
+      window.removeEventListener("pageshow", adoptNewer);
+      document.removeEventListener("visibilitychange", adoptNewer);
+    };
   }, []);
 
   useEffect(() => {
@@ -425,7 +452,7 @@ export default function PlannerResultPage() {
   }
 
   function handleSketchLayoutChange(nextLayout: Layout) {
-    const previous = resultRef.current;
+    const previous = latestResult();
     if (!previous?.plan) {
       return;
     }
@@ -452,7 +479,7 @@ export default function PlannerResultPage() {
   }
 
   function handleAmountsChange(amounts: AmountsMode) {
-    const previous = resultRef.current;
+    const previous = latestResult();
     if (!previous?.plan || previous.amounts === amounts) {
       return;
     }
@@ -460,7 +487,7 @@ export default function PlannerResultPage() {
   }
 
   function updatePlan(transform: PlanTransform) {
-    const previous = resultRef.current;
+    const previous = latestResult();
     if (!previous?.plan) {
       return;
     }
@@ -471,7 +498,8 @@ export default function PlannerResultPage() {
   }
 
   function updateProgress(change: (current: StoredPlannerResult) => StoredPlannerResult) {
-    if (resultRef.current) commitResult(change(resultRef.current));
+    const previous = latestResult();
+    if (previous) commitResult(change(previous));
   }
 
   function handleSwapPlant(plantId: string, plantName: string) {
@@ -487,7 +515,7 @@ export default function PlannerResultPage() {
   }
 
   function handleChatMessagesChange(nextMessages: ChatMessage[]) {
-    const previous = resultRef.current;
+    const previous = latestResult();
     if (!previous) {
       return;
     }
