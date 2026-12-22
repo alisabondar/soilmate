@@ -222,3 +222,53 @@ test.describe("Tabs", () => {
     expect(Math.abs(tabs.y + tabs.height - panel.y)).toBeLessThanOrEqual(4);
   });
 });
+
+test.describe("Chip", () => {
+  test("isn't a toggle unless it's given a state", async ({ page }) => {
+    await expect((await openStory(page, "chip--default")).getByRole("button")).not.toHaveAttribute("aria-pressed");
+    const chip = (await openStory(page, "chip--toggle")).getByRole("button", { name: "Seeds saved" });
+    await expect(chip).toHaveAttribute("aria-pressed", "false");
+    await chip.click();
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+test.describe("Toast", () => {
+  test("is announced when it appears", async ({ page }) => {
+    const story = await openStory(page, "toast--adding");
+    const region = story.getByRole("status");
+    await expect(region).toBeAttached();
+    await expect(region).toHaveText("");
+    await story.getByRole("button").click();
+    await expect(region).toHaveText("+10 XP");
+  });
+
+  test("doesn't block the button under it", async ({ page }) => {
+    const story = await openStory(page, "toast--over-button");
+    const toast = (await story.getByText("+10 XP").boundingBox())!;
+    await page.mouse.click(toast.x + toast.width - 20, toast.y + toast.height / 2);
+    await expect(story.getByRole("button")).toHaveText(/Pressed 1$/);
+  });
+});
+
+test.describe("Progress", () => {
+  for (const [name, shown] of [["below", "0"], ["above", "100"], ["not a number", "0"], ["fraction", "42"]]) {
+    test(`a value ${name} shows ${shown}`, async ({ page }) => {
+      const story = await openStory(page, "progress--odd-values");
+      const bar = story.getByRole("progressbar", { name });
+      await expect(bar).toHaveAttribute("aria-valuenow", shown);
+      const share = await bar.evaluate((track) => (100 * track.firstElementChild!.getBoundingClientRect().width) / track.clientWidth);
+      expect(Math.round(share)).toBe(Number(shown));
+    });
+  }
+});
+
+test("a live speech bubble announces changes", async ({ page }) => {
+  await expect((await openStory(page, "speechbubble--live")).getByText("Two beds so far.")).toHaveAttribute("aria-live", "polite");
+  await expect((await openStory(page, "speechbubble--default")).getByText("Tell me about your beds.")).not.toHaveAttribute("aria-live");
+});
+
+test("a card can be a link", async ({ page }) => {
+  const story = await openStory(page, "card--as-link");
+  await expect(story.getByRole("link", { name: "Spring beds" })).toHaveCSS("border-top-width", "3px");
+});

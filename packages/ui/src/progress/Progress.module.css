@@ -1,0 +1,23 @@
+@layer ui {
+  .track {
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    background: var(--sm-track);
+  }
+
+  .sm {
+    height: 8px;
+  }
+
+  .md {
+    height: 12px;
+    border-radius: var(--sm-radius-round);
+  }
+
+  .bar {
+    height: 100%;
+    background: var(--sm-highlight);
+  }
+}

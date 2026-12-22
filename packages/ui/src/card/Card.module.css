@@ -1,0 +1,44 @@
+@layer ui {
+  .card {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    color: var(--sm-ink);
+    font-family: var(--sm-font);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  /* What's inside sits on paper. A card that is itself a link keeps the ring color of what it's on. */
+  .card > * {
+    --sm-focus-ring: var(--sm-focus-on-paper);
+  }
+
+  .card:focus-visible {
+    outline: 3px solid var(--sm-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .sheet {
+    padding: var(--sm-space-6);
+    border: var(--sm-border-frame) solid var(--sm-frame);
+    border-radius: var(--sm-radius-xl);
+    background: var(--sm-page);
+    box-shadow: var(--sm-shadow-sheet);
+  }
+
+  .box {
+    padding: var(--sm-space-5);
+    border: var(--sm-border-thick) solid var(--sm-frame);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-page);
+  }
+
+  .item {
+    padding: var(--sm-space-4);
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-paper);
+    box-shadow: var(--sm-shadow-raised);
+  }
+}

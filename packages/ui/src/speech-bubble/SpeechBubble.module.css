@@ -1,0 +1,57 @@
+@layer ui {
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--sm-space-4);
+    min-width: 0;
+  }
+
+  .avatar {
+    display: flex;
+    flex: none;
+  }
+
+  .bubble {
+    --sm-focus-ring: var(--sm-focus-on-paper);
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 48ch;
+    margin: 0 0 var(--sm-space-5);
+    padding: var(--sm-space-3) var(--sm-space-5);
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-field);
+    box-shadow: var(--sm-shadow-raised);
+    color: var(--sm-ink);
+    font-family: var(--sm-font);
+    font-size: var(--sm-text-4);
+    font-weight: 400;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  /* The tail: an outlined triangle, then the fill on top. */
+  .bubble::before,
+  .bubble::after {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    content: "";
+  }
+
+  .bubble::before {
+    bottom: 6px;
+    left: -15px;
+    border-width: 10px 15px 0 0;
+    border-color: transparent var(--sm-ink) transparent transparent;
+  }
+
+  .bubble::after {
+    bottom: 9px;
+    left: -9px;
+    border-width: 6px 9px 0 0;
+    border-color: transparent var(--sm-field) transparent transparent;
+  }
+}

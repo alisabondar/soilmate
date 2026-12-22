@@ -1,0 +1,44 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { Button } from "../button/Button";
+import { Toast, ToastList } from "./Toast";
+
+const meta: Meta<typeof Toast> = { title: "Toast", component: Toast };
+export default meta;
+
+type Story = StoryObj<typeof Toast>;
+
+export const Tones: Story = {
+  render: () => (
+    <ToastList>
+      <Toast>+10 XP</Toast>
+      <Toast tone="highlight">Level 3: Seedling Sitter</Toast>
+      <Toast tone="success">Badge: First harvest</Toast>
+      <Toast tone="notice">This garden couldn’t be saved, because this browser’s storage is full.</Toast>
+    </ToastList>
+  ),
+};
+
+function OverButtonDemo() {
+  const [presses, setPresses] = useState(0);
+  return (
+    <>
+      <div style={{ position: "fixed", right: 16, bottom: 16 }}>
+        <Button size="lg" onClick={() => setPresses(presses + 1)}>Add another raised bed. Pressed {presses}</Button>
+      </div>
+      <ToastList>{presses > 0 ? null : <Toast>+10 XP</Toast>}</ToastList>
+    </>
+  );
+}
+export const OverButton: Story = { render: () => <OverButtonDemo /> };
+
+function AddingDemo() {
+  const [shown, setShown] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setShown(true)}>Stamp a card</Button>
+      <ToastList>{shown ? <Toast>+10 XP</Toast> : null}</ToastList>
+    </>
+  );
+}
+export const Adding: Story = { render: () => <AddingDemo /> };
