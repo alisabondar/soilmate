@@ -49,4 +49,19 @@ for (const id of stories) {
     );
     expect(moving).toEqual([]);
   });
+
+  // Browsers give buttons and fields a font of their own, so each has to ask for the app's.
+  test(`${id}: all text is in the app's type`, async ({ page }) => {
+    const story = await openStory(page, id);
+    const other = await story.locator("*").evaluateAll((elements) =>
+      elements
+        .filter((element) => element.matches("input, textarea") || [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()))
+        .map((element) => {
+          const { fontFamily, fontSizeAdjust, fontWeight } = getComputedStyle(element);
+          return `${element.tagName.toLowerCase()}: ${fontFamily.split(",")[0]}, ${fontSizeAdjust}, ${fontWeight}`;
+        })
+        .filter((type) => !type.endsWith(': "Jersey 15", 0.5, 400')),
+    );
+    expect([...new Set(other)]).toEqual([]);
+  });
 }

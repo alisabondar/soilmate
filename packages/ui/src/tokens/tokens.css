@@ -80,6 +80,8 @@
   :root {
     /* The app loads the font itself and names it --font-jersey. */
     --sm-font: var(--font-jersey, "Jersey 15"), system-ui, sans-serif;
+    /* Jersey is small for its size, so this scales it up. Browsers drop it on buttons and fields. */
+    --sm-font-adjust: ex-height 0.5;
 
     --sm-text-1: 0.6rem;
     --sm-text-2: 0.75rem;

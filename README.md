@@ -112,6 +112,7 @@ bun run lint:css
 bun run ui:report --check
 bun run typecheck
 bun run build
+bun run test:ui
 bun run test:e2e
 bun run test:visual
 ```
@@ -125,6 +126,8 @@ GitHub Actions runs all of these on every push to `main` and every pull request.
 To accept an intended change, delete the affected `*-linux.png` files and push. CI fails and uploads new ones in its `visual-results` artifact; check them, then commit them.
 
 `bun run ui:report` prints how far the app has moved onto the design system in `packages/ui`: raw colors, font sizes, shadows, buttons and more, next to the 1.0 targets. Each stylesheet may only have as many raw values as `ui-budget.json` allows, and `--check` fails if one gains any. Use a token from `packages/ui/src/tokens/tokens.css` instead. After removing raw values, run `bun run ui:report --update` to lower the budget; it refuses to raise one. `bunx stylelint app/home.css` lists what's left in a file.
+
+`bun run storybook` opens the component library in `packages/ui` on port 6006. `bun run test:ui` builds it and checks every story in a real browser: accessibility, focus rings, a 320px screen, reduced motion and type, plus tests of keyboard use, forms and printing. A new story gets the shared checks automatically.
 
 The plan route streams progress as newline-delimited JSON when the request sends `Accept: application/x-ndjson`; the loading screen shows each stage. Response schemas sent to AI providers are generated from the Zod schemas in `lib/schemas/`, which also validate API request bodies.
 

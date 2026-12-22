@@ -8,6 +8,7 @@
     background: var(--sm-paper);
     color: var(--sm-ink);
     font-family: var(--sm-font);
+    font-size-adjust: var(--sm-font-adjust);
     font-size: var(--sm-text-4);
     font-weight: 400;
   }

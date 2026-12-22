@@ -22,6 +22,7 @@
     box-shadow: var(--sm-shadow-button);
     color: var(--sm-ink);
     font-family: var(--sm-font);
+    font-size-adjust: var(--sm-font-adjust);
     font-size: var(--sm-text-4);
     font-variant-ligatures: none;
     font-weight: 400;

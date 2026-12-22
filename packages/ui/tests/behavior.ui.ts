@@ -131,6 +131,7 @@ test.describe("Select", () => {
     const { violations } = await new AxeBuilder({ page }).include("[role=listbox]").analyze();
     expect(violations.map((rule) => rule.id)).toEqual([]);
     expect(isVisible(await measureRing(page, "[data-highlighted]"))).toBe(true);
+    await expect(page.locator("[data-highlighted]")).toHaveCSS("font-size-adjust", "0.5");
   });
 
   test("a field's label and error reach it", async ({ page }) => {

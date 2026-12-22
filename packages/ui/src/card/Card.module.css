@@ -5,6 +5,7 @@
     min-width: 0;
     color: var(--sm-ink);
     font-family: var(--sm-font);
+    font-size-adjust: var(--sm-font-adjust);
     font-weight: 400;
     overflow-wrap: anywhere;
   }

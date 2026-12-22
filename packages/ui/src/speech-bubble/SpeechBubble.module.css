@@ -25,6 +25,7 @@
     box-shadow: var(--sm-shadow-raised);
     color: var(--sm-ink);
     font-family: var(--sm-font);
+    font-size-adjust: var(--sm-font-adjust);
     font-size: var(--sm-text-4);
     font-weight: 400;
     line-height: 1.35;
