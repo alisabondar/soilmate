@@ -6,17 +6,17 @@
    ========================================================================== */
 
 :root {
-  --al-green: #2f4a3a;
-  --al-green-dark: #1f3328;
-  --al-green-light: #4f7a5e;
-  --al-page: #f3ead2;
-  --al-paper: #fbf6e6;
-  --al-ink: #2b2118;
-  --al-muted: #5d5142;
-  --al-red: #b83c5a;
-  --al-blue: #2d6c8a;
-  --al-gold: #e3a72f;
-  --al-rule: #d8c9a3;
+  --al-green: var(--sm-cloth);
+  --al-green-dark: var(--sm-frame);
+  --al-green-light: var(--sm-accent-green);
+  --al-page: var(--sm-page);
+  --al-paper: var(--sm-paper);
+  --al-ink: var(--sm-ink);
+  --al-muted: var(--sm-ink-muted);
+  --al-red: var(--sm-action);
+  --al-blue: var(--sm-info);
+  --al-gold: var(--sm-highlight);
+  --al-rule: var(--sm-rule);
   /* One font for the whole app: Jersey 15, a pixel-grid face that matches the sprites. */
   --font-display: var(--font-jersey), "Jersey 15", system-ui, sans-serif;
   --font-body: var(--font-jersey), "Jersey 15", system-ui, sans-serif;

@@ -1,13 +1,6 @@
 @layer legacy {
 /* Collector's Album look */
 .look-album {
-  --al-green: #2f4a3a;
-  --al-green-dark: #1f3328;
-  --al-page: #f3ead2;
-  --al-ink: #2b2118;
-  --al-red: #b83c5a;
-  --al-blue: #2d6c8a;
-  --al-gold: #e3a72f;
   background: var(--al-green);
   color: var(--al-ink);
   font-family: var(--font-body);
