@@ -1,2 +1,100 @@
+/*
+ * SoilMate's design tokens: the only place raw values live.
+ * Components use the names in the second block, which say what a value is for.
+ */
 @layer ui {
+  /* Primitives: the palette. Only this file uses them. */
+  :root {
+    --sm-green-900: #1f3328;
+    --sm-green-800: #2f4a3a;
+    --sm-green-600: #4f7a5e;
+    --sm-leaf-700: #3f6b35;
+    --sm-cream-50: #fffdf5;
+    --sm-cream-100: #fff8e8;
+    --sm-cream-200: #fbf6e6;
+    --sm-cream-300: #f3ead2;
+    --sm-cream-500: #d8c9a3;
+    --sm-brown-900: #2b2118;
+    --sm-brown-600: #5d5142;
+    --sm-red-600: #b83c5a;
+    --sm-blue-600: #2d6c8a;
+    --sm-gold-500: #e3a72f;
+  }
+
+  /* What each color is for. A theme changes these; [data-surface="day"] keeps something in day colors. */
+  :root,
+  [data-theme="day"],
+  [data-surface="day"] {
+    /* Surfaces */
+    --sm-cloth: var(--sm-green-800);
+    --sm-frame: var(--sm-green-900);
+    --sm-page: var(--sm-cream-300);
+    --sm-paper: var(--sm-cream-200);
+    --sm-field: var(--sm-cream-50);
+    --sm-garden: var(--sm-leaf-700);
+
+    /* Text and lines */
+    --sm-ink: var(--sm-brown-900);
+    --sm-ink-muted: var(--sm-brown-600);
+    --sm-title: var(--sm-green-800);
+    --sm-rule: var(--sm-cream-500);
+    --sm-accent-green: var(--sm-green-600);
+
+    /* Actions and meaning */
+    --sm-action: var(--sm-red-600);
+    --sm-on-action: var(--sm-cream-100);
+    --sm-danger: var(--sm-red-600);
+    --sm-info: var(--sm-blue-600);
+    --sm-highlight: var(--sm-gold-500);
+
+    /* Focus ring: gold shows on green, dark green shows on cream. */
+    --sm-focus-on-cloth: var(--sm-gold-500);
+    --sm-focus-on-paper: var(--sm-green-900);
+
+    /* Shadows are solid blocks of color, so they follow the theme too. */
+    --sm-shadow-pressed: 2px 2px 0 var(--sm-ink);
+    --sm-shadow-raised: 3px 3px 0 var(--sm-ink);
+    --sm-shadow-button: 4px 4px 0 var(--sm-ink);
+    --sm-shadow-sheet: 0 12px 0 var(--sm-frame);
+  }
+
+  /* Scales, the same in every theme. Breakpoints can't be tokens in CSS: use 560px, 760px and 980px. */
+  :root {
+    --sm-text-1: 0.6rem;
+    --sm-text-2: 0.75rem;
+    --sm-text-3: 0.85rem;
+    --sm-text-4: 1rem;
+    --sm-text-5: 1.15rem;
+    --sm-text-6: 1.3rem;
+    --sm-text-7: 1.5rem;
+    --sm-text-8: 1.9rem;
+    --sm-text-9: 2.4rem;
+    --sm-text-10: 3.2rem;
+
+    --sm-space-1: 4px;
+    --sm-space-2: 6px;
+    --sm-space-3: 8px;
+    --sm-space-4: 12px;
+    --sm-space-5: 16px;
+    --sm-space-6: 24px;
+    --sm-space-7: 32px;
+
+    --sm-radius-s: 4px;
+    --sm-radius-m: 6px;
+    --sm-radius-l: 10px;
+    --sm-radius-xl: 14px;
+    --sm-radius-round: 999px;
+
+    --sm-border-thin: 2px;
+    --sm-border-thick: 3px;
+    --sm-border-frame: 6px;
+
+    --sm-z-raised: 1;
+    --sm-z-bar: 100;
+    --sm-z-menu: 200;
+    --sm-z-toast: 300;
+
+    --sm-fast: 120ms;
+    --sm-slow: 200ms;
+  }
 }
