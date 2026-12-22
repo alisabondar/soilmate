@@ -1,4 +1,6 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { isVisible, measureRing } from "../../../e2e/focus-ring";
 import { openStory } from "./open-story";
 
 test.describe("Button", () => {
@@ -79,5 +81,79 @@ test.describe("Field", () => {
     const story = await openStory(page, "field--two-fields");
     await expect(story.getByRole("spinbutton", { name: "Width (feet)" })).toHaveValue("4");
     await expect(story.getByRole("spinbutton", { name: "Length (feet)" })).toHaveValue("8");
+  });
+});
+
+test.describe("Select", () => {
+  test("keyboard: opens, moves, picks and returns focus", async ({ page }) => {
+    const story = await openStory(page, "select--default");
+    const box = story.getByRole("combobox", { name: "Garden type" });
+    await expect(box).toHaveText("Choose a garden type");
+    await box.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("option", { name: "Raised beds" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("option", { name: "In the ground" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(box).toHaveText("In the ground");
+    await expect(box).toBeFocused();
+  });
+
+  test("Escape closes without changing the value", async ({ page }) => {
+    const story = await openStory(page, "select--with-descriptions");
+    const box = story.getByRole("combobox");
+    await box.click();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+    await expect(box).toHaveText("Full sun");
+  });
+
+  test("the last of 40 options can be reached at the bottom of a phone screen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 600 });
+    const story = await openStory(page, "select--many-at-the-bottom");
+    await story.getByRole("combobox").focus();
+    await page.keyboard.press("Enter");
+    const list = page.getByRole("listbox");
+    await expect(list).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("End");
+    const last = page.getByRole("option", { name: "Plant 40" });
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await last.click();
+    await expect(story.getByRole("combobox")).toHaveText("Plant 40");
+  });
+
+  test("the open list has no accessibility problems, and shows where you are", async ({ page }) => {
+    const story = await openStory(page, "select--with-descriptions");
+    await story.getByRole("combobox").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("[data-highlighted]")).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include("[role=listbox]").analyze();
+    expect(violations.map((rule) => rule.id)).toEqual([]);
+    expect(isVisible(await measureRing(page, "[data-highlighted]"))).toBe(true);
+  });
+
+  test("a field's label and error reach it", async ({ page }) => {
+    const story = await openStory(page, "select--in-field");
+    const box = story.getByRole("combobox", { name: "Garden type *" });
+    await expect(box).toHaveAccessibleDescription("Choose a garden type");
+    await expect(box).toHaveAttribute("aria-invalid", "true");
+  });
+});
+
+test.describe("Checkbox", () => {
+  test("clicking the label toggles it", async ({ page }) => {
+    const story = await openStory(page, "checkbox--default");
+    const box = story.getByRole("checkbox", { name: "Tomatoes" });
+    await story.getByText("Tomatoes").click();
+    await expect(box).toBeChecked();
+    await box.press("Space");
+    await expect(box).not.toBeChecked();
+  });
+
+  test("is big enough to tap", async ({ page }) => {
+    const story = await openStory(page, "checkbox--default");
+    const { width, height } = (await story.getByRole("checkbox").boundingBox())!;
+    expect(Math.min(width, height)).toBeGreaterThanOrEqual(24);
   });
 });
