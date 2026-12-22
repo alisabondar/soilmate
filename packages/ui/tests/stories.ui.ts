@@ -33,6 +33,13 @@ for (const id of stories) {
     await page.setViewportSize({ width: 320, height: 640 });
     await openStory(page, id);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    // Text can also be cut off inside a control, which doesn't widen the page. Rows made to scroll are fine.
+    const cutOff = await page.locator("#storybook-root *").evaluateAll((elements) =>
+      elements
+        .filter((element) => element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1 && !/auto|scroll/.test(getComputedStyle(element).overflowX))
+        .map((element) => `${element.tagName.toLowerCase()} "${element.textContent?.slice(0, 40)}"`),
+    );
+    expect(cutOff).toEqual([]);
   });
 
   test(`${id}: still when motion is reduced`, async ({ page }) => {

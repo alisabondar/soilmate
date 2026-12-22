@@ -6,10 +6,10 @@ The first components. The app doesn't use them yet.
 
 - **Button:** five variants (`primary`, `secondary`, `ghost`, `quiet`, `text`) and three tones (`default`, `gold`, `danger`). Can render as a link with `asChild`.
 - **IconButton:** a round button with an icon and a spoken label.
-- **Field, Input, Textarea:** a label, hint and error, all tied to their control for screen readers.
+- **Field, FieldGroup, Input, Textarea:** a label, hint and error, all tied to their control (or group of controls) for screen readers.
 - **Select, Checkbox:** built on Radix.
 - **SegmentedControl:** one choice from two or three short options.
-- **Tabs:** arrow keys, Home and End. Every panel prints.
+- **Tabs:** arrow keys, Home and End. Every panel prints. Tabs that don't fit wrap, or scroll if asked.
 - **Card:** `sheet`, `box` and `item`.
 - **Chip:** a small suggestion, or a toggle.
 - **Toast, ToastList:** the look of a toast, and the region that announces it.

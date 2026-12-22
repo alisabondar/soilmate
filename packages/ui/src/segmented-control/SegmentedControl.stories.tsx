@@ -36,3 +36,22 @@ function ViewDemo() {
 export const Default: StoryObj = { render: () => <AmountDemo /> };
 export const WithIcons: StoryObj = { render: () => <ViewDemo /> };
 export const OnCloth: StoryObj = { parameters: { surface: "cloth" }, render: () => <ViewDemo /> };
+
+export const LongLabels: StoryObj = {
+  render: () => (
+    <div style={{ width: 200 }}>
+      <SegmentedControl
+        label="Ansicht"
+        value="water"
+        onValueChange={() => {}}
+        options={[{ value: "water", label: "Bewässerungsplan" }, { value: "pests", label: "Schädlingsbekämpfung" }]}
+      />
+    </div>
+  ),
+};
+
+export const Three: StoryObj = {
+  render: () => (
+    <SegmentedControl label="Theme" value="day" onValueChange={() => {}} options={[{ value: "day", label: "Day" }, { value: "night", label: "Night" }, { value: "device", label: "Match" }]} />
+  ),
+};

@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { Checkbox } from "../checkbox/Checkbox";
 import { Input } from "../input/Input";
+import { SegmentedControl } from "../segmented-control/SegmentedControl";
 import { Textarea } from "../textarea/Textarea";
-import { Field } from "./Field";
+import { Field, FieldGroup } from "./Field";
 
 const meta: Meta<typeof Field> = { title: "Field", component: Field };
 export default meta;
@@ -44,5 +47,31 @@ export const LongError: Story = {
         <Input type="number" />
       </Field>
     </div>
+  ),
+};
+
+function GroupDemo() {
+  const [chosen, setChosen] = useState<string[]>([]);
+  return (
+    <FieldGroup label="What do you want to grow?" required hint="Pick any." error={chosen.length ? undefined : "Pick at least one"}>
+      {["Vegetables", "Herbs", "Flowers"].map((name) => (
+        <Checkbox
+          key={name}
+          label={name}
+          checked={chosen.includes(name)}
+          onCheckedChange={(on) => setChosen(on ? [...chosen, name] : chosen.filter((item) => item !== name))}
+        />
+      ))}
+    </FieldGroup>
+  );
+}
+/** Several controls that answer one question. */
+export const Group: Story = { render: () => <GroupDemo /> };
+
+export const Segmented: Story = {
+  render: () => (
+    <Field label="Amount" error="Pick one">
+      <SegmentedControl label="Amount" value="starter" onValueChange={() => {}} options={[{ value: "starter", label: "Starter" }, { value: "ambitious", label: "Ambitious" }]} />
+    </Field>
   ),
 };

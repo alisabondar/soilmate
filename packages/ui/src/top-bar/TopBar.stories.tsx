@@ -18,6 +18,10 @@ export const Default: Story = {
   },
 };
 
+export const ButtonInLinks: Story = {
+  args: { home, links: <><a href="#how">How it works</a><Button asChild><a href="#planner">Start planning</a></Button></> },
+};
+
 export const Minimal: Story = { args: { home } };
 
 export const LongAction: Story = {

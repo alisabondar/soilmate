@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { isVisible, measureRing } from "../../../e2e/focus-ring";
 import { openStory } from "./open-story";
 
@@ -311,5 +311,75 @@ test.describe("TopBar", () => {
     await expect(story.getByRole("link", { name: "SoilMate home" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(story.getByRole("link", { name: "Start planning" })).toBeFocused();
+  });
+});
+
+test.describe("FieldGroup", () => {
+  test("each label works its own checkbox", async ({ page }) => {
+    const story = await openStory(page, "field--group");
+    await story.getByText("Flowers").click();
+    await expect(story.getByRole("checkbox", { name: "Flowers" })).toBeChecked();
+    await expect(story.getByRole("checkbox", { name: "Vegetables" })).not.toBeChecked();
+  });
+
+  test("the error belongs to the whole group", async ({ page }) => {
+    const story = await openStory(page, "field--group");
+    const group = story.getByRole("group", { name: "What do you want to grow? *" });
+    await expect(group).toHaveAccessibleDescription("Pick any. Pick at least one");
+    await expect(story.getByRole("checkbox", { name: "Herbs" })).not.toHaveAttribute("aria-invalid");
+  });
+});
+
+test("a segmented control in a field gets its error, and isn't stretched", async ({ page }) => {
+  const story = await openStory(page, "field--segmented");
+  const group = story.getByRole("radiogroup", { name: "Amount" });
+  await expect(group).toHaveAccessibleDescription("Pick one");
+  await expect(group).toHaveAttribute("aria-invalid", "true");
+  expect((await group.boundingBox())!.width).toBeLessThan(400);
+});
+
+for (const width of [320, 390]) {
+  test(`every notes tab is in view at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 600 });
+    const story = await openStory(page, "tabs--wrapping");
+    for (const tab of await story.getByRole("tab").all()) await expect(tab).toBeInViewport({ ratio: 0.99 });
+  });
+}
+
+test("a button among the top bar's links keeps its own colors", async ({ page }) => {
+  const story = await openStory(page, "topbar--button-in-links");
+  await expect(story.getByRole("link", { name: "Start planning" })).toHaveCSS("color", "rgb(255, 248, 232)");
+});
+
+test("the top bar doesn't print", async ({ page }) => {
+  const story = await openStory(page, "topbar--default");
+  await page.emulateMedia({ media: "print" });
+  await expect(story.locator("nav")).toBeHidden();
+});
+
+test.describe("In high-contrast mode, where backgrounds are dropped", () => {
+  test.beforeEach(({ page }) => page.emulateMedia({ forcedColors: "active" }));
+
+  /** The color drawn near the left or right edge of something, as a one-pixel picture. */
+  async function colorAt(page: Page, target: Locator, side: "left" | "right" = "left") {
+    const box = (await target.boundingBox())!;
+    const clip = { x: Math.round(side === "left" ? box.x + 7 : box.x + box.width - 7), y: Math.round(box.y + box.height / 2), width: 1, height: 1 };
+    return (await page.screenshot({ clip })).toString("base64");
+  }
+
+  test("the chosen segment stands out", async ({ page }) => {
+    const story = await openStory(page, "segmentedcontrol--default");
+    const chosen = await colorAt(page, story.getByRole("radio", { name: "Starter" }));
+    expect(chosen).not.toBe(await colorAt(page, story.getByRole("radio", { name: "Ambitious" })));
+  });
+
+  test("a selected chip stands out", async ({ page }) => {
+    const selected = await colorAt(page, (await openStory(page, "chip--selected")).getByRole("button"));
+    expect(selected).not.toBe(await colorAt(page, (await openStory(page, "chip--default")).getByRole("button")));
+  });
+
+  test("a progress bar shows how full it is", async ({ page }) => {
+    const track = (await openStory(page, "progress--medium")).getByRole("progressbar");
+    expect(await colorAt(page, track, "left")).not.toBe(await colorAt(page, track, "right"));
   });
 });

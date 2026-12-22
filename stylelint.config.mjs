@@ -7,7 +7,8 @@ const config = {
     "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
     "scale-unlimited/declaration-strict-value": [
       ["/color$/", "background", "fill", "stroke", "font-size", "border-radius", "box-shadow", "z-index"],
-      { ignoreValues: ["transparent", "inherit", "currentColor", "none", "0", "50%"] },
+      // Highlight and HighlightText are the reader's own colors, for high-contrast mode.
+      { ignoreValues: ["transparent", "inherit", "currentColor", "none", "0", "50%", "Highlight", "HighlightText"] },
     ],
     "media-feature-name-value-allowed-list": { "max-width": ["560px", "760px", "980px"] },
   },

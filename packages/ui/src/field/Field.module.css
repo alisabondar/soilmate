@@ -16,6 +16,24 @@
     overflow-wrap: anywhere;
   }
 
+  .group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .legend {
+    margin-bottom: var(--sm-space-2);
+    padding: 0;
+    color: var(--sm-ink);
+    font-family: var(--sm-font);
+    font-size-adjust: var(--sm-font-adjust);
+    font-size: var(--sm-text-4);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
   .hint,
   .error {
     margin: 0;

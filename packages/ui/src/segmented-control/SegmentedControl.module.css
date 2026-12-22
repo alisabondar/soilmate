@@ -2,6 +2,7 @@
   .group {
     --sm-focus-ring: var(--sm-focus-on-paper);
     display: inline-flex;
+    align-self: flex-start;
     box-sizing: border-box;
     max-width: 100%;
     overflow: hidden;
@@ -28,7 +29,17 @@
     font-size: var(--sm-text-4);
     font-weight: 400;
     line-height: 1.2;
+    overflow-wrap: anywhere;
     cursor: pointer;
+  }
+
+  /* A line between two options that aren't chosen. The chosen one's color already sets it apart. */
+  .option + .option {
+    border-left: var(--sm-border-thin) solid transparent;
+  }
+
+  .option[data-state="unchecked"] + .option[data-state="unchecked"] {
+    border-left-color: var(--sm-ink);
   }
 
   .option:hover {
@@ -45,5 +56,15 @@
   .option:focus-visible {
     outline: 3px solid var(--sm-focus-ring);
     outline-offset: -5px;
+  }
+
+  /* High-contrast mode drops backgrounds, so the chosen option asks for the system's own colors. */
+  @media (forced-colors: active) {
+    .option[data-state="checked"] {
+      --sm-focus-ring: HighlightText;
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
   }
 }

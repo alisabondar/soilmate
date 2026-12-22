@@ -2,6 +2,7 @@
 
 import { Tabs as RadixTabs } from "radix-ui";
 import type { ReactNode } from "react";
+import { cx } from "../cx";
 import styles from "./Tabs.module.css";
 
 export type TabsRootProps = {
@@ -21,13 +22,15 @@ export interface TabsListProps {
   label: string;
   /** A control at the right end of the row. */
   end?: ReactNode;
+  /** What happens when they don't all fit. A scrolling row hides some, so keep it for tabs that are all alike. */
+  overflow?: "wrap" | "scroll";
   children: ReactNode;
 }
 
-export function TabsList({ label, end, children }: TabsListProps) {
+export function TabsList({ label, end, overflow = "wrap", children }: TabsListProps) {
   return (
     <div className={styles.row}>
-      <RadixTabs.List className={styles.list} aria-label={label}>{children}</RadixTabs.List>
+      <RadixTabs.List className={cx(styles.list, styles[overflow])} aria-label={label}>{children}</RadixTabs.List>
       {end ? <div className={styles.end}>{end}</div> : null}
     </div>
   );

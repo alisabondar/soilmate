@@ -20,4 +20,12 @@
     height: 100%;
     background: var(--sm-highlight);
   }
+
+  /* High-contrast mode drops backgrounds, which would leave every bar looking empty. */
+  @media (forced-colors: active) {
+    .bar {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
 }

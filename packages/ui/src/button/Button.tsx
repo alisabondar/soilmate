@@ -12,9 +12,15 @@ type ButtonLook =
 export type ButtonProps = ComponentProps<"button"> &
   ButtonLook & {
     size?: "sm" | "md" | "lg";
-    /** Gives the look to the one child instead, such as a link. */
-    asChild?: boolean;
-  };
+  } & (
+    | { asChild?: false }
+    | {
+        /** Gives the look to the one child instead, such as a link. */
+        asChild: true;
+        /** Links can't be disabled: they'd still work. */
+        disabled?: never;
+      }
+  );
 
 export function Button({
   variant = "primary",

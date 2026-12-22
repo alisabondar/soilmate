@@ -21,6 +21,13 @@
     margin-bottom: calc(-1 * var(--sm-border-thick));
     padding-left: var(--sm-space-4);
     box-sizing: border-box;
+  }
+
+  .wrap {
+    flex-wrap: wrap;
+  }
+
+  .scroll {
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -59,7 +66,7 @@
     color: var(--sm-title);
   }
 
-  /* Inside the tab, because the scrolling row cuts off anything outside it. */
+  /* Inside the tab, because a scrolling row cuts off anything outside it. */
   .tab:focus-visible {
     --sm-focus-ring: var(--sm-focus-on-paper);
     outline: 3px solid var(--sm-focus-ring);
@@ -85,6 +92,17 @@
   /* Things inside the panel sit on paper, whatever the panel itself is on. */
   .panel > * {
     --sm-focus-ring: var(--sm-focus-on-paper);
+  }
+
+  @media (max-width: 560px) {
+    .list {
+      padding-left: var(--sm-space-3);
+    }
+
+    .tab {
+      padding-inline: var(--sm-space-3);
+      font-size: var(--sm-text-3);
+    }
   }
 
   @media screen {

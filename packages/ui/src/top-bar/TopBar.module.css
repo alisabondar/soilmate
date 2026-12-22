@@ -29,7 +29,8 @@
     flex: none;
   }
 
-  .home a {
+  /* :where() keeps these weaker than a component's own styles, such as a Button placed among the links. */
+  :where(.home a) {
     color: var(--sm-title);
     font-size: var(--sm-text-8);
     text-decoration: none;
@@ -52,7 +53,7 @@
     gap: var(--sm-space-3) var(--sm-space-6);
   }
 
-  .links a {
+  :where(.links a) {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -61,13 +62,12 @@
     white-space: nowrap;
   }
 
-  .links a:hover {
+  :where(.links a:hover) {
     color: var(--sm-title);
     text-decoration: underline;
   }
 
-  .home a:focus-visible,
-  .links a:focus-visible {
+  :where(.home a:focus-visible, .links a:focus-visible) {
     border-radius: var(--sm-radius-s);
     outline: 3px solid var(--sm-focus-ring);
     outline-offset: 2px;
@@ -80,7 +80,7 @@
       min-height: 0;
     }
 
-    .home a {
+    :where(.home a) {
       font-size: var(--sm-text-6);
     }
 
@@ -96,7 +96,7 @@
   }
 
   @media print {
-    .end {
+    .bar {
       display: none;
     }
   }
