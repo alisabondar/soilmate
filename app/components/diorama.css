@@ -69,9 +69,10 @@
   cursor: default;
 }
 
-.garden-tab:focus-visible {
+/* Inside the tab: the scrolling row would cut off a ring around it. */
+.garden-tablist .garden-tab:focus-visible {
   outline: 3px solid var(--sm-focus-ring);
-  outline-offset: 2px;
+  outline-offset: -7px;
 }
 
 .garden-tabs-end {
@@ -113,6 +114,18 @@
 .bed-editor-views button[aria-pressed="true"] {
   background: #3f6b35;
   color: #fff4d6;
+  /* Gold is too close to this lighter green. */
+  --sm-focus-ring: var(--sm-page);
+}
+
+.bed-editor-views button:focus-visible {
+  outline: 3px solid var(--sm-focus-ring);
+  outline-offset: -3px;
+}
+
+/* Further in, so there's green on both sides of the cream ring. */
+.bed-editor-views button[aria-pressed="true"]:focus-visible {
+  outline-offset: -6px;
 }
 
 /* The panel the tabs belong to: timeline, garden, and this month's notes. */

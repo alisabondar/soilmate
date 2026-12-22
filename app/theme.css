@@ -76,7 +76,8 @@ body {
   --sm-focus-ring: var(--sm-focus-on-paper);
 }
 
-/* ...and the dark areas inside them switch it back to gold. */
+/* ...and what's dark inside them, or sticks out over the cloth, switches it back to gold. */
+.planner-album .planner-progress,
 .zone-bed-box,
 .album-amounts button.is-on {
   --sm-focus-ring: var(--sm-focus-on-cloth);
