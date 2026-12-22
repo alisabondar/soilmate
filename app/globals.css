@@ -1,3 +1,4 @@
+@layer legacy {
 * {
   margin: 0;
   padding: 0;
@@ -1991,4 +1992,5 @@ a {
 
 .look-root .look-dashboard-container {
   margin-top: 1rem;
+}
 }

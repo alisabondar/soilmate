@@ -1,3 +1,4 @@
+@layer legacy {
 /* Layout view as a blueprint (app/components/ZoneCards.tsx): each bed drawn to scale on a warm
    brown drafting sheet, every plant group an outlined zone with its sprite, name and numbers. */
 .zone-cards {
@@ -50,3 +51,4 @@
 @container (max-height: 70px) { .zone-card-area { display: none; } }
 @container (max-width: 90px) { .zone-card-area, .zone-card-art { display: none; } .zone-card-chip { font-size: 0.75rem; padding: 1px 4px; } }
 @container (max-height: 40px) { .zone-card-chip { display: none; } }
+}

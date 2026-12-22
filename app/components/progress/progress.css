@@ -1,3 +1,4 @@
+@layer legacy {
 /* Gardener level: nav chip, album panel, and pop-up toasts. */
 .level-badge {
   display: inline-flex;
@@ -204,4 +205,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .progress-toast { animation: none; }
+}
 }

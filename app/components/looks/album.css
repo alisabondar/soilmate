@@ -1,3 +1,4 @@
+@layer legacy {
 /* Collector's Album look */
 .look-album {
   --al-green: #2f4a3a;
@@ -629,4 +630,5 @@
 @media (max-width: 560px) {
   .album-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .album-totals-row li { width: 80px; }
+}
 }

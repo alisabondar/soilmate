@@ -12,6 +12,16 @@ const compat = new FlatCompat({
 const eslintConfig = [
   { ignores: [".next/**", ".next-*/**", "node_modules/**", "test-results*/**", "playwright-report/**", "next-env.d.ts"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    // The library must work without this app.
+    files: ["packages/ui/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ group: ["**/app/**", "**/lib/**"], message: "The library can't depend on the app. Pass it in as a prop." }] },
+      ],
+    },
+  },
 ];
 
 export default eslintConfig;

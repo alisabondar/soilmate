@@ -1,3 +1,4 @@
+@layer legacy {
 /* Animated pixel sprites. A sheet holds 5 frames left to right, so frame i sits at
    background-position-x i × 25%. step-end holds each keyframe until the next. */
 .pixel-sprite {
@@ -229,4 +230,5 @@
   bottom: 9px;
   border-width: 6px 9px 0 0;
   border-color: transparent #fffdf5 transparent transparent;
+}
 }

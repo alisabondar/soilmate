@@ -1,3 +1,4 @@
+@layer legacy {
 /* "Your albums" shelf: saved plans on this device. */
 .album-shelf {
   background: var(--al-page);
@@ -170,3 +171,4 @@
 .backup-download button:focus-visible { outline: 3px solid var(--al-gold); outline-offset: 2px; }
 .album-shelf-meta { font-size: 0.85rem; color: var(--al-ink); }
 .album-shelf-kinds { font-size: 0.8rem; color: var(--al-green); }
+}

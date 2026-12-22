@@ -5,6 +5,7 @@
     "": {
       "name": "soilmate",
       "dependencies": {
+        "@soilmate/ui": "workspace:*",
         "lucide-react": "^1.16.0",
         "next": "15.5.29",
         "radix-ui": "^1.6.7",
@@ -23,6 +24,10 @@
         "eslint-config-next": "15.5.29",
         "typescript": "5",
       },
+    },
+    "packages/ui": {
+      "name": "@soilmate/ui",
+      "version": "0.1.0",
     },
   },
   "overrides": {
@@ -292,6 +297,8 @@
     "@rtsao/scc": ["@rtsao/scc@1.1.0", "", {}, "sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g=="],
 
     "@rushstack/eslint-patch": ["@rushstack/eslint-patch@1.16.1", "", {}, "sha512-TvZbIpeKqGQQ7X0zSCvPH9riMSFQFSggnfBjFZ1mEoILW+UuXCKwOoPcgjMwiUtRqFZ8jWhPJc4um14vC6I4ag=="],
+
+    "@soilmate/ui": ["@soilmate/ui@workspace:packages/ui"],
 
     "@swc/helpers": ["@swc/helpers@0.5.15", "", { "dependencies": { "tslib": "^2.8.0" } }, "sha512-JQ5TuMi45Owi4/BIMAJBoSQoOJu12oOk/gADqlcUL9JEdHB8vyjUSsxqeNXnmXHjYKMi2WcYtezGEEhqUI/E2g=="],
 

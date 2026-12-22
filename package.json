@@ -2,6 +2,9 @@
   "name": "soilmate",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -17,6 +20,7 @@
     "dev:preview": "NEXT_DIST_DIR=.next-preview next dev"
   },
   "dependencies": {
+    "@soilmate/ui": "workspace:*",
     "lucide-react": "^1.16.0",
     "next": "15.5.29",
     "radix-ui": "^1.6.7",

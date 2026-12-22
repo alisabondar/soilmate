@@ -1,3 +1,4 @@
+@layer legacy {
 /* ==========================================================================
    SoilMate site theme: the Collector's Album look.
    Loaded after globals.css; selectors mirror globals.css specificity so these
@@ -282,4 +283,5 @@ body {
 .ui-select-item[data-highlighted] {
   outline: 2px solid var(--al-gold);
   outline-offset: -2px;
+}
 }

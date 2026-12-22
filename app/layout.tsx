@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Jersey_15 } from "next/font/google";
 import type { ReactNode } from "react";
 import ProgressToasts from "./components/progress/ProgressToasts";
+import "./layers.css";
+import "@soilmate/ui/tokens.css";
 import "./globals.css";
 import "./theme.css";
 

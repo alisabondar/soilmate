@@ -1,3 +1,4 @@
+@layer legacy {
 /* Isometric garden with a month scrubber. Colors follow the pixel plot (pixel.css). */
 .diorama {
   --dio-ink: #2b1d14;
@@ -480,3 +481,4 @@
 }
 
 .diorama-tag.seeds { background: #f2dfb0; }
+}
