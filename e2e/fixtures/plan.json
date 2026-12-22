@@ -1,0 +1,483 @@
+{
+  "plannerInput": {
+    "zipCode": "80205",
+    "gardenType": "raised_beds",
+    "gardenTypeLabel": "Raised beds",
+    "plantTypes": [
+      "vegetables",
+      "herbs",
+      "flowers"
+    ],
+    "selectedPlants": [
+      "Vegetables",
+      "Herbs",
+      "Flowers"
+    ],
+    "preferences": "",
+    "experience": "first",
+    "inGround": null,
+    "units": [
+      {
+        "id": "bed-1",
+        "name": "Bed 1",
+        "width": 8,
+        "length": 4,
+        "sunExposure": "full_sun",
+        "sunExposureLabel": "full_sun"
+      },
+      {
+        "id": "bed-2",
+        "name": "Bed 2",
+        "width": 6,
+        "length": 3,
+        "sunExposure": "partial_shade",
+        "sunExposureLabel": "partial_shade"
+      }
+    ]
+  },
+  "generatedAt": "2026-06-15T12:00:00.000Z",
+  "aiGeneratedAt": "2026-06-15T12:00:00.000Z",
+  "updatedAt": "2026-06-15T12:00:00.000Z",
+  "stamps": {},
+  "quests": [],
+  "progressKey": "2026-06-15T12:00:00.000Z",
+  "selectedPlants": [
+    "Vegetables",
+    "Herbs",
+    "Flowers"
+  ],
+  "amounts": "starter",
+  "modelUsed": "fallback-example",
+  "apiWarning": "",
+  "cached": false,
+  "chat": [],
+  "climate": {
+    "hardinessZone": "5b",
+    "temperatureRange": "-15 to -10",
+    "frost": {
+      "lastSpringFrost": "05-04",
+      "firstFallFrost": "10-07",
+      "growingSeasonDays": 156,
+      "yearsAnalyzed": 10
+    },
+    "forecast": null
+  },
+  "plan": {
+    "recommendedGardenType": "raised_beds",
+    "summary": "A beginner-friendly raised beds plan for your space.",
+    "layout": {
+      "version": "1.0",
+      "units": "ft",
+      "garden": {
+        "width": 18,
+        "height": 6,
+        "sunExposure": "Varies by growing area",
+        "gardenType": "Raised beds",
+        "gardenTypeKey": "raised_beds",
+        "sunniestSide": ""
+      },
+      "beds": [
+        {
+          "id": "bed-1",
+          "name": "Bed 1",
+          "x": 1,
+          "y": 1,
+          "width": 8,
+          "height": 4,
+          "shape": "rect",
+          "sunExposure": "full_sun",
+          "sunExposureLabel": "full_sun"
+        },
+        {
+          "id": "bed-2",
+          "name": "Bed 2",
+          "x": 11,
+          "y": 1,
+          "width": 6,
+          "height": 3,
+          "shape": "rect",
+          "sunExposure": "partial_shade",
+          "sunExposureLabel": "partial_shade"
+        }
+      ],
+      "plants": [
+        {
+          "id": "plant-1",
+          "name": "Tomato",
+          "bedId": "bed-1",
+          "x": 3.67,
+          "y": 3,
+          "spacingInches": 24,
+          "quantity": 1,
+          "sunNeeds": "full_sun",
+          "placementReason": "Balanced here for sunlight, spacing, and companion planting.",
+          "guideId": "guide-tomato",
+          "areaShare": 0.5026
+        },
+        {
+          "id": "plant-3",
+          "name": "Basil",
+          "bedId": "bed-1",
+          "x": 6.33,
+          "y": 3,
+          "spacingInches": 8,
+          "quantity": 2,
+          "sunNeeds": "full_sun",
+          "placementReason": "Balanced here for sunlight, spacing, and companion planting.",
+          "guideId": "guide-basil",
+          "areaShare": 0.1675
+        },
+        {
+          "id": "plant-bed-1-3-bush-bean",
+          "name": "Bush Bean",
+          "bedId": "bed-1",
+          "x": 0,
+          "y": 0,
+          "spacingInches": 6,
+          "quantity": 10,
+          "sunNeeds": "full_sun",
+          "placementReason": "Added to use this area's open space.",
+          "areaShare": 0.3298
+        },
+        {
+          "id": "plant-2",
+          "name": "Bush Bean",
+          "bedId": "bed-2",
+          "x": 14,
+          "y": 2.5,
+          "spacingInches": 6,
+          "quantity": 5,
+          "sunNeeds": "full_sun",
+          "placementReason": "Balanced here for sunlight, spacing, and companion planting.",
+          "guideId": "guide-bush-bean",
+          "areaShare": 0.3
+        },
+        {
+          "id": "plant-bed-2-2-leaf-lettuce",
+          "name": "Leaf Lettuce",
+          "bedId": "bed-2",
+          "x": 0,
+          "y": 0,
+          "spacingInches": 12,
+          "quantity": 2,
+          "sunNeeds": "partial_shade",
+          "placementReason": "Added to use this area's open space.",
+          "areaShare": 0.4
+        },
+        {
+          "id": "plant-bed-2-3-spinach",
+          "name": "Spinach",
+          "bedId": "bed-2",
+          "x": 0,
+          "y": 0,
+          "spacingInches": 6,
+          "quantity": 5,
+          "sunNeeds": "partial_shade",
+          "placementReason": "Added to use this area's open space.",
+          "areaShare": 0.3
+        }
+      ]
+    },
+    "tips": {
+      "preferenceHelp": [],
+      "companionPlanting": [
+        {
+          "title": "Mix useful neighbors",
+          "detail": "Pair flowering plants and herbs with vegetables to support pollinators."
+        }
+      ],
+      "avoid": [
+        {
+          "title": "Protect airflow",
+          "detail": "Keep the shown spacing; crowded leaves stay wet longer."
+        }
+      ],
+      "watering": [
+        {
+          "title": "Test the soil",
+          "detail": "Water when the top inch is dry, then soak deeply instead of sprinkling daily."
+        },
+        {
+          "title": "Watch both signals",
+          "detail": "Dry, crisp leaves suggest thirst; soft yellow leaves can signal excess water."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "title": "Planting too much",
+          "detail": "Begin with the shown quantities and expand after the first harvest."
+        }
+      ],
+      "containerSetup": null
+    },
+    "alternatives": {
+      "bed-1": [
+        {
+          "name": "Pole Bean",
+          "spacingInches": 8,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Pea",
+          "spacingInches": 4,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Leaf Lettuce",
+          "spacingInches": 12,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Spinach",
+          "spacingInches": 6,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Kale",
+          "spacingInches": 18,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Swiss Chard",
+          "spacingInches": 12,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Radish",
+          "spacingInches": 3,
+          "sunNeeds": "full_sun",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Carrot",
+          "spacingInches": 4,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Beet",
+          "spacingInches": 4,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Zucchini",
+          "spacingInches": 36,
+          "sunNeeds": "full_sun",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Cucumber",
+          "spacingInches": 24,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Bell Pepper",
+          "spacingInches": 18,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Hot Pepper",
+          "spacingInches": 18,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Eggplant",
+          "spacingInches": 24,
+          "sunNeeds": "full_sun",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        }
+      ],
+      "bed-2": [
+        {
+          "name": "Kale",
+          "spacingInches": 18,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Swiss Chard",
+          "spacingInches": 12,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Chives",
+          "spacingInches": 12,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Parsley",
+          "spacingInches": 10,
+          "sunNeeds": "partial_shade",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Cilantro",
+          "spacingInches": 8,
+          "sunNeeds": "partial_shade",
+          "reason": "Suits this area's light and season.",
+          "source": "facts"
+        },
+        {
+          "name": "Mint",
+          "spacingInches": 18,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Arugula",
+          "spacingInches": 6,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Bok Choy",
+          "spacingInches": 10,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Collard Greens",
+          "spacingInches": 18,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Mustard Greens",
+          "spacingInches": 6,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Romaine Lettuce",
+          "spacingInches": 12,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Butterhead Lettuce",
+          "spacingInches": 10,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Lemon Balm",
+          "spacingInches": 18,
+          "sunNeeds": "partial_shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        },
+        {
+          "name": "Impatiens",
+          "spacingInches": 12,
+          "sunNeeds": "shade",
+          "reason": "Easy-care fit for this area.",
+          "source": "facts"
+        }
+      ]
+    },
+    "plantingGuide": [
+      {
+        "id": "guide-tomato",
+        "plantName": "Tomato",
+        "quantity": 1,
+        "whenToPlant": "now",
+        "timingLabel": "Plant now",
+        "timingDetails": "Frost-tender: plant after the last spring frost (around May 4). Ready in about 70 days.",
+        "spacingInches": 24,
+        "sowingAmount": "Sow a few extra; thin to 1.",
+        "plantingDepth": "",
+        "watering": "",
+        "notes": ""
+      },
+      {
+        "id": "guide-basil",
+        "plantName": "Basil",
+        "quantity": 2,
+        "whenToPlant": "now",
+        "timingLabel": "Plant now",
+        "timingDetails": "Frost-tender: plant after the last spring frost (around May 4). Ready in about 60 days.",
+        "spacingInches": 12,
+        "sowingAmount": "Sow a few extra; thin to 5.",
+        "plantingDepth": "",
+        "watering": "",
+        "notes": ""
+      },
+      {
+        "id": "guide-bush-bean",
+        "plantName": "Bush Bean",
+        "quantity": 15,
+        "whenToPlant": "now",
+        "timingLabel": "Plant now",
+        "timingDetails": "Frost-tender: plant after the last spring frost (around May 4). Ready in about 55 days.",
+        "spacingInches": 6,
+        "sowingAmount": "Sow a few extra; thin to 43.",
+        "plantingDepth": "",
+        "watering": "",
+        "notes": ""
+      },
+      {
+        "id": "guide-leaf-lettuce",
+        "plantName": "Leaf Lettuce",
+        "quantity": 2,
+        "whenToPlant": "now",
+        "timingLabel": "Plant now",
+        "timingDetails": "Tolerates light frost; plant up to 2 weeks before the last spring frost. Ready in about 45 days.",
+        "spacingInches": 12,
+        "sowingAmount": "Sow a few extra; thin to 4.",
+        "plantingDepth": "",
+        "watering": "",
+        "notes": ""
+      },
+      {
+        "id": "guide-spinach",
+        "plantName": "Spinach",
+        "quantity": 5,
+        "whenToPlant": "now",
+        "timingLabel": "Plant now",
+        "timingDetails": "Tolerates frost; plant up to 6 weeks before the last spring frost. Ready in about 40 days.",
+        "spacingInches": 6,
+        "sowingAmount": "Sow a few extra; thin to 15.",
+        "plantingDepth": "",
+        "watering": "",
+        "notes": ""
+      }
+    ]
+  }
+}

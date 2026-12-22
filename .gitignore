@@ -12,7 +12,10 @@ bun.lockb
 
 # Playwright
 /test-results/
+/test-results-visual/
 /playwright-report/
+# Reference screenshots are compared in CI, on Linux; Mac ones are only for local use.
+/e2e/**/*-darwin.png
 
 # Next.js generated types
 next-env.d.ts
@@ -20,6 +23,7 @@ next-env.d.ts
 # Extra Next.js build folders (see next.config.mjs distDir)
 /.next-e2e/
 /.next-preview/
+/.next-visual/
 
 # Local Claude Code settings
 .claude/

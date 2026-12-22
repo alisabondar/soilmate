@@ -1,34 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-
-async function choose(page: Page, triggerName: string, optionName: string) {
-  await page.getByRole("combobox", { name: triggerName }).click();
-  await page.getByRole("option", { name: optionName, exact: true }).click();
-}
-
-/** Walks the three planner steps for one 8 × 4 ft sunny raised bed of vegetables. */
-async function planGarden(page: Page, experience = "First garden") {
-  await page.goto("/planner");
-  await expect(page.getByText("Step 1 of 3")).toBeVisible();
-
-  await page.getByLabel("ZIP Code *").fill("80205");
-  await choose(page, "Garden Type *", "Raised beds");
-  await page.locator(".experience-option", { hasText: experience }).click();
-  await page.getByRole("button", { name: "Next: Your space" }).click();
-
-  await expect(page.getByText("Step 2 of 3")).toBeVisible();
-  await page.getByLabel("Width (feet) *").first().fill("8");
-  await page.getByLabel("Length (feet) *").first().fill("4");
-  await choose(page, "Sun exposure *", "Full sun (6+ hours)");
-  await page.getByRole("button", { name: "Next: What to grow" }).click();
-
-  await expect(page.getByText("Step 3 of 3")).toBeVisible();
-  await page.getByRole("checkbox", { name: "Vegetables" }).click();
-  await page.getByRole("button", { name: "Generate My Garden" }).click();
-
-  await expect(page).toHaveURL(/\/planner\/result/);
-  await expect(page.locator("#album-headline")).toBeVisible();
-}
+import { choose, planGarden } from "./helpers";
 
 /** Plant names in the "Edit plant groups" table, top to bottom. */
 const groupNames = (page: Page) => page.locator(".plant-group-table tbody tr").evaluateAll((rows) =>

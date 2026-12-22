@@ -1,0 +1,2 @@
+/* Pop-ups come and go on a timer, so they're left out of the screenshots. */
+.progress-toasts { display: none !important; }

@@ -111,9 +111,16 @@ bun run lint
 bun run typecheck
 bun run build
 bun run test:e2e
+bun run test:visual
 ```
 
+GitHub Actions runs all of these on every push to `main` and every pull request.
+
 `bun run test:e2e` runs the Playwright browser tests. It starts its own dev server on port 3100 (building into `.next-e2e`, so it can run beside `bun run dev`) with `SOILMATE_AI=off` and `SOILMATE_CLIMATE=off`, so every plan is the offline starter plan. To test a server that is already running, start it with `bun run dev:e2e` and set `E2E_BASE_URL=http://localhost:3100`.
+
+`bun run test:visual` compares screenshots of every page with reference images, pixel for pixel, using a production build on port 3101 and a saved plan (`e2e/fixtures/plan.json`). The committed images (`e2e/pages.visual.ts-snapshots/*-linux.png`) are drawn by CI. On a Mac, fonts render differently, so make your own first (they're git-ignored): `bun run test:visual --update-snapshots`.
+
+To accept an intended change, delete the affected `*-linux.png` files and push. CI fails and uploads new ones in its `visual-results` artifact; check them, then commit them.
 
 The plan route streams progress as newline-delimited JSON when the request sends `Accept: application/x-ndjson`; the loading screen shows each stage. Response schemas sent to AI providers are generated from the Zod schemas in `lib/schemas/`, which also validate API request bodies.
 
