@@ -1,0 +1,36 @@
+@layer ui {
+  .button {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-round);
+    background: var(--sm-selected);
+    box-shadow: var(--sm-shadow-raised);
+    color: var(--sm-ink);
+    cursor: pointer;
+  }
+
+  .button:hover:not(:disabled) {
+    background: var(--sm-field);
+  }
+
+  .button:active:not(:disabled) {
+    box-shadow: var(--sm-shadow-pressed);
+  }
+
+  .button:focus-visible {
+    outline: 3px solid var(--sm-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
