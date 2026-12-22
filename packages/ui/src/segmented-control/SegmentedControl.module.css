@@ -1,0 +1,48 @@
+@layer ui {
+  .group {
+    --sm-focus-ring: var(--sm-focus-on-paper);
+    display: inline-flex;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-field);
+  }
+
+  .option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sm-space-2);
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 34px;
+    margin: 0;
+    padding: var(--sm-space-1) var(--sm-space-5);
+    border: 0;
+    background: none;
+    color: var(--sm-ink);
+    font-family: var(--sm-font);
+    font-size: var(--sm-text-4);
+    font-weight: 400;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background: var(--sm-selected);
+  }
+
+  .option[data-state="checked"] {
+    --sm-focus-ring: var(--sm-focus-on-cloth);
+    background: var(--sm-cloth);
+    color: var(--sm-on-action);
+  }
+
+  /* Inside the option, because the rounded group clips anything outside it. */
+  .option:focus-visible {
+    outline: 3px solid var(--sm-focus-ring);
+    outline-offset: -5px;
+  }
+}

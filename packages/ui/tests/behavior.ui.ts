@@ -157,3 +157,68 @@ test.describe("Checkbox", () => {
     expect(Math.min(width, height)).toBeGreaterThanOrEqual(24);
   });
 });
+
+test.describe("SegmentedControl", () => {
+  test("reads as one choice, and arrow keys change it", async ({ page }) => {
+    const story = await openStory(page, "segmentedcontrol--default");
+    const group = story.getByRole("radiogroup", { name: "How much to plant" });
+    await expect(group.getByRole("radio", { name: "Starter" })).toBeChecked();
+    await page.keyboard.press("Tab");
+    // Held for a moment, as a real key press is: Radix picks the option while the key is down.
+    await page.keyboard.press("ArrowRight", { delay: 50 });
+    await expect(group.getByRole("radio", { name: "Ambitious" })).toBeChecked();
+    await expect(group.getByRole("radio", { name: "Starter" })).not.toBeChecked();
+    await group.getByText("Starter").click();
+    await expect(group.getByRole("radio", { name: "Starter" })).toBeChecked();
+  });
+});
+
+test.describe("Tabs", () => {
+  test("arrow keys, Home and End move between tabs and wrap around", async ({ page }) => {
+    const story = await openStory(page, "tabs--default");
+    await expect(story.getByRole("tablist", { name: "Garden notes" })).toBeVisible();
+    await page.keyboard.press("Tab");
+    for (const [key, name] of [["ArrowRight", "Pests"], ["End", "Harvest"], ["ArrowRight", "Watering"], ["ArrowLeft", "Harvest"], ["Home", "Watering"]]) {
+      await page.keyboard.press(key);
+      const tab = story.getByRole("tab", { name });
+      await expect(tab).toBeFocused();
+      await expect(tab).toHaveAttribute("aria-selected", "true");
+      await expect(story.getByRole("tabpanel", { name })).toBeVisible();
+    }
+  });
+
+  test("only the open panel shows on screen", async ({ page }) => {
+    const story = await openStory(page, "tabs--default");
+    await story.getByRole("tab", { name: "Pests" }).click();
+    await expect(story.getByText("What to know about pests.")).toBeVisible();
+    await expect(story.getByText("What to know about watering.")).toBeHidden();
+    await expect(story.getByRole("tabpanel")).toHaveCount(1);
+  });
+
+  test("every panel prints", async ({ page }) => {
+    const story = await openStory(page, "tabs--default");
+    await page.emulateMedia({ media: "print" });
+    for (const name of ["watering", "pests", "harvest"]) await expect(story.getByText(`What to know about ${name}.`)).toBeVisible();
+    await expect(story.getByRole("tablist")).toBeHidden();
+  });
+
+  test("a focused tab in a long row scrolls into view", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 600 });
+    const story = await openStory(page, "tabs--many-tabs");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("End");
+    const last = story.getByRole("tab", { name: "Raised bed 12" });
+    await expect(last).toBeFocused();
+    // Not exactly 1, because the row scrolls to a fraction of a pixel.
+    await expect(last).toBeInViewport({ ratio: 0.99 });
+  });
+
+  test("on a phone, the control at the end of the row moves above the tabs", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 600 });
+    const story = await openStory(page, "tabs--with-end");
+    const top = async (role: "button" | "tablist" | "tabpanel") => (await story.getByRole(role).boundingBox())!;
+    const [end, tabs, panel] = [await top("button"), await top("tablist"), await top("tabpanel")];
+    expect(end.y + end.height).toBeLessThanOrEqual(tabs.y);
+    expect(Math.abs(tabs.y + tabs.height - panel.y)).toBeLessThanOrEqual(4);
+  });
+});
