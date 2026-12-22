@@ -36,6 +36,18 @@ describe("refreshGuideTiming", () => {
     ]);
   });
 
+  test.each([
+    ["Tomato", "2026-10-01"], ["Tomato", "2026-11-10"], ["Kale", "2026-10-01"], ["Kale", "2026-11-30"],
+  ])("%s says next spring on %s", (plant, today) => {
+    const guide = [entry(plant, { whenToPlant: "now", timingLabel: "Plant now" })];
+    expect(timing(refreshGuideTiming(guide, denver, day("2026-05-10"), day(today)))[0][1]).toBe("Plant next spring");
+  });
+
+  test.each(["2026-12-05", "2027-01-20"])("on %s, this spring means the coming one", (today) => {
+    const guide = [entry("Tomato", { whenToPlant: "now", timingLabel: "Plant now" })];
+    expect(timing(refreshGuideTiming(guide, denver, day("2026-05-10"), day(today)))[0][1]).toBe("Plant this spring");
+  });
+
   test("a passed window is renamed even when the plan already said later", () => {
     expect(timing(refreshGuideTiming([entry("Tomato")], denver, day("2026-12-22"), day("2027-08-15")))).toEqual([
       ["next_season", "Plant next spring"],

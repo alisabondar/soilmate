@@ -366,8 +366,7 @@ const TYPICAL_FROST_CLIMATE: Climate = {
   frost: { lastSpringFrost: "04-15", firstFallFrost: "10-15", growingSeasonDays: 183, yearsAnalyzed: 0 },
   forecast: null,
 };
-/** A window that opens further off than this belongs to next year's season. */
-const NEXT_YEAR_DAYS = 180;
+const DECEMBER_1 = 335;
 
 /** Chooses now / next_month / next_season from frost tolerance and the local frost dates. */
 export function plantingWindowFromFacts(fact: PlantFact, climate: Climate, today: Date = new Date()): PlantingTiming {
@@ -395,9 +394,12 @@ export function plantingWindowFromFacts(fact: PlantFact, climate: Climate, today
   if (untilStart <= 45) {
     return { whenToPlant: "next_month", timingLabel: "Plant next month", timingDetails: details };
   }
+  const opensNextYear = now + untilStart >= 365;
+  // By December, "this spring" is the coming one.
+  const isNext = opensNextYear && (now < DECEMBER_1 || untilStart > 180);
   return {
     whenToPlant: "next_season",
-    timingLabel: `Plant ${untilStart > NEXT_YEAR_DAYS ? "next" : "this"} ${seasonName(Math.max(0, start) % 365)}`,
+    timingLabel: `Plant ${isNext ? "next" : "this"} ${seasonName(Math.max(0, start) % 365)}`,
     timingDetails: details,
   };
 }
