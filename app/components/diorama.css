@@ -70,7 +70,7 @@
 }
 
 .garden-tab:focus-visible {
-  outline: 3px solid var(--dio-gold, #e8b020);
+  outline: 3px solid var(--sm-focus-ring);
   outline-offset: 2px;
 }
 

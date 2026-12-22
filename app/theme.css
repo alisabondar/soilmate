@@ -48,8 +48,38 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--al-gold);
+  outline: 3px solid var(--sm-focus-ring);
   outline-offset: 2px;
+}
+
+/* Gold disappears on cream, so every light surface switches the ring to dark green.
+   The notes panel can be focused itself and sits on the cloth, so only its contents switch... */
+.landing-page nav,
+.planner-page nav,
+.home-sample,
+.home-page-sheet,
+.home-cta,
+.planner-album .panel.pa-page,
+.planner-album .planner-loading-card,
+.result-state-card,
+.album-binder,
+.album-box,
+.album-hero,
+.album-card,
+.album-shelf,
+.look-album .result-content-section,
+.look-album .planting-guide,
+.look-album .garden-sketch-editor,
+.look-album .notes-panel > *,
+.progress-toast,
+.ui-select-content {
+  --sm-focus-ring: var(--sm-focus-on-paper);
+}
+
+/* ...and the dark areas inside them switch it back to gold. */
+.zone-bed-box,
+.album-amounts button.is-on {
+  --sm-focus-ring: var(--sm-focus-on-cloth);
 }
 
 /* ---------- Top bar: a cream label strip across the binder ---------- */
@@ -151,8 +181,9 @@ body {
 .planner-page select:focus,
 .planner-page textarea:focus {
   border-color: var(--al-ink);
-  box-shadow: 0 0 0 3px var(--al-gold);
-  outline: none;
+  /* The gap keeps the ring from reading as a thicker border. */
+  outline: 3px solid var(--sm-focus-ring);
+  outline-offset: 2px;
 }
 
 .ui-select-icon {
@@ -281,7 +312,7 @@ body {
    focus ring is drawn inside the option instead of around it. */
 .ui-select-item:focus-visible,
 .ui-select-item[data-highlighted] {
-  outline: 2px solid var(--al-gold);
+  outline: 2px solid var(--sm-focus-ring);
   outline-offset: -2px;
 }
 }

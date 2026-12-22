@@ -355,7 +355,7 @@ a {
 
 .ui-select-trigger:focus-visible,
 .ui-checkbox-root:focus-visible {
-  outline: 2px solid rgba(93, 141, 97, 0.45);
+  outline: 2px solid var(--sm-focus-ring);
   outline-offset: 2px;
 }
 
@@ -429,7 +429,7 @@ a {
 .planner-page input:focus,
 .planner-page select:focus,
 .planner-page textarea:focus {
-  outline: 2px solid rgba(93, 141, 97, 0.35);
+  outline: 2px solid var(--sm-focus-ring);
   border-color: var(--green-500);
 }
 
@@ -1932,7 +1932,7 @@ a {
 }
 
 .sun-compass-option:focus-visible {
-  outline: 3px solid #3d5a32;
+  outline: 3px solid var(--sm-focus-ring);
   outline-offset: 2px;
 }
 

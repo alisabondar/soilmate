@@ -153,7 +153,7 @@
 }
 
 .backup-bar-actions button:hover { background: var(--al-gold); }
-.backup-bar-actions button:focus-visible { outline: 3px solid var(--al-gold); outline-offset: 2px; }
+.backup-bar-actions button:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 2px; }
 
 .backup-bar-status { flex-basis: 100%; min-height: 1.2em; }
 .backup-bar-status.ok { color: #cfe8c0; }
@@ -168,7 +168,7 @@
   font-family: var(--font-body); font-size: 0.95rem;
 }
 .backup-download button:hover { background: var(--al-gold); }
-.backup-download button:focus-visible { outline: 3px solid var(--al-gold); outline-offset: 2px; }
+.backup-download button:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 2px; }
 .album-shelf-meta { font-size: 0.85rem; color: var(--al-ink); }
 .album-shelf-kinds { font-size: 0.8rem; color: var(--al-green); }
 }

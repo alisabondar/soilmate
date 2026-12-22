@@ -58,6 +58,11 @@
     --sm-shadow-sheet: 0 12px 0 var(--sm-frame);
   }
 
+  /* The ring color in use. It starts right for the green cloth; each paper surface sets --sm-focus-on-paper. */
+  :root {
+    --sm-focus-ring: var(--sm-focus-on-cloth);
+  }
+
   /* Scales, the same in every theme. Breakpoints can't be tokens in CSS: use 560px, 760px and 980px. */
   :root {
     --sm-text-1: 0.6rem;

@@ -11,7 +11,7 @@
   font-variant-ligatures: none;
 }
 .look-album :focus-visible {
-  outline: 3px solid var(--al-gold);
+  outline: 3px solid var(--sm-focus-ring);
   outline-offset: 2px;
 }
 .album-dash { padding: 16px 0 8px; }
@@ -432,7 +432,7 @@
 .look-album .notes-panel {
   border: 3px solid var(--al-ink); border-radius: 0 12px 12px 12px; background: var(--al-page); padding: 4px 0 0;
 }
-.look-album .notes-panel:focus-visible { outline: 3px solid var(--al-gold); outline-offset: 2px; }
+.look-album .notes-panel:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 2px; }
 /* Sections inside a tab drop their own card frame and number; the tab names them. */
 .look-album .notes-panel > .result-content-section { margin: 0; border: 0; box-shadow: none; background: transparent; }
 .look-album .notes-panel .result-section-heading > span,
@@ -503,7 +503,7 @@
   width: 7ch; padding: 2px 6px; -moz-appearance: textfield; border: 2px solid var(--al-ink, #2b2118); border-radius: 6px;
   background: #fffdf5; color: inherit; font: inherit; font-weight: 700;
 }
-.number-cell input:focus-visible { outline: 3px solid var(--al-gold, #e0a52e); outline-offset: 1px; }
+.number-cell input:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 1px; }
 .number-cell span { color: #5d5142; font-size: 0.85rem; }
 .plant-group-hint { display: block; color: #5d5142; font-size: 0.8rem; margin-top: 2px; }
 .number-cell input::-webkit-outer-spin-button,
@@ -532,7 +532,7 @@
 }
 .album-amounts button + button { border-left: 3px solid var(--al-ink); }
 .album-amounts button.is-on { background: var(--al-green); color: #fff; }
-.album-amounts button:focus-visible { outline: 3px solid var(--al-gold); outline-offset: -3px; }
+.album-amounts button:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: -3px; }
 
 /* Inside Garden notes the tab already names the section, so its own heading is dropped on screen. */
 @media screen { .notes-tabs .result-section-heading { display: none; } }
