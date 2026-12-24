@@ -1,11 +1,12 @@
 /**
  * bun run ui:report            Prints how far the app has moved onto the design system, as Markdown.
- * bun run ui:report --check    Also fails when a stylesheet has more raw values than ui-budget.json allows.
+ * bun run ui:report --check    Also fails when a stylesheet has more raw values than ui-budget.json allows,
+ *                              or ui-exceptions.json lists a raw element that has gone.
  * bun run ui:report --update   Lowers ui-budget.json to today's counts. It never raises one.
  */
 import { join } from "node:path";
 import stylelint from "stylelint";
-import { compareBudget, measureCss, measureTsx, type SourceFile } from "./measure";
+import { compareBudget, compareExceptions, countRawElements, measureCss, measureTsx, type Exception, type SourceFile } from "./measure";
 
 const root = join(import.meta.dir, "../..");
 const budgetPath = join(root, "ui-budget.json");
@@ -37,7 +38,10 @@ async function countRawValues(): Promise<Record<string, number>> {
 }
 
 const css = measureCss((await read("app/**/*.css")).filter(({ path }) => !path.endsWith(".art.css")));
-const tsx = measureTsx(await read("app/**/*.tsx"));
+const components = await read("app/**/*.tsx");
+const exceptions: Exception[] = await Bun.file(join(root, "ui-exceptions.json")).json();
+const raw = compareExceptions(countRawElements(components), exceptions);
+const tsx = measureTsx(components, raw.listed);
 const rawValues = await countRawValues();
 const total = Object.values(rawValues).reduce((sum, count) => sum + count, 0);
 const percent = (share: number) => `${Math.round(share * 100)}%`;
@@ -51,6 +55,7 @@ const rows: [measure: string, start: string, now: string | number, target: strin
   ["Stylesheets that style buttons", "7", css.buttonStylesheets, "0"],
   ["Raw `<button>` elements", "38", tsx.rawButtons, "0, plus exceptions"],
   ["Raw `<input>` and `<textarea>` elements", "12", tsx.rawInputs, "0, plus exceptions"],
+  ["Of those, listed in `ui-exceptions.json`", "–", raw.listed, "all of them"],
   ["Library adoption", "0%", percent(tsx.adoption), "100%, minus exceptions"],
   ["Raw values the style lint finds", "–", total, "0"],
 ];
@@ -67,6 +72,10 @@ if (mode === "--check" || (mode === "--update" && !isFirstRun)) {
     console.error("\nTo list them: bunx stylelint <file>");
     process.exit(1);
   }
+}
+if (mode === "--check" && raw.unused.length) {
+  console.error(`\nThese raw elements are gone. Take them out of ui-exceptions.json:\n${raw.unused.map((line) => `- ${line}`).join("\n")}`);
+  process.exit(1);
 }
 if (mode === "--update") {
   const kept = Object.fromEntries(Object.entries(rawValues).filter(([, count]) => count > 0));

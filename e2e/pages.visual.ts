@@ -1,19 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openPlannerStep, seedPlan } from "./helpers";
+import { openPlannerStep, openResults } from "./helpers";
+import { STATES } from "./states";
 
 const SIZES = {
   desktop: { width: 1280, height: 900 },
   phone: { width: 390, height: 844 },
 };
 
-async function openResults(page: Page) {
-  await seedPlan(page);
-  await page.goto("/planner/result");
-  await expect(page.locator("#album-headline")).toBeVisible();
-}
-
 async function capture(page: Page, name: string, fullPage = true) {
   await page.evaluate(() => document.fonts.ready);
+  // The top bar follows the scroll, so a full page taken from further down has it in the middle.
+  if (fullPage) await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage });
 }
 
@@ -25,16 +22,15 @@ for (const [size, viewport] of Object.entries(SIZES)) {
   test.describe(size, () => {
     test.use({ viewport });
 
-    test("home", async ({ page }) => {
-      await page.goto("/");
-      await expect(page.locator(".diorama-bed-top").first()).toBeVisible();
-      await capture(page, `home-${size}`);
-    });
-
-    for (const step of [1, 2, 3] as const) {
-      test(`planner step ${step}`, async ({ page }) => {
-        await openPlannerStep(page, step);
-        await capture(page, `planner-${step}-${size}`);
+    for (const [name, open] of Object.entries(STATES)) {
+      test(name, async ({ page }) => {
+        await open(page);
+        if (name.startsWith("notes-")) {
+          await page.evaluate(() => document.fonts.ready);
+          await expect(page.locator(".notes-tabs")).toHaveScreenshot(`${name}-${size}.png`);
+        } else {
+          await capture(page, `${name}-${size}`);
+        }
       });
     }
 
@@ -52,32 +48,16 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       await expect(page.getByRole("option").first()).toBeVisible();
       await capture(page, `planner-select-open-${size}`, false);
     });
-
-    test("results", async ({ page }) => {
-      await openResults(page);
-      await capture(page, `results-${size}`);
-    });
-
-    test("results in Layout view", async ({ page }) => {
-      await openResults(page);
-      await page.getByRole("button", { name: "Layout" }).click();
-      await capture(page, `results-layout-${size}`);
-    });
-
-    test("albums", async ({ page }) => {
-      await seedPlan(page);
-      await page.goto("/albums");
-      await expect(page.locator(".album-shelf-item")).toHaveCount(1);
-      await capture(page, `albums-${size}`);
-    });
   });
 }
 
-test("printed results", async ({ page }) => {
-  await page.setViewportSize(SIZES.desktop);
-  await openResults(page);
-  // What the browser does when someone prints.
-  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
-  await page.emulateMedia({ media: "print" });
-  await capture(page, "results-print");
-});
+for (const [name, fixture] of [["results-print", "plan"], ["results-busy-print", "busy-plan"]] as const) {
+  test(name, async ({ page }) => {
+    await page.setViewportSize(SIZES.desktop);
+    await openResults(page, fixture);
+    // What the browser does when someone prints.
+    await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    await page.emulateMedia({ media: "print" });
+    await capture(page, name);
+  });
+}

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { compareBudget, measureCss, measureTsx } from "./measure";
+import { compareBudget, compareExceptions, countRawElements, measureCss, measureTsx } from "./measure";
 
 test("measureCss counts distinct values", () => {
   const css = ".btn{color:#FFF;font-size:1rem;box-shadow:none}.b{color:#fff;font-size:2rem}@media (max-width:560px){.b{color:#000}}";
@@ -46,4 +46,24 @@ test("a file may go down but not up, and a new file starts at zero", () => {
   expect(compareBudget({ "a.css": 4 }, { "a.css": 5 })).toEqual([]);
   expect(compareBudget({ "a.css": 6 }, { "a.css": 5 })).toEqual(["a.css: 6 raw values, 5 allowed"]);
   expect(compareBudget({ "new.css": 1 }, {})).toEqual(["new.css: 1 raw values, 0 allowed"]);
+});
+
+const slider = { file: "a.tsx", element: "input" as const, count: 1, reason: "The library has no slider" };
+
+test("countRawElements counts each file, with a textarea as an input", () => {
+  const files = [{ path: "a.tsx", text: "<><button/><button/><textarea/></>" }, { path: "b.tsx", text: "<p/>" }];
+  expect(countRawElements(files)).toEqual({ "a.tsx": { button: 2, input: 1 } });
+});
+
+test("a listed raw element is allowed, one more isn't, and a listing nobody needs has to go", () => {
+  expect(compareExceptions({ "a.tsx": { button: 0, input: 1 } }, [slider])).toEqual({ unlisted: [], unused: [], listed: 1 });
+  expect(compareExceptions({ "a.tsx": { button: 1, input: 2 } }, [slider])).toEqual({
+    unlisted: ["a.tsx: 1 raw button, 0 listed", "a.tsx: 2 raw input, 1 listed"], unused: [], listed: 1,
+  });
+  expect(compareExceptions({}, [slider])).toEqual({ unlisted: [], unused: ["a.tsx: 1 input listed, 0 found"], listed: 0 });
+});
+
+test("listed elements don't count against adoption", () => {
+  const text = 'import { Button } from "@soilmate/ui";\n<><Button/><input/></>';
+  expect(measureTsx([{ path: "a.tsx", text }], 1).adoption).toBe(1);
 });

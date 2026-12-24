@@ -1,0 +1,356 @@
+{
+ "result": {
+  "plannerInput": {
+   "zipCode": "80205",
+   "gardenType": "raised_beds",
+   "gardenTypeLabel": "Raised beds",
+   "plantTypes": [
+    "vegetables",
+    "herbs",
+    "flowers"
+   ],
+   "selectedPlants": [
+    "Vegetables",
+    "Herbs",
+    "Flowers"
+   ],
+   "preferences": "",
+   "experience": "first",
+   "inGround": null,
+   "units": [
+    {
+     "id": "bed-1",
+     "name": "Bed 1",
+     "width": 8,
+     "length": 4,
+     "sunExposure": "full_sun",
+     "sunExposureLabel": "full_sun"
+    }
+   ]
+  },
+  "generatedAt": "2026-06-14T12:00:00.000Z",
+  "aiGeneratedAt": "2026-06-14T12:00:00.000Z",
+  "updatedAt": "2026-06-14T12:00:00.000Z",
+  "stamps": {
+   "tomato": "planted",
+   "radish": "harvested"
+  },
+  "quests": [
+   "tomato",
+   "radish"
+  ],
+  "progressKey": "2026-06-14T12:00:00.000Z",
+  "selectedPlants": [
+   "Vegetables",
+   "Herbs",
+   "Flowers"
+  ],
+  "amounts": "starter",
+  "modelUsed": "fallback-example",
+  "apiWarning": "",
+  "cached": false,
+  "chat": [
+   {
+    "id": "msg-1",
+    "role": "user",
+    "text": "What can I grow here that needs less water?"
+   },
+   {
+    "id": "msg-2",
+    "role": "assistant",
+    "source": "ai",
+    "text": "Here are two swaps that cope better with dry weeks. Water new plants every day until they settle in.",
+    "suggestions": [
+     {
+      "plantId": "plant-1",
+      "bedId": "bed-1",
+      "from": "Tomato",
+      "replacement": "Pole Bean",
+      "reason": "Needs less water once it has rooted."
+     },
+     {
+      "plantId": "plant-3--radish",
+      "bedId": "bed-1",
+      "from": "Cucumber",
+      "replacement": "Radish",
+      "reason": "Copes with dry soil.",
+      "applied": true
+     }
+    ]
+   },
+   {
+    "id": "msg-3",
+    "role": "user",
+    "text": "How many plants are in my garden?"
+   },
+   {
+    "id": "msg-4",
+    "role": "assistant",
+    "source": "plan",
+    "text": "Your plan has 127 plants in one bed.",
+    "suggestions": []
+   },
+   {
+    "id": "msg-5",
+    "role": "user",
+    "text": "Will it be hot next week?"
+   },
+   {
+    "id": "msg-6",
+    "role": "assistant",
+    "source": "notice",
+    "text": "The garden helper is resting. Try again in a minute.",
+    "suggestions": []
+   }
+  ],
+  "climate": {
+   "hardinessZone": "5b",
+   "temperatureRange": "-15 to -10",
+   "frost": {
+    "lastSpringFrost": "05-04",
+    "firstFallFrost": "10-07",
+    "growingSeasonDays": 156,
+    "yearsAnalyzed": 10
+   },
+   "forecast": null
+  },
+  "plan": {
+   "recommendedGardenType": "raised_beds",
+   "summary": "A beginner-friendly raised beds plan for your space.",
+   "layout": {
+    "version": "1.0",
+    "units": "ft",
+    "garden": {
+     "width": 10,
+     "height": 6,
+     "sunExposure": "Varies by growing area",
+     "gardenType": "Raised beds",
+     "gardenTypeKey": "raised_beds",
+     "sunniestSide": ""
+    },
+    "beds": [
+     {
+      "id": "bed-1",
+      "name": "Bed 1",
+      "x": 1,
+      "y": 1,
+      "width": 8,
+      "height": 4,
+      "shape": "rect",
+      "sunExposure": "full_sun",
+      "sunExposureLabel": "full_sun"
+     }
+    ],
+    "plants": [
+     {
+      "id": "plant-1",
+      "name": "Tomato",
+      "bedId": "bed-1",
+      "x": 3.67,
+      "y": 3,
+      "spacingInches": 24,
+      "quantity": 1,
+      "sunNeeds": "full_sun",
+      "placementReason": "Balanced here for sunlight, spacing, and companion planting.",
+      "guideId": "guide-tomato",
+      "areaShare": 0.5027
+     },
+     {
+      "id": "plant-3--radish",
+      "name": "Radish",
+      "bedId": "bed-1",
+      "x": 6.33,
+      "y": 3,
+      "spacingInches": 3,
+      "quantity": 56,
+      "sunNeeds": "full_sun",
+      "placementReason": "Easy-care fit for this area.",
+      "guideId": "guide-basil",
+      "areaShare": 0.1675,
+      "followUp": {
+       "name": "Spinach",
+       "spacingInches": 6,
+       "quantity": 14
+      }
+     },
+     {
+      "id": "plant-bed-1-3-bush-bean--pea",
+      "name": "Pea",
+      "bedId": "bed-1",
+      "x": 0,
+      "y": 0,
+      "spacingInches": 4,
+      "quantity": 70,
+      "sunNeeds": "full_sun",
+      "placementReason": "Suits this area's light and season.",
+      "areaShare": 0.3298
+     }
+    ]
+   },
+   "tips": {
+    "preferenceHelp": [],
+    "companionPlanting": [
+     {
+      "title": "Mix useful neighbors",
+      "detail": "Pair flowering plants and herbs with vegetables to support pollinators."
+     }
+    ],
+    "avoid": [
+     {
+      "title": "Protect airflow",
+      "detail": "Keep the shown spacing; crowded leaves stay wet longer."
+     }
+    ],
+    "watering": [
+     {
+      "title": "Test the soil",
+      "detail": "Water when the top inch is dry, then soak deeply instead of sprinkling daily."
+     },
+     {
+      "title": "Watch both signals",
+      "detail": "Dry, crisp leaves suggest thirst; soft yellow leaves can signal excess water."
+     }
+    ],
+    "commonMistakes": [
+     {
+      "title": "Planting too much",
+      "detail": "Begin with the shown quantities and expand after the first harvest."
+     }
+    ],
+    "containerSetup": null
+   },
+   "alternatives": {
+    "bed-1": [
+     {
+      "name": "Pole Bean",
+      "spacingInches": 8,
+      "sunNeeds": "full_sun",
+      "reason": "Suits this area's light and season.",
+      "source": "facts"
+     },
+     {
+      "name": "Leaf Lettuce",
+      "spacingInches": 12,
+      "sunNeeds": "partial_shade",
+      "reason": "Easy-care fit for this area.",
+      "source": "facts"
+     },
+     {
+      "name": "Spinach",
+      "spacingInches": 6,
+      "sunNeeds": "partial_shade",
+      "reason": "Easy-care fit for this area.",
+      "source": "facts"
+     },
+     {
+      "name": "Kale",
+      "spacingInches": 18,
+      "sunNeeds": "partial_shade",
+      "reason": "Easy-care fit for this area.",
+      "source": "facts"
+     },
+     {
+      "name": "Swiss Chard",
+      "spacingInches": 12,
+      "sunNeeds": "partial_shade",
+      "reason": "Easy-care fit for this area.",
+      "source": "facts"
+     },
+     {
+      "name": "Carrot",
+      "spacingInches": 4,
+      "sunNeeds": "full_sun",
+      "reason": "Suits this area's light and season.",
+      "source": "facts"
+     },
+     {
+      "name": "Beet",
+      "spacingInches": 4,
+      "sunNeeds": "full_sun",
+      "reason": "Suits this area's light and season.",
+      "source": "facts"
+     },
+     {
+      "name": "Zucchini",
+      "spacingInches": 36,
+      "sunNeeds": "full_sun",
+      "reason": "Easy-care fit for this area.",
+      "source": "facts"
+     }
+    ]
+   },
+   "plantingGuide": [
+    {
+     "id": "guide-tomato",
+     "plantName": "Tomato",
+     "quantity": 1,
+     "whenToPlant": "now",
+     "timingLabel": "Plant now",
+     "timingDetails": "Frost-tender: plant after the last spring frost (around May 4). Ready in about 70 days.",
+     "spacingInches": 24,
+     "sowingAmount": "Sow a few extra; thin to 1.",
+     "plantingDepth": "",
+     "watering": "",
+     "notes": ""
+    },
+    {
+     "id": "guide-radish",
+     "plantName": "Radish",
+     "quantity": 56,
+     "whenToPlant": "next_season",
+     "timingLabel": "Plant this spring",
+     "timingDetails": "Tolerates frost; plant up to 6 weeks before the last spring frost. Ready in about 28 days.",
+     "spacingInches": 3,
+     "sowingAmount": "Sow a few extra; thin to 56.",
+     "plantingDepth": "",
+     "watering": "",
+     "notes": ""
+    },
+    {
+     "id": "guide-pea",
+     "plantName": "Pea",
+     "quantity": 70,
+     "whenToPlant": "next_season",
+     "timingLabel": "Plant this spring",
+     "timingDetails": "Tolerates frost; plant up to 6 weeks before the last spring frost. Ready in about 60 days.",
+     "spacingInches": 4,
+     "sowingAmount": "Sow a few extra; thin to 70.",
+     "plantingDepth": "",
+     "watering": "",
+     "notes": ""
+    }
+   ]
+  }
+ },
+ "history": [
+  {
+   "id": "season-2025",
+   "planId": "2025-05-01T12:00:00.000Z",
+   "savedAt": "2025-05-01T12:00:00.000Z",
+   "label": "Spring 2025",
+   "zipCode": "80205",
+   "areas": [
+    {
+     "name": "Bed 1",
+     "plants": [
+      {
+       "name": "Tomato",
+       "family": "Solanaceae",
+       "rotationGroup": "fruiting"
+      },
+      {
+       "name": "Radish",
+       "family": "Brassicaceae",
+       "rotationGroup": "leafy"
+      },
+      {
+       "name": "Pea",
+       "family": "Fabaceae",
+       "rotationGroup": "legume"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

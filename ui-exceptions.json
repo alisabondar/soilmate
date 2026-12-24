@@ -1,0 +1,10 @@
+[
+  {"file": "app/components/GardenDiorama.tsx", "element": "input", "count": 1, "reason": "The month slider: the library has no slider"},
+  {"file": "app/components/GardenDiorama.tsx", "element": "button", "count": 1, "reason": "The month labels under the slider, which line up with its stops"},
+  {"file": "app/components/ZoneCards.tsx", "element": "button", "count": 1, "reason": "A patch of the garden, sized to scale and draggable"},
+  {"file": "app/components/SunSidePicker.tsx", "element": "button", "count": 2, "reason": "The compass: its sides are placed around the plot"},
+  {"file": "app/components/looks/Album.tsx", "element": "button", "count": 1, "reason": "The stamps on a trading card"},
+  {"file": "app/components/albums/AlbumShelf.tsx", "element": "button", "count": 1, "reason": "A whole saved album is the button"},
+  {"file": "app/planner/page.tsx", "element": "button", "count": 2, "reason": "The planner's step tabs, and the empty sleeve that adds a bed"},
+  {"file": "app/planner/page.tsx", "element": "input", "count": 1, "reason": "The experience cards: each card is a radio button"}
+]

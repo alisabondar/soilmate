@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 import { albumTitle } from "../lib/saved-albums";
 import type { StoredPlannerResult } from "../lib/types";
+import busyPlan from "./fixtures/busy-plan.json";
 import plan from "./fixtures/plan.json";
 
 export async function choose(page: Page, triggerName: string, optionName: string) {
@@ -38,15 +39,41 @@ export async function planGarden(page: Page, experience?: string) {
   await expect(page.locator("#album-headline")).toBeVisible();
 }
 
-/** Starts the browser with one saved garden, the same every time. */
-export async function seedPlan(page: Page) {
-  const result = plan as unknown as StoredPlannerResult;
-  const album = { id: result.generatedAt, savedAt: result.generatedAt, title: albumTitle(result), result };
+/** "plan" has two beds and nothing done yet. "busy-plan" has one bed, stamps, quests, a chat and an earlier season. */
+export type Fixture = "plan" | "busy-plan";
+const GARDENS: Record<Fixture, { result: StoredPlannerResult; history: unknown[] }> = {
+  plan: { result: plan as unknown as StoredPlannerResult, history: [] },
+  "busy-plan": { result: busyPlan.result as unknown as StoredPlannerResult, history: busyPlan.history },
+};
+
+/** Starts the browser with saved gardens, the same every time. The first one is the one that's open. */
+export async function seedPlan(page: Page, fixture: Fixture = "plan", ...more: Fixture[]) {
+  const albums = [fixture, ...more].map((name) => {
+    const { result } = GARDENS[name];
+    return { id: result.generatedAt, savedAt: result.generatedAt, title: albumTitle(result), result };
+  });
+  const { result, history } = GARDENS[fixture];
   await page.addInitScript(
-    ([stored, albums]) => {
+    ([stored, saved, seasons]) => {
       sessionStorage.setItem("soilmate_planner_result", stored);
-      localStorage.setItem("soilmate_albums", albums);
+      localStorage.setItem("soilmate_albums", saved);
+      if (seasons !== "[]") localStorage.setItem("soilmate_garden_history", seasons);
     },
-    [JSON.stringify(result), JSON.stringify([album])],
+    [JSON.stringify(result), JSON.stringify(albums), JSON.stringify(history)],
   );
+}
+
+/** Starts the browser with the planner filled in, but no plan made from it yet. */
+export async function seedInput(page: Page) {
+  const { plannerInput, generatedAt, selectedPlants } = GARDENS.plan.result;
+  await page.addInitScript(
+    (stored) => sessionStorage.setItem("soilmate_planner_result", stored),
+    JSON.stringify({ plannerInput, generatedAt, selectedPlants }),
+  );
+}
+
+export async function openResults(page: Page, fixture?: Fixture) {
+  await seedPlan(page, fixture);
+  await page.goto("/planner/result");
+  await expect(page.locator("#album-headline")).toBeVisible();
 }

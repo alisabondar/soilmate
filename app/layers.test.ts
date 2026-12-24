@@ -40,3 +40,38 @@ test.each([
 test("layers.css sets the order", async () => {
   expect((await Bun.file(join(APP, "layers.css")).text()).trim()).toBe("@layer legacy, ui, app;");
 });
+
+/** Every class each stylesheet writes rules for. */
+function classesIn(text: string): Set<string> {
+  const css = text.replace(/\/\*[\s\S]*?\*\//g, "");
+  const selectors = [...css.matchAll(/([^{};]+)\{/g)].map(([, selector]) => selector).filter((selector) => !selector.trim().startsWith("@"));
+  return new Set(selectors.flatMap((selector) => [...selector.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map(([, name]) => name)));
+}
+
+/** Classes that two stylesheets both style. A drawing file counts as one with the file it's named after. */
+function sharedClasses(files: { path: string; text: string }[]): string[] {
+  const owners = new Map<string, string>();
+  const shared: string[] = [];
+  for (const { path, text } of files) {
+    const owner = path.replace(/\.art\.css$/, ".css");
+    for (const name of classesIn(text)) {
+      const other = owners.get(name) ?? owner;
+      if (other !== owner) shared.push(`.${name} in ${other} and ${owner}`);
+      owners.set(name, other);
+    }
+  }
+  return shared;
+}
+
+test("sharedClasses finds a class two files style, and lets a drawing file share", () => {
+  const a = { path: "a.css", text: "@layer app { .card { top: 0 } @media (max-width: 1px) { .x.y:hover > .z { top: 0.5rem } } }" };
+  expect(sharedClasses([a, { path: "a.art.css", text: "@layer app { .card { left: 0 } }" }])).toEqual([]);
+  expect(sharedClasses([a, { path: "b.css", text: "@layer app { /* .card */ .z .new { left: 0 } }" }])).toEqual([".z in a.css and b.css"]);
+});
+
+// Clicking through the app loads stylesheets in another order than opening a page directly. Within a layer
+// the last one loaded wins, so two files styling the same class could look different each time.
+test("no class is styled in two app stylesheets", async () => {
+  const stylesheets = await readStylesheets(APP);
+  expect(sharedClasses(stylesheets.filter(({ text }) => isLayered(text, "app")))).toEqual([]);
+});

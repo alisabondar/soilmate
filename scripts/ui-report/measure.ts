@@ -37,14 +37,39 @@ export function measureCss(files: SourceFile[]) {
   };
 }
 
-/** Raw buttons and fields next to library elements. Adoption is the library's share of them. */
-export function measureTsx(files: SourceFile[]) {
-  let rawButtons = 0;
-  let rawInputs = 0;
-  let libraryElements = 0;
+/** The JSX tags in a file, in order, such as "button" or "Tabs.Root". */
+function tagsIn(source: ts.SourceFile): string[] {
+  const tags: string[] = [];
+  const visit = (node: ts.Node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) tags.push(node.tagName.getText(source));
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return tags;
+}
 
+const parse = (file: SourceFile) => ts.createSourceFile(file.path, file.text, ts.ScriptTarget.Latest, false, ts.ScriptKind.TSX);
+
+export type RawElements = { button: number; input: number };
+
+/** Raw buttons and fields in each file that has any. A textarea counts as an input. */
+export function countRawElements(files: SourceFile[]): Record<string, RawElements> {
+  return Object.fromEntries(
+    files
+      .map((file) => {
+        const tags = tagsIn(parse(file));
+        const count = (...names: string[]) => tags.filter((tag) => names.includes(tag)).length;
+        return [file.path, { button: count("button"), input: count("input", "textarea") }] as const;
+      })
+      .filter(([, { button, input }]) => button + input > 0),
+  );
+}
+
+/** How many elements come from the library, next to the raw ones. The `listed` exceptions don't count against it. */
+export function measureTsx(files: SourceFile[], listed = 0) {
+  let libraryElements = 0;
   for (const file of files) {
-    const source = ts.createSourceFile(file.path, file.text, ts.ScriptTarget.Latest, false, ts.ScriptKind.TSX);
+    const source = parse(file);
     const fromLibrary = new Set<string>();
     for (const statement of source.statements) {
       if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
@@ -52,22 +77,36 @@ export function measureTsx(files: SourceFile[]) {
       const names = statement.importClause?.namedBindings;
       if (names && ts.isNamedImports(names)) names.elements.forEach((name) => fromLibrary.add(name.name.text));
     }
-
-    const visit = (node: ts.Node) => {
-      if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-        const tag = node.tagName.getText(source);
-        if (tag === "button") rawButtons += 1;
-        else if (tag === "input" || tag === "textarea") rawInputs += 1;
-        // "Tabs.Root" belongs to "Tabs".
-        else if (fromLibrary.has(tag.split(".")[0])) libraryElements += 1;
-      }
-      ts.forEachChild(node, visit);
-    };
-    visit(source);
+    // "Tabs.Root" belongs to "Tabs".
+    libraryElements += tagsIn(source).filter((tag) => fromLibrary.has(tag.split(".")[0])).length;
   }
 
-  const total = libraryElements + rawButtons + rawInputs;
+  const raw = Object.values(countRawElements(files));
+  const rawButtons = raw.reduce((sum, { button }) => sum + button, 0);
+  const rawInputs = raw.reduce((sum, { input }) => sum + input, 0);
+  const total = libraryElements + rawButtons + rawInputs - listed;
   return { rawButtons, rawInputs, libraryElements, adoption: total ? libraryElements / total : 0 };
+}
+
+/** A raw element that stays, from ui-exceptions.json. */
+export type Exception = { file: string; element: keyof RawElements; count: number; reason: string };
+
+/** Raw elements beyond the listed ones, and listings that no longer match anything. */
+export function compareExceptions(actual: Record<string, RawElements>, exceptions: Exception[]) {
+  const allowed = (file: string, element: keyof RawElements) =>
+    exceptions.filter((item) => item.file === file && item.element === element).reduce((sum, { count }) => sum + count, 0);
+  const elements = ["button", "input"] as const;
+  const unlisted = Object.entries(actual).flatMap(([file, raw]) =>
+    elements
+      .filter((element) => raw[element] > allowed(file, element))
+      .map((element) => `${file}: ${raw[element]} raw ${element}, ${allowed(file, element)} listed`));
+  const unused = [...new Set(exceptions.map(({ file }) => file))].flatMap((file) =>
+    elements
+      .filter((element) => allowed(file, element) > (actual[file]?.[element] ?? 0))
+      .map((element) => `${file}: ${allowed(file, element)} ${element} listed, ${actual[file]?.[element] ?? 0} found`));
+  const listed = [...new Set(exceptions.map(({ file }) => file))].reduce((sum, file) =>
+    sum + elements.reduce((part, element) => part + Math.min(allowed(file, element), actual[file]?.[element] ?? 0), 0), 0);
+  return { unlisted, unused, listed };
 }
 
 /** One message for each file with more raw values than it's allowed. A file not in the budget is allowed none. */
