@@ -56,8 +56,7 @@ export default function SunSidePicker({ value, onChange, invalid = false }: SunS
         {value ? `Most sun: ${sunSideLabel(value)}` : "No side picked yet"}
       </p>
       <p className="sun-compass-hint">
-        Pick the sunniest side, or two neighboring sides for a corner (South + West = Southwest).
-        In the Northern Hemisphere, the south side usually gets the most sun.
+        Pick the sunniest side(s). In the Northern Hemisphere, the south side usually gets the most sun.
       </p>
     </div>
   );
