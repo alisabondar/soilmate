@@ -26,7 +26,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run lint:css
-      # Fails when a stylesheet gains raw values. The table shows on the run's summary page.
+      # Fails on any raw value, or a raw button or field that isn't listed. The table shows on the run's summary page.
       - name: Design system report
         shell: bash
         run: bun run --silent ui:report --check | tee -a "$GITHUB_STEP_SUMMARY"

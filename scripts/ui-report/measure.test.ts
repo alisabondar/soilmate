@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { compareBudget, compareExceptions, countRawElements, measureCss, measureTsx } from "./measure";
+import { compareExceptions, countRawElements, measureCss, measureTsx } from "./measure";
 
 test("measureCss counts distinct values", () => {
   const css = ".btn{color:#FFF;font-size:1rem;box-shadow:none}.b{color:#fff;font-size:2rem}@media (max-width:560px){.b{color:#000}}";
@@ -13,6 +13,11 @@ test("measureCss ignores comments, and class names that only look like colors", 
   expect(measureCss([{ path: "a.css", text: css }])).toEqual({
     hexColors: 0, fontSizes: 1, boxShadows: 0, breakpoints: 0, buttonStylesheets: 0,
   });
+});
+
+test("a browser's own parts don't count as buttons", () => {
+  const css = ".cell::-webkit-inner-spin-button { margin: 0 }";
+  expect(measureCss([{ path: "a.css", text: css }]).buttonStylesheets).toBe(0);
 });
 
 test("only screen widths count as breakpoints", () => {
@@ -40,12 +45,6 @@ const note = "<input>";
 
 test("adoption is 0 when there is nothing to count", () => {
   expect(measureTsx([]).adoption).toBe(0);
-});
-
-test("a file may go down but not up, and a new file starts at zero", () => {
-  expect(compareBudget({ "a.css": 4 }, { "a.css": 5 })).toEqual([]);
-  expect(compareBudget({ "a.css": 6 }, { "a.css": 5 })).toEqual(["a.css: 6 raw values, 5 allowed"]);
-  expect(compareBudget({ "new.css": 1 }, {})).toEqual(["new.css: 1 raw values, 0 allowed"]);
 });
 
 const slider = { file: "a.tsx", element: "input" as const, count: 1, reason: "The library has no slider" };

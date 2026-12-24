@@ -10,19 +10,19 @@ Claude's reading, not yet confirmed by Alisa: V3 is also evidence for roles that
 
 ## Where things stand (measured 2026-12-21)
 
-| Measure | Today | 1.0 target |
-|---|---|---|
-| Distinct hex colors in CSS | 209 | Only in the token file and artwork files |
-| Distinct `font-size` values | 56 | 10 or fewer on screen, plus a small print set |
-| Distinct `box-shadow` values | 68 | 10 or fewer, apart from artwork |
-| Distinct `max-width` breakpoints | 9 | 3 |
-| Stylesheets that style buttons | 7 | 1 |
-| Raw `<button>` elements in `app/` | 38 | 0 outside the exceptions list |
-| Raw `<input>` / `<textarea>` elements in `app/` | 12 | 0 outside the exceptions list |
-| Tab strips with their own keyboard code | 2 | 0 (one shared `Tabs`) |
-| Copies of the top bar markup | 6 | 1 |
-| Gold focus ring contrast on cream | 1.98:1 on paper, 1.78:1 on the page color | At least 3:1 on every surface |
-| CI, screenshot tests, accessibility tests | None | All three on every PR |
+| Measure | Before V3 | 1.0 target | After phase 4 (2026-12-24) |
+|---|---|---|---|
+| Distinct hex colors in CSS | 209 | Only in the token file and artwork files | 0 elsewhere |
+| Distinct `font-size` values | 56 | 10 or fewer on screen, plus a small print set | 10, and one print size that scales them all |
+| Distinct `box-shadow` values | 68 | 10 or fewer, apart from artwork | 6 |
+| Distinct `max-width` breakpoints | 9 | 3 | 3 |
+| Stylesheets that style buttons | 7 | 1 | 1, the library's |
+| Raw `<button>` elements in `app/` | 38 | 0 outside the exceptions list | 0 (8 listed exceptions) |
+| Raw `<input>` / `<textarea>` elements in `app/` | 12 | 0 outside the exceptions list | 0 (2 listed exceptions) |
+| Tab strips with their own keyboard code | 2 | 0 (one shared `Tabs`) | 0 |
+| Copies of the top bar markup | 6 | 1 | 1 |
+| Gold focus ring contrast on cream | 1.98:1 on paper, 1.78:1 on the page color | At least 3:1 on every surface | At least 3:1, tested on every page |
+| CI, screenshot tests, accessibility tests | None | All three on every PR | All three |
 
 Causes worth knowing:
 

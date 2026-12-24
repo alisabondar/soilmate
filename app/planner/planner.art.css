@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The planner's drawings: lined paper in a ring binder, and the plants' windows. */
 @layer app {

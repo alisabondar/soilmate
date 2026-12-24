@@ -17,6 +17,6 @@ function layerOrder(): string[] {
 for (const name of ["home", "planner-1", "loading", "results", "albums"]) {
   test(`the layers rank in the right order: ${name}`, async ({ page }) => {
     await STATES[name](page);
-    expect(await page.evaluate(layerOrder)).toEqual(["base", "legacy", "ui", "app"]);
+    expect(await page.evaluate(layerOrder)).toEqual(["base", "ui", "app"]);
   });
 }

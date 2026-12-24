@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The plot, with a strip of sun along each chosen side. A corner lights both of its sides. */
 @layer app {

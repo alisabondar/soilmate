@@ -1,5 +1,4 @@
 // Keeps raw values out of the CSS: colors, sizes and shadows come from packages/ui/src/tokens/tokens.css.
-// Existing files are held to their count in ui-budget.json, which only goes down (`bun run ui:report`).
 const config = {
   plugins: ["stylelint-declaration-strict-value"],
   rules: {

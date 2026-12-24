@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The results page as a collector's album: the plan, its cards, and the season's progress. */
 @layer app {

@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "lint:css": "stylelint \"packages/ui/src/**/*.css\" \"packages/ui/.storybook/*.css\"",
+    "lint:css": "stylelint \"app/**/*.css\" \"packages/ui/src/**/*.css\" \"packages/ui/.storybook/*.css\"",
     "ui:report": "bun scripts/ui-report/index.ts",
     "test": "bun test",
     "test:e2e": "playwright test",

@@ -25,7 +25,7 @@ export function measureCss(files: SourceFile[]) {
     for (const [query] of css.matchAll(/@media[^{]*/g)) {
       for (const [, width] of query.matchAll(/max-width\s*:\s*([\d.]+px)/g)) breakpoints.add(width);
     }
-    if ([...css.matchAll(/([^{};]+)\{/g)].some(([, selector]) => /btn|button/i.test(selector))) buttonStylesheets += 1;
+    if ([...css.matchAll(/([^{};]+)\{/g)].some(([, selector]) => /btn|button/i.test(selector.replace(/::[\w-]+/g, "")))) buttonStylesheets += 1;
   }
 
   return {
@@ -107,11 +107,4 @@ export function compareExceptions(actual: Record<string, RawElements>, exception
   const listed = [...new Set(exceptions.map(({ file }) => file))].reduce((sum, file) =>
     sum + elements.reduce((part, element) => part + Math.min(allowed(file, element), actual[file]?.[element] ?? 0), 0), 0);
   return { unlisted, unused, listed };
-}
-
-/** One message for each file with more raw values than it's allowed. A file not in the budget is allowed none. */
-export function compareBudget(actual: Record<string, number>, budget: Record<string, number>): string[] {
-  return Object.entries(actual)
-    .filter(([path, count]) => count > (budget[path] ?? 0))
-    .map(([path, count]) => `${path}: ${count} raw values, ${budget[path] ?? 0} allowed`);
 }

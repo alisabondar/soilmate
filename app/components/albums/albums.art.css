@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The strip of garden on a saved album: its first plants, standing in soil. */
 @layer app {

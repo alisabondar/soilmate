@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* Garden notes: the shopping list, neighbors, tips and crop rotation. */
 @layer app {

@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* A collectible card: a light mount with a colored rim, on a solid shadow. */
 @layer app {

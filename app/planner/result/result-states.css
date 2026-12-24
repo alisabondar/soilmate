@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The results page's own frame, and what it shows before there's a plan: loading, an error, or nothing yet. */
 @layer app {

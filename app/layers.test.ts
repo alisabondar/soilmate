@@ -21,7 +21,7 @@ function endOfFirstBlock(css: string): number {
   return -1;
 }
 
-const ORDER = "@layer base, legacy, ui, app;";
+const ORDER = "@layer base, ui, app;";
 
 /** True when the stylesheet names the layer order, and the rest is one block of one of these layers. */
 function isLayered(text: string, layers: string): boolean {
@@ -34,12 +34,17 @@ function isLayered(text: string, layers: string): boolean {
 // A rule outside every layer beats every layered one, so it would silently override the library.
 // Layers rank in the order a page first names them, and Next decides which file loads first, so each file names them all.
 test.each([
-  ["app", APP, "base|legacy|app"],
+  ["app", APP, "base|app"],
   ["library", LIBRARY, "ui"],
 ])("every %s stylesheet is in its layer", async (_, folder, layers) => {
   const stylesheets = await readStylesheets(folder);
   expect(stylesheets.length).toBeGreaterThan(0);
   expect(stylesheets.filter(({ text }) => !isLayered(text, layers)).map(({ path }) => path)).toEqual([]);
+});
+
+test("nothing is left of the old styles", async () => {
+  const stylesheets = [...(await readStylesheets(APP)), ...(await readStylesheets(LIBRARY))];
+  expect(stylesheets.filter(({ text }) => /legacy|--(al|dio)-/.test(text)).map(({ path }) => path)).toEqual([]);
 });
 
 /** Every class each stylesheet writes rules for. */

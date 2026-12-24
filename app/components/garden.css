@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The garden panel: its season controls and jobs, the captions of the Layout view, and the plant table. */
 @layer app {

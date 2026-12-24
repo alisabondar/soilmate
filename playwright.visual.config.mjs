@@ -27,6 +27,8 @@ export default defineConfig({
     locale: "en-US",
     timezoneId: "America/Denver",
     contextOptions: { reducedMotion: "reduce" },
+    // Redraws whole areas instead of patching them, so soft edges come out the same every time.
+    launchOptions: { args: ["--disable-partial-raster"] },
     trace: "retain-on-failure",
   },
   webServer: {

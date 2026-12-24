@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* Shared by Input and Textarea. Select's closed box matches it. */
 @layer ui {

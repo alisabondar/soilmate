@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 @layer ui {
   /* Reversed, so when the row is too narrow the control at the end goes above the tabs, which stay

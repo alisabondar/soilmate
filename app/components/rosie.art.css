@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 @layer app {
   /* Rosie the radish is always drawn at a whole multiple of her 32-pixel grid, so the browser must not smooth her. */

@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The drawn garden: beds in three-quarter view, and each bed from above as a blueprint. */
 @layer app {

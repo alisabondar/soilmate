@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 @layer app {
   /* Animated pixel sprites. A sheet holds 5 frames left to right, so frame i sits at

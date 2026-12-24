@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The page itself. This layer comes before the library's, so none of it can restyle a component. */
 @layer base {

@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* Only the docs page for the tokens uses this. */
 @layer ui {

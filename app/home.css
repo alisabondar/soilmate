@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The home page: the cover and first pages of the collector's album. */
 @layer app {

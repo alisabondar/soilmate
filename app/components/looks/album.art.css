@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* The album's drawings: seed packets, trading cards, the quest bar and the harvest shelf. */
 @layer app {

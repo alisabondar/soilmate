@@ -1,18 +1,16 @@
 /**
  * bun run ui:report            Prints how far the app has moved onto the design system, as Markdown.
- * bun run ui:report --check    Also fails when a stylesheet has more raw values than ui-budget.json allows,
- *                              or ui-exceptions.json lists a raw element that has gone.
- * bun run ui:report --update   Lowers ui-budget.json to today's counts. It never raises one.
+ * bun run ui:report --check    Also fails on any raw value in a stylesheet, any raw button or field that
+ *                              ui-exceptions.json doesn't list, and any listed one that has gone.
  */
 import { join } from "node:path";
 import stylelint from "stylelint";
-import { compareBudget, compareExceptions, countRawElements, measureCss, measureTsx, type Exception, type SourceFile } from "./measure";
+import { compareExceptions, countRawElements, measureCss, measureTsx, type Exception, type SourceFile } from "./measure";
 
 const root = join(import.meta.dir, "../..");
-const budgetPath = join(root, "ui-budget.json");
 const [mode] = process.argv.slice(2);
-if (mode && mode !== "--check" && mode !== "--update") {
-  console.error(`Unknown option ${mode}. Use --check or --update.`);
+if (mode && mode !== "--check") {
+  console.error(`Unknown option ${mode}. Use --check.`);
   process.exit(2);
 }
 
@@ -61,24 +59,14 @@ const rows: [measure: string, start: string, now: string | number, target: strin
 ];
 console.log(["## Design system report", "", "| In `app/` | Start | Now | 1.0 target |", "| --- | --- | --- | --- |", ...rows.map((row) => `| ${row.join(" | ")} |`)].join("\n"));
 
-const budgetFile = Bun.file(budgetPath);
-const isFirstRun = !(await budgetFile.exists());
-const budget: Record<string, number> = isFirstRun ? {} : await budgetFile.json();
-
-if (mode === "--check" || (mode === "--update" && !isFirstRun)) {
-  const over = compareBudget(rawValues, budget);
-  if (over.length) {
-    console.error(`\nNew raw values. Use the tokens in packages/ui/src/tokens/tokens.css instead:\n${over.map((line) => `- ${line}`).join("\n")}`);
-    console.error("\nTo list them: bunx stylelint <file>");
-    process.exit(1);
-  }
-}
-if (mode === "--check" && raw.unused.length) {
-  console.error(`\nThese raw elements are gone. Take them out of ui-exceptions.json:\n${raw.unused.map((line) => `- ${line}`).join("\n")}`);
-  process.exit(1);
-}
-if (mode === "--update") {
-  const kept = Object.fromEntries(Object.entries(rawValues).filter(([, count]) => count > 0));
-  await Bun.write(budgetPath, `${JSON.stringify(kept, null, 2)}\n`);
-  console.log(`\nSaved ui-budget.json: ${total} raw values allowed.`);
+if (mode === "--check") {
+  const problems: [title: string, lines: string[]][] = [
+    ["Raw values. Use the tokens in packages/ui/src/tokens/tokens.css instead (bun run lint:css lists them):",
+      Object.entries(rawValues).filter(([, count]) => count > 0).map(([path, count]) => `${path}: ${count}`)],
+    ["Raw elements. Use the library, or list them in ui-exceptions.json with a reason:", raw.unlisted],
+    ["These raw elements are gone. Take them out of ui-exceptions.json:", raw.unused],
+  ];
+  const failed = problems.filter(([, lines]) => lines.length);
+  for (const [title, lines] of failed) console.error(`\n${title}\n${lines.map((line) => `- ${line}`).join("\n")}`);
+  if (failed.length) process.exit(1);
 }

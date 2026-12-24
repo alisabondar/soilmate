@@ -1,4 +1,4 @@
-@layer base, legacy, ui, app;
+@layer base, ui, app;
 
 /* Ask about my garden: a notebook page of messages, and the box to type in. */
 @layer app {
