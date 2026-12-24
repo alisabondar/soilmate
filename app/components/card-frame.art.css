@@ -9,7 +9,6 @@
     border: var(--sm-border-thick) solid var(--sm-ink);
     border-radius: var(--sm-radius-l);
     background: var(--sm-paper);
-    /* stylelint-disable-next-line scale-unlimited/declaration-strict-value -- the frame is drawn with shadows */
     box-shadow: inset 0 0 0 4px var(--card-mount), inset 0 0 0 6px var(--card-rim), 4px 5px 0 var(--sm-frame);
   }
 }

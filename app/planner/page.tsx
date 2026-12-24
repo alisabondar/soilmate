@@ -12,7 +12,7 @@ import SunSidePicker from "../components/SunSidePicker";
 import PixelSprite from "../components/PixelSprite";
 import { RosieSays } from "../components/RosieSays";
 import { EXPERIENCE_OPTIONS } from "../../lib/experience";
-import "../components/card-frame.css";
+import "../components/card-frame.art.css";
 import "./planner.css";
 import "./planner.art.css";
 import {

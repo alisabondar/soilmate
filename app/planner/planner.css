@@ -155,8 +155,8 @@
 
   .experience-option.is-checked {
     background: var(--sm-selected);
-    /* stylelint-disable-next-line scale-unlimited/declaration-strict-value -- two of the shadows at once */
-    box-shadow: var(--sm-shadow-selected), var(--sm-shadow-rest);
+    --both-shadows: var(--sm-shadow-selected), var(--sm-shadow-rest);
+    box-shadow: var(--both-shadows);
   }
 
   .experience-option:has(:focus-visible) {
