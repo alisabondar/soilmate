@@ -1,7 +1,7 @@
 "use client";
 
 import { Leaf, Sparkles } from "lucide-react";
-import Link from "next/link";
+import { Button } from "@soilmate/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CropRotation from "../../components/CropRotation";
 import GardenChat from "../../components/GardenChat";
@@ -9,7 +9,8 @@ import AlbumDashboard from "../../components/looks/Album";
 import NotesTabs from "../../components/NotesTabs";
 import { saveAlbum, savedCopy } from "../../components/albums/store";
 import NavAlbumsLink from "../../components/albums/NavAlbumsLink";
-import LevelBadge from "../../components/progress/LevelBadge";
+import SiteFooter from "../../components/site/SiteFooter";
+import SiteTopBar from "../../components/site/SiteTopBar";
 import { recordProgress, showNotice } from "../../components/progress/store";
 import PixelSprite from "../../components/PixelSprite";
 import { Rosie } from "../../components/Rosie";
@@ -119,14 +120,10 @@ function GardenLoadingPage({
     : "/planner?edit=1#planner";
   return (
     <div className="planner-page planner-loading-page">
-      <nav>
-        <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
-          {input ? (
-            <a href={editHref} className="planner-back-link">Edit Inputs</a>
-          ) : null}
-        </div>
-      </nav>
+      <SiteTopBar
+        badge={false}
+        action={input ? <Button variant="secondary" asChild><a href={editHref}>Edit Inputs</a></Button> : null}
+      />
       <main className="planner-loading-main result-state-main">
         <div className="planner-loading-card result-state-card">
           <p className="result-state-kicker px" aria-hidden="true">Page 1 · being assembled</p>
@@ -581,21 +578,23 @@ export default function PlannerResultPage() {
 
   return (
     <div className="planner-page planner-result-page">
-      <nav>
-        <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">SoilMate</Link>
-          <div className="planner-nav-actions">
-            <NavAlbumsLink />
-            <LevelBadge />
-            {/* With a plan, "Edit inputs" lives in the album toolbar instead. */}
-            {plan ? null : <a href={editHref} className="planner-back-link">Edit Inputs</a>}
-            <a href="/planner" className="btn">
-              <Leaf size={17} strokeWidth={2.3} aria-hidden="true" />
-              Start Over
-            </a>
-          </div>
-        </div>
-      </nav>
+      <SiteTopBar
+        // Without a plan there are two buttons here, and phones have room for only those.
+        badge={Boolean(plan)}
+        links={<NavAlbumsLink />}
+        action={
+          <>
+            {/* With a plan, "Edit inputs" is in the album toolbar instead. */}
+            {plan ? null : <Button variant="secondary" asChild><a href={editHref}>Edit Inputs</a></Button>}
+            <Button asChild>
+              <a href="/planner">
+                {plan ? <Leaf size={17} strokeWidth={2.3} aria-hidden="true" /> : null}
+                Start Over
+              </a>
+            </Button>
+          </>
+        }
+      />
 
       <main className={plan ? "look-root look-album" : undefined}>
         {plan && result ? (
@@ -710,7 +709,7 @@ export default function PlannerResultPage() {
         </section>
       </main>
 
-      <footer>© 2026 SoilMate - Grow beautifully.</footer>
+      <SiteFooter />
     </div>
   );
 }

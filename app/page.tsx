@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { Button } from "@soilmate/ui";
 import GardenDiorama from "./components/GardenDiorama";
 import NavAlbumsLink from "./components/albums/NavAlbumsLink";
-import LevelBadge from "./components/progress/LevelBadge";
 import PixelSprite from "./components/PixelSprite";
 import { Rosie } from "./components/Rosie";
+import SiteFooter from "./components/site/SiteFooter";
+import SiteTopBar from "./components/site/SiteTopBar";
 import { createExampleGardenPlan } from "../lib/garden-plan";
 import { findPlantFacts } from "../lib/plant-facts";
 import "./home.css";
@@ -63,22 +65,16 @@ export default function Home() {
 
   return (
     <div className="landing-page home-album">
-      <nav>
-        <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">
-            SoilMate
-          </Link>
-          <div className="nav-links">
-            <LevelBadge />
+      <SiteTopBar
+        links={
+          <>
             <a href="#how-it-works">How it works</a>
             <a href="#features">Features</a>
             <NavAlbumsLink />
-            <Link href="/planner" className="btn">
-              Start planning
-            </Link>
-          </div>
-        </div>
-      </nav>
+          </>
+        }
+        action={<Button asChild><Link href="/planner">Start planning</Link></Button>}
+      />
 
       <main id="top">
         <section className="home-hero" aria-labelledby="home-title">
@@ -191,7 +187,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>© 2026 SoilMate - Grow beautifully.</footer>
+      <SiteFooter />
     </div>
   );
 }

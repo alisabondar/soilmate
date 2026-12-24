@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Button } from "@soilmate/ui";
 import AlbumShelf from "../components/albums/AlbumShelf";
 import DownloadBackupButton from "../components/albums/BackupBar";
 import NavAlbumsLink from "../components/albums/NavAlbumsLink";
-import LevelBadge from "../components/progress/LevelBadge";
+import SiteFooter from "../components/site/SiteFooter";
+import SiteTopBar from "../components/site/SiteTopBar";
 import "../home.css";
 
 export const metadata: Metadata = { title: "Your albums · SoilMate" };
@@ -12,26 +14,16 @@ export const metadata: Metadata = { title: "Your albums · SoilMate" };
 export default function AlbumsPage() {
   return (
     <div className="landing-page home-album albums-page">
-      <nav>
-        <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">
-            SoilMate
-          </Link>
-          <div className="nav-links">
-            <LevelBadge />
-            <NavAlbumsLink />
-            <Link href="/planner" className="btn">
-              Start planning
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <SiteTopBar
+        links={<NavAlbumsLink />}
+        action={<Button asChild><Link href="/planner">Start planning</Link></Button>}
+      />
 
       <main className="container albums-main">
         <AlbumShelf showEmpty action={<DownloadBackupButton />} />
       </main>
 
-      <footer>© 2026 SoilMate - Grow beautifully.</footer>
+      <SiteFooter />
     </div>
   );
 }

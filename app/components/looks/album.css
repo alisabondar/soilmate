@@ -17,10 +17,6 @@
   outline-offset: 2px;
 }
 .album-dash { padding: 16px 0 8px; }
-.album-sr {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
 
 .album-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-bottom: 16px; }
 .album-btn {
@@ -274,9 +270,6 @@
 }
 .look-album .garden-chat-form label { color: var(--al-ink); }
 
-/* Footer on the binder */
-.planner-result-page footer { color: var(--al-page); }
-
 @media (max-width: 860px) {
   .album-binder { grid-template-columns: 1fr; }
   .album-binder::before { display: none; }
@@ -300,7 +293,6 @@
   }
   .look-album .shopping-table tbody tr:nth-child(even) td,
   .look-album .garden-layout-table tbody tr:nth-child(even) td { background: #fff !important; }
-  .planner-result-page footer { color: #000; }
   body:has(.look-album) { background: #fff !important; background-image: none !important; }
 }
 

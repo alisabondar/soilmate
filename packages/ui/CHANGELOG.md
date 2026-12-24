@@ -6,7 +6,8 @@ What the app needed as its pages moved over.
 
 - **Tabs.Static:** a panel with a tab-shaped title, for when there's nothing to switch to.
 - **SegmentedControl:** an option can have a `title` that explains it.
-- **SpeechBubble:** no tail in high-contrast mode, where it was a solid block.
+- **SpeechBubble:** no tail in high-contrast mode, where it was a solid block. Lines can be up to 76 characters wide instead of 48.
+- **TopBar:** keeps the space between a link's words and a count after them.
 - **Tokens:** four more shadows (`box`, `page`, `rest`, `selected`), and black-on-white values for print. `--sm-text-9` grows from 2.4rem to 2.45rem.
 - **Layers:** a `base` layer now comes first, for the app's page reset. Every stylesheet names the order itself, so it no longer matters which one loads first.
 

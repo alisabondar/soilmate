@@ -1,0 +1,55 @@
+@layer base, legacy, ui, app;
+
+@layer app {
+  /* Animated pixel sprites. A sheet holds 5 frames left to right, so frame i sits at
+     background-position-x i × 25%. step-end holds each keyframe until the next. */
+  .pixel-sprite {
+    display: inline-block;
+    width: var(--sprite-w);
+    height: var(--sprite-h);
+    background-image: var(--sprite-url);
+    background-repeat: no-repeat;
+    background-size: 500% 100%;
+    background-position: 75% 0;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+  }
+
+  .pixel-sprite.motion-grow {
+    animation:
+      pixel-grow 2.4s step-end var(--sprite-delay, 0s) 1 both,
+      pixel-sway 1.4s step-end calc(var(--sprite-delay, 0s) + 2.4s) infinite;
+  }
+
+  .pixel-sprite.motion-sway {
+    animation: pixel-sway 1.4s step-end var(--sprite-delay, 0s) infinite;
+  }
+
+  @keyframes pixel-grow {
+    0% { background-position: 0% 0; }
+    25% { background-position: 25% 0; }
+    50% { background-position: 50% 0; }
+    75%, 100% { background-position: 75% 0; }
+  }
+
+  @keyframes pixel-sway {
+    0% { background-position: 75% 0; }
+    50% { background-position: 100% 0; }
+    100% { background-position: 75% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pixel-sprite.motion-grow,
+    .pixel-sprite.motion-sway {
+      animation: none;
+      background-position: 75% 0;
+    }
+  }
+
+  @media print {
+    .pixel-sprite {
+      animation: none !important;
+      background-position: 75% 0 !important;
+    }
+  }
+}

@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useSavedAlbums } from "./store";
-import "./albums.css";
 
-/** "Your albums (3)" in the top bar. Always shown, so a new device can reach "Restore from file". */
+/** "Your albums (3)", for the top bar and the footer. */
 export default function NavAlbumsLink() {
   const albums = useSavedAlbums();
   return (
-    <Link className="nav-albums-link" href="/albums">
+    <Link href="/albums">
       Your albums{albums.length ? <> <span className="px">({albums.length})</span></> : null}
     </Link>
   );

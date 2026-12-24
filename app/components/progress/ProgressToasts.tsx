@@ -1,20 +1,22 @@
 "use client";
 
+import { Toast, ToastList, type ToastProps } from "@soilmate/ui";
 import { useEffect, useState } from "react";
 import { levelFor } from "../../../lib/progress";
 import type { AwardResult } from "../../../lib/progress";
 import { NOTICE_EVENT, PROGRESS_EVENT } from "./store";
-import "./progress.css";
 
-interface Toast {
+const TONES = { xp: "default", level: "highlight", badge: "success", notice: "notice" } as const satisfies Record<string, ToastProps["tone"]>;
+
+interface PopUp {
   id: number;
   text: string;
-  kind: "xp" | "level" | "badge" | "notice";
+  kind: keyof typeof TONES;
 }
 
 /** Short pop-ups for XP, level-ups, new badges and quiet notices. Announced politely to screen readers. */
 export default function ProgressToasts() {
-  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [toasts, setToasts] = useState<PopUp[]>([]);
 
   useEffect(() => {
     let nextId = 1;
@@ -22,7 +24,7 @@ export default function ProgressToasts() {
       const result = (event as CustomEvent<AwardResult | undefined>).detail;
       // Plain "progress changed" signals (no award attached) only refresh the level badge.
       if (!result) return;
-      const added: Toast[] = [];
+      const added: PopUp[] = [];
       if (result.xpGained > 0) added.push({ id: nextId++, text: `+${result.xpGained} XP`, kind: "xp" });
       if (result.leveledUp) {
         const level = levelFor(result.state.xp);
@@ -38,7 +40,7 @@ export default function ProgressToasts() {
     function onNotice(event: Event) {
       const text = (event as CustomEvent<string>).detail;
       if (!text) return;
-      const toast: Toast = { id: nextId++, text, kind: "notice" };
+      const toast: PopUp = { id: nextId++, text, kind: "notice" };
       // The same notice twice in a row (e.g. an effect re-running) shows once.
       setToasts((current) =>
         current.some((item) => item.kind === "notice" && item.text === text) ? current : [...current, toast].slice(-4),
@@ -54,12 +56,10 @@ export default function ProgressToasts() {
   }, []);
 
   return (
-    <div className="progress-toasts no-print" role="status" aria-live="polite">
-      {toasts.map((toast) => (
-        <p key={toast.id} className={`progress-toast ${toast.kind}`}>
-          {toast.text}
-        </p>
-      ))}
+    <div className="progress-toasts">
+      <ToastList>
+        {toasts.map((toast) => <Toast key={toast.id} tone={TONES[toast.kind]}>{toast.text}</Toast>)}
+      </ToastList>
     </div>
   );
 }

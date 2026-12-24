@@ -1,0 +1,55 @@
+@layer base, legacy, ui, app;
+
+@layer app {
+  .site-footer {
+    padding: 44px var(--sm-space-5);
+    color: var(--sm-page);
+    text-align: center;
+  }
+
+  .site-footer-links {
+    display: none;
+  }
+
+  .site-footer-links a {
+    display: inline-block;
+    line-height: 24px;
+  }
+
+  @media (max-width: 560px) {
+    .site-footer-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--sm-space-5);
+      margin-bottom: var(--sm-space-5);
+    }
+  }
+
+  /* "Lv 3 · Seedling Sitter" in the top bar. */
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sm-space-2);
+    padding: var(--sm-space-1) 10px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-round);
+    background: var(--sm-field);
+    font-size: var(--sm-text-3);
+    white-space: nowrap;
+  }
+
+  .level-badge-num {
+    color: var(--sm-action);
+  }
+
+  .level-badge-bar {
+    width: 54px;
+  }
+
+  @media (max-width: 760px) {
+    .level-badge-title,
+    .level-badge-bar {
+      display: none;
+    }
+  }
+}

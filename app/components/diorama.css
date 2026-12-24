@@ -1,7 +1,7 @@
 @layer base, legacy, ui, app;
 
 @layer legacy {
-/* Isometric garden with a month scrubber. Colors follow the pixel plot (pixel.css). */
+/* Isometric garden with a month scrubber. */
 .diorama {
   --dio-ink: #2b1d14;
   --dio-cream: #fff4d6;

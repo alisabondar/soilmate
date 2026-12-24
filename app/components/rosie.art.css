@@ -1,0 +1,26 @@
+@layer base, legacy, ui, app;
+
+@layer app {
+  /* Rosie the radish is always drawn at a whole multiple of her 32-pixel grid, so the browser must not smooth her. */
+  .rosie {
+    flex: none;
+    image-rendering: pixelated;
+  }
+
+  .rosie-says {
+    margin: 10px 0 14px;
+  }
+
+  /* A slow bob of a few pixels, so she feels alive without pulling focus. */
+  @media (prefers-reduced-motion: no-preference) {
+    .rosie-float {
+      animation: rosie-float 2.8s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes rosie-float {
+    to {
+      transform: translateY(-6px);
+    }
+  }
+}

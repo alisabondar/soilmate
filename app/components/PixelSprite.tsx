@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { SPRITE_FRAME, spriteIdFor, spriteSheetUrl } from "../../lib/sprites";
-import "./pixel.css";
+import "./sprites.art.css";
 
 interface PixelSpriteProps {
   plantName: string;

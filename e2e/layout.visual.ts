@@ -15,15 +15,10 @@ function findOverflow(): string[] {
   return problems;
 }
 
-// Text is a little wider on Linux, enough to push this one over.
-const LINUX = process.platform === "linux" ? ["390px: the page is too wide"] : [];
-
 /** Problems from before V3. Each goes when its page moves to the design system, and this list may only shrink. */
 const KNOWN: Record<string, string[]> = {
   "planner-3": ["320px: the page is too wide"],
   "planner-chosen": ["320px: the page is too wide"],
-  "results-error": ["320px: the page is too wide", ...LINUX],
-  "results-empty": ["320px: the page is too wide", ...LINUX],
   "results": ["320px: the page is too wide", "600px: the page is too wide"],
   "results-layout": ["320px: the page is too wide", "600px: the page is too wide"],
   "results-busy": ["320px: the page is too wide"],

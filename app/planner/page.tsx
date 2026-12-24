@@ -1,12 +1,12 @@
 "use client";
 
 import { Copy, Info, Plus, Sparkles, Trash2 } from "lucide-react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import NavAlbumsLink from "../components/albums/NavAlbumsLink";
-import LevelBadge from "../components/progress/LevelBadge";
+import SiteFooter from "../components/site/SiteFooter";
+import SiteTopBar from "../components/site/SiteTopBar";
 import SunSidePicker from "../components/SunSidePicker";
 import PixelSprite from "../components/PixelSprite";
 import { RosieSays } from "../components/RosieSays";
@@ -188,13 +188,7 @@ function formFromDraft(value: unknown): PlannerFormValues | null {
 function PlannerRestoreLoading() {
   return (
     <div className="planner-page planner-album planner-loading-page" aria-busy="true">
-      <nav>
-        <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">
-            SoilMate
-          </Link>
-        </div>
-      </nav>
+      <SiteTopBar badge={false} />
       <main className="planner-loading-main" aria-label="Loading saved planner inputs">
         <div className="planner-loading-card planner-restore-loading-card pa-loading-card">
           <div className="pa-loading-sprite" aria-hidden="true">
@@ -424,17 +418,7 @@ function PlannerForm() {
 
   return (
     <div className="planner-page planner-album">
-      <nav>
-        <div className="container nav-inner">
-          <Link className="logo" href="/" aria-label="SoilMate home">
-            SoilMate
-          </Link>
-          <div className="planner-nav-actions">
-            <NavAlbumsLink />
-            <LevelBadge />
-          </div>
-        </div>
-      </nav>
+      <SiteTopBar links={<NavAlbumsLink />} />
 
       <main id="top">
         <section className="section planner-section" id="planner">
@@ -775,7 +759,7 @@ function PlannerForm() {
         </section>
       </main>
 
-      <footer>© 2026 SoilMate - Grow beautifully.</footer>
+      <SiteFooter />
     </div>
   );
 }

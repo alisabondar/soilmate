@@ -1,5 +1,6 @@
 "use client";
 
+import { Progress } from "@soilmate/ui";
 import { BADGES, levelFor } from "../../../lib/progress";
 import { useGardenerProgress } from "./store";
 import "./progress.css";
@@ -8,7 +9,6 @@ import "./progress.css";
 export function GardenerLevel() {
   const progress = useGardenerProgress();
   const level = levelFor(progress.xp);
-  const percent = Math.round(level.progress * 100);
   return (
     <div className="gardener-level">
       <span className="gardener-level-num px" aria-hidden="true">
@@ -17,16 +17,7 @@ export function GardenerLevel() {
       <div className="gardener-level-text">
         <p className="gardener-kicker px">Level {level.level}</p>
         <h3 id="gardener-title">{level.title}</h3>
-        <div
-          className="gardener-bar"
-          role="progressbar"
-          aria-label="Progress to the next level"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-        >
-          <i style={{ width: `${percent}%` }} />
-        </div>
+        <Progress label="Progress to the next level" value={level.progress * 100} />
         <p className="gardener-xp px">
           {progress.xp} XP{level.next ? ` · ${level.xpToNext} to ${level.next.title}` : " · top level"}
         </p>
@@ -53,7 +44,7 @@ export function BadgeShelf() {
                 {earned ? "★" : "?"}
               </span>
               <span className="gardener-badge-name">{badge.title}</span>
-              <span className="album-sr">{earned ? `earned: ${badge.description}` : `locked: ${badge.description}`}</span>
+              <span className="visually-hidden">{earned ? `earned: ${badge.description}` : `locked: ${badge.description}`}</span>
             </li>
           );
         })}

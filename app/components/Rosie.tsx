@@ -1,5 +1,5 @@
 import type { RosieMood } from "../../lib/rosie";
-import "./pixel.css";
+import "./rosie.art.css";
 
 type RosieProps = {
   mood?: RosieMood;

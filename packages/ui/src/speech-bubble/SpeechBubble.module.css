@@ -18,7 +18,7 @@
     position: relative;
     box-sizing: border-box;
     min-width: 0;
-    max-width: 48ch;
+    max-width: 76ch;
     margin: 0 0 var(--sm-space-5);
     padding: var(--sm-space-3) var(--sm-space-5);
     border: var(--sm-border-thick) solid var(--sm-ink);

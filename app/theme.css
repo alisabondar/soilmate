@@ -26,8 +26,6 @@
 
 /* Gold disappears on cream, so every light surface switches the ring to dark green.
    The notes panel can be focused itself and sits on the cloth, so only its contents switch... */
-.landing-page nav,
-.planner-page nav,
 .home-sample,
 .home-page-sheet,
 .home-cta,
@@ -42,7 +40,6 @@
 .look-album .result-content-section,
 .look-album .garden-sketch-editor,
 .look-album .notes-panel > *,
-.progress-toast,
 .ui-select-content {
   --sm-focus-ring: var(--sm-focus-on-paper);
 }
@@ -52,33 +49,6 @@
 .zone-bed-box,
 .album-amounts button.is-on {
   --sm-focus-ring: var(--sm-focus-on-cloth);
-}
-
-/* ---------- Top bar: a cream label strip across the binder ---------- */
-.landing-page nav,
-.planner-page nav {
-  background: var(--al-paper);
-  border-bottom: 4px solid var(--al-green-dark);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
-  backdrop-filter: none;
-}
-
-.landing-page .logo,
-.planner-page .logo {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.9rem;
-  color: var(--sm-title);
-  letter-spacing: 0.01em;
-}
-
-.landing-page .nav-links a {
-  color: var(--al-ink);
-  font-weight: 600;
-}
-
-.landing-page .nav-links a:hover {
-  color: var(--al-red);
 }
 
 /* ---------- Buttons: cream album buttons with an inked edge ---------- */
@@ -108,13 +78,7 @@
   box-shadow: 2px 2px 0 var(--al-ink);
 }
 
-.landing-page .nav-links .btn,
-.landing-page .nav-links .btn:hover {
-  color: #fff8e8;
-}
-
-.planner-page .btn.secondary-action,
-.planner-page .planner-back-link {
+.planner-page .btn.secondary-action {
   background: var(--al-paper);
   color: var(--al-ink);
   border: 3px solid var(--al-ink);
@@ -186,83 +150,11 @@
   font-weight: 600;
 }
 
-/* ---------- Footer: a stamp on the binder ---------- */
-.landing-page footer,
-.planner-page footer {
-  background: transparent;
-  color: #f3ead2;
-  font-family: var(--font-body);
-  border-top: 0;
-}
-
 /* Phones: keep the top bar to one row (logo + main action); page links stay in the content. */
-@media (max-width: 560px) {
-  .landing-page .nav-inner {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    padding: 0.6rem 0;
-  }
-
-  .landing-page .nav-links {
-    gap: 0;
-  }
-
-  .landing-page .nav-links a:not(.btn) {
-    display: none;
-  }
-
-  .landing-page .logo,
-  .planner-page .logo {
-    font-size: 1.5rem;
-  }
-
-  .landing-page .nav-links .btn {
-    padding: 0.55rem 0.9rem;
-    font-size: 0.9rem;
-  }
-}
 
 /* Phones: planner and results top bar on one row too. */
-@media (max-width: 700px) {
-  .planner-page .nav-inner {
-    flex-wrap: nowrap;
-    min-height: 0;
-    padding-block: 0.6rem;
-  }
-
-  .planner-page .planner-nav-actions {
-    width: auto;
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-  }
-
-  .planner-page .planner-nav-actions .btn,
-  .planner-page .planner-nav-actions .planner-back-link {
-    width: auto;
-    padding: 0.45rem 0.7rem;
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
-}
 
 /* Phones: logo, level chip, and the main action share one row. */
-@media (max-width: 560px) {
-  .landing-page .nav-links {
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-  }
-
-  .landing-page .logo,
-  .planner-page .logo {
-    font-size: 1.3rem;
-  }
-
-  .landing-page .nav-links .btn {
-    padding: 0.45rem 0.7rem;
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
-}
 
 /* Dropdown options sit in a scrolling list that clips anything outside it, so their
    focus ring is drawn inside the option instead of around it. */

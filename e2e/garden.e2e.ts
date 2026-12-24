@@ -132,7 +132,7 @@ test("Rosie guides the planner and says oops until the answers are fixed", async
   await page.goto("/planner");
   await expect(page.getByText("Step 1 of 3")).toBeVisible();
   const rosie = page.locator(".rosie-says img.rosie");
-  const bubble = page.locator(".rosie-says .rosie-bubble");
+  const bubble = page.locator(".rosie-says p");
   await expect(rosie).toHaveAttribute("src", "/rosie/curious.svg");
   await expect(bubble).toContainText("Hi, I'm Rosie!");
 
@@ -147,7 +147,7 @@ test("Rosie guides the planner and says oops until the answers are fixed", async
 
 test("the first save shows a quiet saved pop-up, once", async ({ page }) => {
   await planGarden(page);
-  const saved = page.locator(".progress-toast.notice", { hasText: "Saved to your albums" });
+  const saved = page.locator(".progress-toasts").getByText("Saved to your albums");
   await expect(saved).toBeVisible();
 
   await page.reload();
@@ -212,8 +212,9 @@ test("says so when the browser won't store the album", async ({ page }) => {
   await planGarden(page);
   await expect.poll(() => page.evaluate(() => (window as unknown as { albumWrites: number }).albumWrites)).toBeGreaterThan(0);
   await expect(page.locator("#album-headline")).toBeVisible();
-  await expect(page.locator(".progress-toast.notice", { hasText: "Saved to your albums" })).toHaveCount(0);
-  await expect(page.locator(".progress-toast.notice")).toContainText("This garden couldn't be saved");
+  const popUps = page.locator(".progress-toasts");
+  await expect(popUps.getByText("Saved to your albums")).toHaveCount(0);
+  await expect(popUps.getByText(/This garden couldn't be saved/)).toBeVisible();
 });
 
 test("sample gardens float without a lawn, and tabs name the beds instead of a label", async ({ page }) => {

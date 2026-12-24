@@ -364,6 +364,13 @@ test("a button among the top bar's links keeps its own colors", async ({ page })
   await expect(story.getByRole("link", { name: "Start planning" })).toHaveCSS("color", "rgb(255, 248, 232)");
 });
 
+test("a top bar link keeps the space before its count", async ({ page }) => {
+  const story = await openStory(page, "topbar--default");
+  const link = story.getByRole("link", { name: "Your albums" });
+  await link.evaluate((element) => { element.innerHTML = "Your albums <span>(3)</span>"; });
+  expect(await link.evaluate((element) => (element as HTMLElement).innerText)).toBe("Your albums (3)");
+});
+
 test("the top bar doesn't print", async ({ page }) => {
   const story = await openStory(page, "topbar--default");
   await page.emulateMedia({ media: "print" });
