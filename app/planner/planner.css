@@ -431,9 +431,14 @@
     }
 
     .plant-card-check {
-      gap: var(--sm-space-2);
-      padding-inline: 2px 0;
+      gap: 3px;
+      padding-inline: 0;
       font-size: var(--sm-text-3);
+    }
+
+    /* Room between the box and the name, without taking any from the name. */
+    .plant-card-check > :first-child {
+      margin-right: 2px;
     }
 
     /* The tooltip opens leftward from the icon, so it can't be wider than the card before it. */
