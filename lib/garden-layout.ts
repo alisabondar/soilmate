@@ -309,9 +309,9 @@ export interface PlantSpot {
 export const MAX_SPOTS_PER_ZONE = 400;
 
 /**
- * Plant positions inside a zone at the plant's spacing: the same plants-per-row × rows
- * grid that zoneCapacity counts, spread evenly so neighbors are at least one spacing apart.
- * Circle beds keep only spots inside the circle. Fills row by row up to the quantity.
+ * Plant positions inside a zone: rows spread evenly over all of it, however few plants there
+ * are, and never closer than the plant's spacing. A full zone is the same plants-per-row × rows
+ * grid that zoneCapacity counts. Circle beds keep only spots inside the circle.
  */
 export function plantSpots(
   zone: Pick<PlantZone, "x" | "y" | "width" | "height">,
@@ -320,31 +320,49 @@ export function plantSpots(
 ): PlantSpot[] {
   const spacingFt = Math.max(1, Number(plant.spacingInches) || 8) / 12;
   const perRow = Math.max(1, Math.floor(zone.width / spacingFt + 1e-9));
-  const rows = Math.max(1, Math.floor(zone.height / spacingFt + 1e-9));
-  const quantity = Math.min(MAX_SPOTS_PER_ZONE, Math.max(1, Math.floor(Number(plant.quantity) || 1)));
-  const circle = bed?.shape === "circle";
-  const cx = bed ? bed.x + bed.width / 2 : 0;
-  const cy = bed ? bed.y + bed.height / 2 : 0;
-  const radius = bed ? Math.min(bed.width, bed.height) / 2 : 0;
-  const spots: PlantSpot[] = [];
+  const maxRows = Math.max(1, Math.floor(zone.height / spacingFt + 1e-9));
+  const wanted = Math.min(MAX_SPOTS_PER_ZONE, perRow * maxRows, Math.max(1, Math.floor(Number(plant.quantity) || 1)));
 
-  for (let row = 0; row < rows && spots.length < quantity; row += 1) {
-    for (let column = 0; column < perRow && spots.length < quantity; column += 1) {
-      const spot = {
-        x: zone.x + ((column + 0.5) * zone.width) / perRow,
-        y: zone.y + ((row + 0.5) * zone.height) / rows,
-      };
-      if (circle && Math.hypot(spot.x - cx, spot.y - cy) > radius - spacingFt / 4) {
-        continue;
-      }
-      spots.push(spot);
+  /** One row per count, each with its own plants centered in the zone's width. */
+  const spotsInRows = (counts: number[]): PlantSpot[] =>
+    counts.flatMap((count, row) =>
+      Array.from({ length: count }, (_, column) => ({
+        x: zone.x + ((column + 0.5) * zone.width) / count,
+        y: zone.y + ((row + 0.5) * zone.height) / counts.length,
+      })),
+    );
+
+  if (bed?.shape === "circle") {
+    const cx = bed.x + bed.width / 2;
+    const cy = bed.y + bed.height / 2;
+    const reach = Math.min(bed.width, bed.height) / 2 - spacingFt / 4;
+    let inside: PlantSpot[] = [];
+    // The loosest grid with enough spots inside the circle, or the tightest when none has.
+    for (let rows = 1; rows <= maxRows && inside.length < wanted; rows += 1) {
+      const columns = rows === maxRows ? perRow : Math.min(perRow, Math.max(1, Math.round((rows * zone.width) / zone.height)));
+      inside = spotsInRows(Array<number>(rows).fill(columns)).filter((spot) => Math.hypot(spot.x - cx, spot.y - cy) <= reach);
+    }
+    // A zone may be too small for any spot inside the circle; keep one at its center.
+    if (!inside.length) {
+      return [{ x: zone.x + zone.width / 2, y: zone.y + zone.height / 2 }];
+    }
+    const count = Math.min(wanted, inside.length);
+    return Array.from({ length: count }, (_, index) => inside[Math.floor(((index + 0.5) * inside.length) / count)]);
+  }
+
+  // The number of rows that leaves the most room around each plant.
+  let rows = maxRows;
+  let mostRoom = 0;
+  for (let candidate = Math.ceil(wanted / perRow); candidate <= Math.min(maxRows, wanted); candidate += 1) {
+    const room = Math.min(zone.width / Math.ceil(wanted / candidate), zone.height / candidate);
+    if (room > mostRoom + 1e-9) {
+      rows = candidate;
+      mostRoom = room;
     }
   }
-  // A circle bed's zone may be too small for any spot inside the circle; keep one at its center.
-  if (!spots.length) {
-    spots.push({ x: zone.x + zone.width / 2, y: zone.y + zone.height / 2 });
-  }
-  return spots;
+  return spotsInRows(
+    Array.from({ length: rows }, (_, row) => Math.floor(((row + 1) * wanted) / rows) - Math.floor((row * wanted) / rows)),
+  );
 }
 
 /**

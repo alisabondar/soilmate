@@ -85,6 +85,45 @@ describe("plantSpots", () => {
     expect(plantSpots({ x: 0, y: 0, width: 4, height: 4 }, { spacingInches: 12, quantity: 5 })).toHaveLength(5);
   });
 
+  test("spreads a few plants over the whole zone, not just its first rows", () => {
+    const spots = plantSpots({ x: 0, y: 0, width: 12, height: 8 }, { spacingInches: 8, quantity: 24 });
+    expect(spots).toHaveLength(24);
+    // Every 4 × 4 ft square of the zone gets its share.
+    for (const left of [0, 4, 8]) {
+      for (const top of [0, 4]) {
+        expect(spots.filter((spot) => spot.x >= left && spot.x < left + 4 && spot.y >= top && spot.y < top + 4)).toHaveLength(4);
+      }
+    }
+  });
+
+  test("centers an uneven number of plants", () => {
+    for (const quantity of [1, 2, 3, 5, 7, 11]) {
+      const spots = plantSpots({ x: 2, y: 3, width: 6, height: 4 }, { spacingInches: 8, quantity });
+      expect(spots).toHaveLength(quantity);
+      const mean = (key: "x" | "y") => spots.reduce((sum, spot) => sum + spot[key], 0) / quantity;
+      expect(Math.abs(mean("x") - 5)).toBeLessThan(0.01);
+      expect(Math.abs(mean("y") - 5)).toBeLessThan(0.5);
+    }
+  });
+
+  test("never puts plants closer than their spacing, and fits all that fit", () => {
+    for (let quantity = 1; quantity <= 24; quantity += 1) {
+      const spots = plantSpots({ x: 0, y: 0, width: 6.2, height: 4.3 }, { spacingInches: 12, quantity });
+      expect(spots).toHaveLength(quantity);
+      const gaps = spots.flatMap((a, i) => spots.slice(i + 1).map((b) => Math.hypot(a.x - b.x, a.y - b.y)));
+      expect(Math.min(Infinity, ...gaps)).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  test("a few plants in a circle bed spread around it", () => {
+    const bed = { x: 0, y: 0, width: 4, height: 4, shape: "circle" as const };
+    const spots = plantSpots({ x: 0, y: 0, width: 4, height: 4 }, { spacingInches: 6, quantity: 6 }, bed);
+    expect(spots).toHaveLength(6);
+    expect(spots.some((spot) => spot.y < 2)).toBe(true);
+    expect(spots.some((spot) => spot.y > 2)).toBe(true);
+    spots.forEach((spot) => expect(Math.hypot(spot.x - 2, spot.y - 2)).toBeLessThanOrEqual(2));
+  });
+
   test("circle beds drop spots outside the circle", () => {
     const bed = { x: 0, y: 0, width: 4, height: 4, shape: "circle" as const };
     const spots = plantSpots({ x: 0, y: 0, width: 4, height: 4 }, { spacingInches: 6, quantity: 999 }, bed);

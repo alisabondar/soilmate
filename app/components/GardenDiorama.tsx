@@ -32,7 +32,7 @@ interface GardenDioramaProps {
   footer?: ReactNode;
 }
 
-/** Most sprites drawn in one patch; denser patches thin their grid (labels keep the count). */
+/** Most sprites drawn in one patch; denser patches draw fewer (labels keep the count). */
 const MAX_SPRITES_PER_PATCH = 90;
 const PLAY_STEP_MS = 1100;
 
@@ -174,18 +174,19 @@ export default function GardenDiorama({
         return [];
       }
       const bed = model.beds.find((item) => item.id === patch.bedId);
-      const spots = plantSpots(patch, plant, bed);
       const spacingFt = Math.max(1, Number(plant.spacingInches) || 8) / 12;
-      // Thin the grid when sprites would sit closer than ~10px apart (small screens, tight spacing).
-      const crowding = Math.ceil((10 / Math.max(1, spacingFt * unit)) ** 2);
-      const step = Math.max(crowding, Math.ceil(spots.length / MAX_SPRITES_PER_PATCH));
+      // Draws fewer, still spread over the patch, when sprites would sit closer than ~10px apart
+      // (small screens, tight spacing) or there are too many.
+      const spots = plantSpots(
+        patch,
+        { spacingInches: Math.max(spacingFt, 10 / unit) * 12, quantity: Math.min(MAX_SPRITES_PER_PATCH, plant.quantity) },
+        bed,
+      );
       // Sprites grow with spacing, but only to about half their circle and at most 2×, so a
       // lone wide-spaced plant (one tomato) stays plant-sized instead of filling the bed.
       const scale = Math.max(1, Math.min(2, Math.round((spacingFt * unit * 0.5) / 16)));
       const transplant = findPlantFacts(plant.name)?.sowing === "transplant";
-      return spots
-        .filter((_, index) => index % step === 0)
-        .map((spot, index) => ({ key: `${plant.id}-${plant.name}-${index}`, plant, stage, spot, scale, transplant }));
+      return spots.map((spot, index) => ({ key: `${plant.id}-${plant.name}-${index}`, plant, stage, spot, scale, transplant }));
     })
     .sort((left, right) => left.spot.x + left.spot.y - (right.spot.x + right.spot.y));
 
