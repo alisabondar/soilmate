@@ -6,7 +6,7 @@ const APP = import.meta.dir;
 const LIBRARY = join(APP, "../packages/ui/src");
 
 async function readStylesheets(folder: string) {
-  const paths = [...new Glob("**/*.css").scanSync(folder)].filter((path) => path !== "layers.css").sort();
+  const paths = [...new Glob("**/*.css").scanSync(folder)].sort();
   return Promise.all(paths.map(async (path) => ({ path, text: await Bun.file(join(folder, path)).text() })));
 }
 
@@ -21,13 +21,18 @@ function endOfFirstBlock(css: string): number {
   return -1;
 }
 
-/** True when the whole stylesheet is one block of one of these layers. */
+const ORDER = "@layer base, legacy, ui, app;";
+
+/** True when the stylesheet names the layer order, and the rest is one block of one of these layers. */
 function isLayered(text: string, layers: string): boolean {
-  const css = text.replace(/\/\*[\s\S]*?\*\//g, "").trim();
+  const source = text.replace(/\/\*[\s\S]*?\*\//g, "").trim();
+  if (!source.startsWith(ORDER)) return false;
+  const css = source.slice(ORDER.length).trim();
   return new RegExp(`^@layer (${layers})\\s*\\{`).test(css) && endOfFirstBlock(css) === css.length;
 }
 
 // A rule outside every layer beats every layered one, so it would silently override the library.
+// Layers rank in the order a page first names them, and Next decides which file loads first, so each file names them all.
 test.each([
   ["app", APP, "base|legacy|app"],
   ["library", LIBRARY, "ui"],
@@ -35,10 +40,6 @@ test.each([
   const stylesheets = await readStylesheets(folder);
   expect(stylesheets.length).toBeGreaterThan(0);
   expect(stylesheets.filter(({ text }) => !isLayered(text, layers)).map(({ path }) => path)).toEqual([]);
-});
-
-test("layers.css sets the order", async () => {
-  expect((await Bun.file(join(APP, "layers.css")).text()).trim()).toBe("@layer base, legacy, ui, app;");
 });
 
 /** Every class each stylesheet writes rules for. */

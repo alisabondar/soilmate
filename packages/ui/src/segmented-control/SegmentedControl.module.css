@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer ui {
   .group {
     --sm-focus-ring: var(--sm-focus-on-paper);

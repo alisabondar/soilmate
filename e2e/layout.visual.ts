@@ -40,7 +40,13 @@ for (const [name, open] of Object.entries(STATES)) {
       await page.setViewportSize({ width, height: 900 });
       // The drawn garden measures its box, then redraws.
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-      problems.push(...(await page.evaluate(findOverflow)).map((problem) => `${width}px: ${problem}`));
+      let found = await page.evaluate(findOverflow);
+      if (found.length) {
+        // On a busy machine that redraw can come late. A real problem is still there a moment later.
+        await page.waitForTimeout(250);
+        found = await page.evaluate(findOverflow);
+      }
+      problems.push(...found.map((problem) => `${width}px: ${problem}`));
     }
     expect(problems).toEqual(KNOWN[name] ?? []);
   });

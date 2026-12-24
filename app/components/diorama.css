@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* Isometric garden with a month scrubber. Colors follow the pixel plot (pixel.css). */
 .diorama {
@@ -399,6 +401,7 @@
 
 @media print {
   .diorama-sprite { animation: none; }
+  .diorama-tasks-title { color: var(--sm-ink); }
 }
 
 /* ---------- after harvest: follow-up crops and seed saving ---------- */

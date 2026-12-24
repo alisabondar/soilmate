@@ -8,7 +8,7 @@ What the app needed as its pages moved over.
 - **SegmentedControl:** an option can have a `title` that explains it.
 - **SpeechBubble:** no tail in high-contrast mode, where it was a solid block.
 - **Tokens:** four more shadows (`box`, `page`, `rest`, `selected`), and black-on-white values for print. `--sm-text-9` grows from 2.4rem to 2.45rem.
-- **Layers:** a `base` layer now comes first, for the app's page reset.
+- **Layers:** a `base` layer now comes first, for the app's page reset. Every stylesheet names the order itself, so it no longer matters which one loads first.
 
 ## 0.2.0 (2026-12-22)
 

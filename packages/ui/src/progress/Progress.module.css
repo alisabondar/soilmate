@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer ui {
   .track {
     box-sizing: border-box;

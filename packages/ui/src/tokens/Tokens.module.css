@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 /* Only the docs page for the tokens uses this. */
 @layer ui {
   .grid {

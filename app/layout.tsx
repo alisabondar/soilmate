@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Jersey_15 } from "next/font/google";
 import type { ReactNode } from "react";
-import ProgressToasts from "./components/progress/ProgressToasts";
-import "./layers.css";
 import "@soilmate/ui/tokens.css";
+import "./base.css";
 import "./globals.css";
 import "./theme.css";
+import "./utilities.css";
+import ProgressToasts from "./components/progress/ProgressToasts";
 
 // Self-hosted at build time by next/font: no request to Google at runtime, no layout shift.
 const jersey = Jersey_15({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-jersey" });

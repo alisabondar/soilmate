@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer ui {
   /* Reversed, so when the row is too narrow the control at the end goes above the tabs, which stay
      attached to their panel. That also flips flex-start to mean the bottom. */

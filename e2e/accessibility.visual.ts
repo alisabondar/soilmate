@@ -52,3 +52,16 @@ for (const [size, viewport] of Object.entries(SIZES)) {
     }
   });
 }
+
+// Surfaces print white, so text that borrows a surface's color would vanish.
+for (const name of ["results", "results-busy"]) {
+  test(`all text is readable on paper: ${name}`, async ({ page }) => {
+    await STATES[name](page);
+    await page.emulateMedia({ media: "print" });
+    const { violations, incomplete } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    const pale = violations.flatMap((rule) => rule.nodes);
+    // Text in exactly its background's color isn't a failure to axe, only something to look into.
+    const invisible = incomplete.flatMap((rule) => rule.nodes).filter((node) => node.any.some((check) => check.data?.messageKey === "equalRatio"));
+    expect([...pale, ...invisible].map((node) => node.html.slice(0, 90))).toEqual([]);
+  });
+}

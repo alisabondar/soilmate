@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* "Your albums" shelf: saved plans on this device. */
 .album-shelf {
@@ -19,7 +21,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.5rem;
-  color: var(--al-green);
+  color: var(--sm-title);
 }
 
 .album-shelf ul {
@@ -125,39 +127,6 @@
 }
 
 /* Backup / restore, under the shelf on the homepage. */
-.backup-bar {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  color: var(--al-page);
-  font-size: 0.9rem;
-}
-
-.backup-bar p { margin: 0; }
-
-.backup-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.backup-bar-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border: 2px solid var(--al-ink);
-  border-radius: 20px;
-  background: var(--al-paper);
-  color: var(--al-ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-.backup-bar-actions button:hover { background: var(--al-gold); }
-.backup-bar-actions button:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 2px; }
-
-.backup-bar-status { flex-basis: 100%; min-height: 1.2em; }
-.backup-bar-status.ok { color: #cfe8c0; }
-.backup-bar-status.error { color: #ffc9b8; }
 
 /* Heading row: title on the left, "Download backup" on the far right. */
 .album-shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; flex-basis: 100%; }
@@ -170,5 +139,5 @@
 .backup-download button:hover { background: var(--al-gold); }
 .backup-download button:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 2px; }
 .album-shelf-meta { font-size: 0.85rem; color: var(--al-ink); }
-.album-shelf-kinds { font-size: 0.8rem; color: var(--al-green); }
+.album-shelf-kinds { font-size: 0.8rem; color: var(--sm-title); }
 }

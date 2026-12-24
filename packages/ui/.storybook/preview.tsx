@@ -1,5 +1,4 @@
 import type { Preview } from "@storybook/react-vite";
-import "./layers.css";
 import "../src/tokens/tokens.css";
 import "@fontsource/jersey-15/latin.css";
 import "./preview.css";

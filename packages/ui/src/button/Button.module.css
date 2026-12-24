@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer ui {
   .button {
     display: inline-flex;

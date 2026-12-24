@@ -1,0 +1,51 @@
+@layer base, legacy, ui, app;
+
+/* The page itself. This layer comes before the library's, so none of it can restyle a component. */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Jersey 15 has one weight; don't let the browser smear the pixels with fake bold or italics. */
+    font-synthesis: none;
+    /* Its lowercase is short (x-height 0.41); this scales the letters without touching layout, which stays in rem. */
+    font-size-adjust: var(--sm-font-adjust);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--sm-cloth);
+    background-image: var(--sm-weave);
+    color: var(--sm-ink);
+    font-family: var(--sm-font);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sm-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @page {
+    size: letter landscape;
+    margin: 0.35in;
+  }
+
+  @media print {
+    html {
+      font-size: var(--sm-print-size);
+      print-color-adjust: exact;
+    }
+
+    body {
+      background-image: none;
+    }
+  }
+}

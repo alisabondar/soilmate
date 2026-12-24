@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* ==========================================================================
    SoilMate site theme: the Collector's Album look.
@@ -22,36 +24,6 @@
   --font-body: var(--font-jersey), "Jersey 15", system-ui, sans-serif;
 }
 
-html {
-  /* Jersey 15 has one weight; don't let the browser smear the pixels with fake bold or italics. */
-  font-synthesis: none;
-  /* Its lowercase is short (x-height 0.41); scale the letters to the old fonts' visual size
-     without touching layout, which stays in rem. */
-  font-size-adjust: ex-height 0.5;
-}
-
-body {
-  font-family: var(--font-body);
-  color: var(--al-ink);
-  /* Binder cloth: deep green with a faint woven texture. */
-  background-color: var(--al-green);
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 6px);
-}
-
-.px {
-  /* Small labels and numbers: the body font, semibold, with even-width digits. */
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-:focus-visible {
-  outline: 3px solid var(--sm-focus-ring);
-  outline-offset: 2px;
-}
-
 /* Gold disappears on cream, so every light surface switches the ring to dark green.
    The notes panel can be focused itself and sits on the cloth, so only its contents switch... */
 .landing-page nav,
@@ -68,7 +40,6 @@ body {
 .album-card,
 .album-shelf,
 .look-album .result-content-section,
-.look-album .planting-guide,
 .look-album .garden-sketch-editor,
 .look-album .notes-panel > *,
 .progress-toast,
@@ -97,7 +68,7 @@ body {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.9rem;
-  color: var(--al-green);
+  color: var(--sm-title);
   letter-spacing: 0.01em;
 }
 
@@ -153,14 +124,6 @@ body {
   font-weight: 400;
 }
 
-.planner-page .planner-home-link {
-  border: 3px solid var(--al-ink);
-  background: var(--al-paper);
-  color: var(--al-ink);
-  border-radius: 10px;
-  box-shadow: 3px 3px 0 var(--al-ink);
-}
-
 /* ---------- Form controls: written on album paper ---------- */
 .planner-page .field {
   color: var(--al-ink);
@@ -204,7 +167,7 @@ body {
 }
 
 .ui-select-item[data-state="checked"] {
-  color: var(--al-green);
+  color: var(--sm-title);
 }
 
 .ui-checkbox-root {
@@ -230,14 +193,6 @@ body {
   color: #f3ead2;
   font-family: var(--font-body);
   border-top: 0;
-}
-
-/* Print on plain paper everywhere: no binder cloth, ink text. */
-@media print {
-  body {
-    background: #fff !important;
-    color: #000;
-  }
 }
 
 /* Phones: keep the top bar to one row (logo + main action); page links stay in the content. */

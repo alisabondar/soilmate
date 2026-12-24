@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 /* The surface a story sits on. Each sets the ring color that shows up on it, as the app's surfaces do. */
 @layer app {
   body {

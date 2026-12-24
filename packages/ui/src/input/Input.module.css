@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 /* Shared by Input and Textarea. Select's closed box matches it. */
 @layer ui {
   .control {

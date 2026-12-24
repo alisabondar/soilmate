@@ -1,10 +1,8 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* Homepage: the cover and first pages of the Collector's Album. */
 .home-album main { padding-bottom: 48px; }
-.home-sr {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
 
 /* ---------- Hero: binder cover ---------- */
 .home-hero { padding: 48px 0 32px; }
@@ -26,11 +24,10 @@
   border: 2px solid #142219;
 }
 .home-cover-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
-.home-cover-vol, .home-kicker {
+.home-kicker {
   margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 0.85rem;
   text-transform: uppercase; letter-spacing: 0.14em;
 }
-.home-cover-vol { color: var(--al-gold); }
 .landing-page h1.home-title {
   font-family: var(--font-display); font-weight: 400; color: var(--al-page);
   font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.12; margin: 0; text-shadow: 0 3px 0 #142219;
@@ -103,7 +100,7 @@
 }
 .home-section-head { text-align: center; margin-bottom: 28px; }
 .home-section-head h2 {
-  font-family: var(--font-display); font-weight: 400; color: var(--al-green);
+  font-family: var(--font-display); font-weight: 400; color: var(--sm-title);
   font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 4px 0 8px; line-height: 1.1;
 }
 .home-section-head p { margin: 0; color: var(--al-muted); }
@@ -136,16 +133,11 @@
 }
 .home-cta-text { display: grid; gap: 4px; justify-items: start; }
 .home-cta h2 {
-  font-family: var(--font-display); font-weight: 400; color: var(--al-green);
+  font-family: var(--font-display); font-weight: 400; color: var(--sm-title);
   font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 10px;
 }
 .home-cta p { max-width: 40ch; margin: 0 0 18px; line-height: 1.55; }
 .home-album .home-cta .btn { display: inline-flex; padding: 12px 24px; font-size: 1.1rem; text-decoration: none; }
-.home-stamp {
-  position: absolute; top: 18px; right: 22px; transform: rotate(-12deg);
-  border: 3px solid var(--al-red); color: var(--al-red); padding: 2px 10px; font-size: 1rem;
-  border-radius: 4px; background: #fffc; text-transform: uppercase;
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
@@ -161,7 +153,6 @@
   .home-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
   .home-card { margin-inline: 2px; }
   .home-features { grid-template-columns: minmax(0, 1fr); }
-  .home-stamp { position: static; display: inline-block; margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-card { transition: none; }

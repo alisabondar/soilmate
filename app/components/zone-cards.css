@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* Layout view as a blueprint (app/components/ZoneCards.tsx): each bed drawn to scale on a warm
    brown drafting sheet, every plant group an outlined zone with its sprite, name and numbers. */

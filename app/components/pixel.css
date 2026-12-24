@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* Animated pixel sprites. A sheet holds 5 frames left to right, so frame i sits at
    background-position-x i × 25%. step-end holds each keyframe until the next. */
@@ -57,68 +59,14 @@
 
 
 
-.pixel-bed {
-  position: absolute;
-  /* Plain soil; sections are separated by divider lines, not a tile grid. */
-  background-color: #7a4a2a;
-  border: 3px solid #2b1d14;
-  box-shadow: inset 0 0 0 3px #9c6338;
-}
-
-.pixel-bed.circle {
-  border-radius: 50%;
-}
-
-.pixel-bed-name {
-  position: absolute;
-  top: -1.6em;
-  left: -3px;
-  padding: 1px 6px;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  background: #2b1d14;
-  color: #fff4d6;
-  white-space: nowrap;
-  /* Stays readable above plants that rise past the bed's top edge. */
-  z-index: 2;
-}
-
-
-
-
 
 
 
 /* One disc per plant, as wide as its spacing: the room that plant gets. */
-.pixel-footprints {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.pixel-footprints circle {
-  fill: #5e361c;
-  stroke: #9c6338;
-  stroke-width: 1;
-}
 
 /* Too dense for a sprite each: small leafy dots, with one sprite as the zone's icon. */
-.pixel-footprints.dense circle {
-  fill: #5d9a3c;
-  stroke: #2f5a1f;
-}
 
 /* A sprite anchored at its bottom center, on its spot. */
-.pixel-spot {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  pointer-events: none;
-}
-
-.pixel-spot.icon {
-  filter: drop-shadow(0 0 0 #fff4d6) drop-shadow(1px 0 0 #fff4d6) drop-shadow(-1px 0 0 #fff4d6) drop-shadow(0 1px 0 #fff4d6) drop-shadow(0 -1px 0 #fff4d6);
-}
 
 
 
@@ -135,37 +83,6 @@
 
 
 /* Dimension line between two plants, labeled with their spacing. */
-.pixel-spacing {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.pixel-spacing line {
-  stroke: #fff4d6;
-  stroke-width: 2;
-  filter: drop-shadow(0 1px 0 #2b1d14);
-}
-
-.pixel-spacing-label {
-  position: absolute;
-  z-index: 1;
-  transform: translate(-50%, -50%);
-  padding: 0 4px;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #2b1d14;
-  background: #fff4d6;
-  border: 2px solid #2b1d14;
-  white-space: nowrap;
-  pointer-events: none;
-}
 
 /* Rosie the radish (app/components/Rosie.tsx). Always drawn at a whole multiple of her
    32-pixel grid, so the browser must not smooth her pixels. */

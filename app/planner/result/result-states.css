@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* Results page states outside the album dashboard: loading, empty, and no-plan/error. */
 .planner-loading-page .result-state-main {
@@ -27,7 +29,7 @@
   font-weight: 400;
   font-size: clamp(2rem, 5vw, 2.8rem);
   line-height: 1.1;
-  color: var(--al-green);
+  color: var(--sm-title);
   margin: 8px 0;
 }
 .planner-loading-page .result-state-lead { color: var(--al-muted); font-size: 1.05rem; margin: 0 auto 16px; max-width: 46ch; }
@@ -109,7 +111,7 @@
   margin: 0 0 4px;
   font-family: var(--font-display);
   font-size: 1.5rem;
-  color: var(--al-green);
+  color: var(--sm-title);
 }
 .planner-result-page .result-actions.result-state-compact .generation-state {
   display: flex;
@@ -120,15 +122,6 @@
 }
 .planner-result-page .result-actions.result-state-compact .generation-state svg { color: var(--al-gold); }
 .planner-result-page .result-actions.result-state-compact .ai-error { color: var(--al-red); }
-.planner-result-page .result-warning {
-  max-width: 720px;
-  margin: 0 auto 24px;
-  background: #fff4d6;
-  border: 2px dashed #8a5a00;
-  border-radius: 8px;
-  padding: 8px 12px;
-  color: #5a3b00;
-}
 
 @media (max-width: 640px) {
   .planner-loading-page .planner-loading-card.result-state-card { padding: 24px 18px; }

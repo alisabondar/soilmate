@@ -1,3 +1,5 @@
+@layer base, legacy, ui, app;
+
 @layer legacy {
 /* Collector's Album look */
 .look-album {
@@ -96,11 +98,6 @@
   .album-head { grid-template-columns: 1fr; }
 }
 /* One-time note under the headline, the first time a plan lands in the albums. */
-.album-saved {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; max-width: 100%;
-  color: #5d5142; font-size: 0.85rem; margin: 0 0 12px;
-}
-.album-saved .album-btn { padding: 1px 10px; font-size: 0.8rem; box-shadow: 0 2px 0 var(--al-green-dark); }
 /* The forecast's frost note under the turf chips. */
 .album-frost {
   background: #fff4d6; border: 2px solid var(--al-ink); border-radius: 8px; padding: 6px 12px;
@@ -108,10 +105,6 @@
 }
 .album-lead { font-size: 1.05rem; line-height: 1.55; max-width: 42ch; }
 .album-inputs { font-weight: 600; margin: 8px 0; }
-.album-count { margin: 8px 0; }
-.album-warning {
-  background: #fff4d6; border: 2px dashed #8a5a00; border-radius: 8px; padding: 8px 12px; color: #5a3b00;
-}
 
 .album-sleeves {
   list-style: none; margin: 0; padding: 0; display: grid;
@@ -138,10 +131,6 @@
 .album-stamp-mark.is-growing { color: var(--al-blue); }
 .album-stamp-mark.is-harvested { color: var(--al-red); }
 .album-card-name { margin: 6px 0 2px; font-family: var(--font-body); font-weight: 400; font-size: 1.25rem; }
-.album-name-btn {
-  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
-  text-decoration: underline dotted 2px; text-underline-offset: 4px;
-}
 .album-ct { font-weight: 600; line-height: 1.3; font-size: 0.95rem; margin: 0; }
 .album-stats {
   display: grid; grid-template-columns: 1fr auto; gap: 0 8px; font-size: 0.85rem; margin: 6px 0 0;
@@ -158,8 +147,7 @@
 
 /* Shared sections below the dashboard: each reads as a cream album page. */
 .look-album .result-shell-section { background: transparent; padding-top: 28px; }
-.look-album .result-content-section,
-.look-album .planting-guide {
+.look-album .result-content-section {
   background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 14px;
   box-shadow: 0 8px 0 var(--al-green-dark); color: var(--al-ink); font-family: var(--font-body);
   padding: 24px 28px; margin: 0 0 32px;
@@ -170,16 +158,13 @@
 .look-album .result-content-section span,
 .look-album .result-content-section label { color: inherit; }
 .look-album .result-content-section h2,
-.look-album .result-content-section h3,
-.look-album .planting-guide h2,
-.look-album .planting-guide h3 {
-  font-family: var(--font-body); font-weight: 400; color: var(--al-green); letter-spacing: 0.01em;
+.look-album .result-content-section h3 {
+  font-family: var(--font-body); font-weight: 400; color: var(--sm-title); letter-spacing: 0.01em;
 }
 .look-album .result-content-section h2 { font-size: 1.7rem; margin: 0 0 8px; }
 .look-album .result-content-section h3 { font-size: 1.2rem; }
 .look-album .result-section-heading { border-bottom: 3px dotted #2b211866; padding-bottom: 8px; margin-bottom: 14px; }
 .look-album .result-section-heading p,
-.look-album .seed-disclaimer,
 .look-album .shopping-subtle,
 .look-album .shopping-assumptions { color: #5d5142; }
 .look-album .section-kicker { color: var(--al-red); font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
@@ -192,7 +177,6 @@
 }
 
 /* Cards inside pages: white sleeves with ink borders */
-.look-album .guide-card,
 .look-album .tip-group,
 .look-album .neighbor-area,
 .look-album .container-setup-card,
@@ -203,11 +187,7 @@
 }
 .look-album .tip-group { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--al-gold), 3px 3px 0 var(--al-rule); }
 .look-album .rotation-area { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--al-green-light, #4f7a5e), 3px 3px 0 var(--al-rule); }
-.look-album .guide-timing-heading { font-size: 1.25rem; }
-.look-album .guide-timing { color: var(--al-blue); font-weight: 600; }
-.look-album .guide-note { background: var(--al-page); border-left: 4px solid var(--al-gold); padding: 6px 10px; color: var(--al-ink); }
 .look-album .tip-item { color: var(--al-ink); border-bottom: 1px dashed var(--al-rule); }
-.look-album .tip-item svg { color: var(--al-green); }
 
 /* Neighbor check */
 .look-album .neighbor-conflict { color: var(--al-red); }
@@ -265,36 +245,9 @@
   background: var(--al-page); border: 3px solid var(--al-green-dark); border-radius: 12px; padding: 14px 16px; margin-top: 16px;
 }
 .look-album .garden-sketch-editor-heading h3,
-.look-album .garden-sketch-editor-heading strong { font-family: var(--font-body); font-weight: 400; color: var(--al-green); }
+.look-album .garden-sketch-editor-heading strong { font-family: var(--font-body); font-weight: 400; color: var(--sm-title); }
 .look-album .garden-sketch-editor-heading p,
 .look-album .garden-sketch-editor-heading span { color: #5d5142; }
-
-
-
-
-.look-album.look-album .quantity-stepper {
-  border: 2px solid var(--al-ink); border-radius: 6px; background: #fff; box-shadow: 2px 2px 0 var(--al-ink);
-}
-.look-album.look-album .quantity-stepper button {
-  background: var(--al-page); color: var(--al-ink); font-family: var(--font-body); font-weight: 700;
-}
-.look-album.look-album .quantity-stepper button:hover { background: var(--al-gold); }
-.look-album.look-album .quantity-stepper button:disabled { color: #8a7d6a; background: #eee6cf; cursor: not-allowed; }
-.look-album.look-album .quantity-stepper output {
-  color: var(--al-ink); font-family: var(--font-body); font-variant-ligatures: none; font-size: 0.95rem;
-}
-.look-album .sketch-editor-field label,
-.look-album .sketch-editor-field > span { color: var(--al-ink); font-weight: 600; }
-.look-album.look-album .garden-sketch-meta {
-  color: var(--al-ink); font-family: var(--font-body); font-variant-ligatures: none;
-  background: var(--al-page); border: 2px dashed var(--al-muted, #5d5142); border-radius: 6px; padding: 6px 10px;
-}
-.look-album .garden-sketch-view-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
-.look-album .sketch-toggle {
-  font-family: var(--font-body); font-weight: 600; color: var(--al-ink); background: #fff;
-  border: 2px solid var(--al-ink); border-radius: 20px; padding: 4px 14px; box-shadow: 2px 2px 0 var(--al-ink);
-}
-.look-album .sketch-toggle[aria-pressed="true"] { background: var(--al-green); color: #fff; }
 
 /* Chat panel: a notebook page */
 .look-album .garden-chat-log {
@@ -316,8 +269,7 @@
 }
 .look-album .garden-chat-suggestions button:hover,
 .look-album .garden-chat-examples button:hover { background: var(--al-gold); }
-.look-album .garden-chat-form input,
-.look-album .garden-chat-form textarea {
+.look-album .garden-chat-form input {
   background: #fff; color: var(--al-ink); border: 2px solid var(--al-ink); border-radius: 8px; font-family: var(--font-body);
 }
 .look-album .garden-chat-form label { color: var(--al-ink); }
@@ -339,10 +291,7 @@
 }
 @media print {
   .look-album, .look-album .result-shell-section { background: #fff !important; color: #000; }
-  .album-binder, .album-box,
-  .look-album .result-content-section, .look-album .planting-guide,
-  .look-album .guide-card, .look-album .tip-group, .look-album .neighbor-area,
-  .look-album .rotation-area, .look-album .album-card {
+  .album-binder, .album-box, .look-album .result-content-section, .look-album .tip-group, .look-album .neighbor-area, .look-album .rotation-area, .look-album .album-card {
     box-shadow: none !important; background: #fff !important; color: #000; border-color: #000;
   }
   .look-album h2, .look-album h3, .look-album .album-headline { color: #000 !important; }
@@ -359,14 +308,7 @@
 
 /* Phones: bed editor controls stack into one column so nothing runs off the page. */
 @media (max-width: 560px) {
-  
-  
-  
-  
-  
-  .look-album.look-album .garden-sketch-editor-fields { grid-template-columns: minmax(0, 1fr); }
   .look-album.look-album .sketch-add-btn { width: 100%; }
-  .look-album.look-album .garden-sketch-meta { flex-wrap: wrap; }
 }
 
 
@@ -376,7 +318,7 @@
 .look-album .album-page-title,
 .look-album .album-section-title,
 .look-album .notes-tabs-title {
-  font-family: var(--font-display); font-weight: 400; color: var(--al-green); margin: 0 0 12px; font-size: 1.5rem;
+  font-family: var(--font-display); font-weight: 400; color: var(--sm-title); margin: 0 0 12px; font-size: 1.5rem;
 }
 .look-album .album-section-title,
 .look-album .notes-tabs-title { color: var(--al-page); }
@@ -402,7 +344,7 @@
 
 .look-album .album-guide { margin: 8px 0 4px; border-top: 2px dotted #2b211866; padding-top: 6px; }
 .look-album .album-guide summary {
-  cursor: pointer; font-weight: 700; color: var(--al-green); list-style: none; display: flex; align-items: center; gap: 6px;
+  cursor: pointer; font-weight: 700; color: var(--sm-title); list-style: none; display: flex; align-items: center; gap: 6px;
 }
 .look-album .album-guide summary::-webkit-details-marker { display: none; }
 .look-album .album-guide summary::before { content: "▸"; transition: transform 0.15s ease; }
@@ -551,7 +493,7 @@
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px;
   padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid #2b21181f;
 }
-.album-box-head h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--al-green); }
+.album-box-head h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--sm-title); }
 .album-box-meta { font-size: 0.8rem; color: var(--al-muted); }
 .album-box-empty { margin: 0; color: var(--al-muted); }
 
@@ -599,7 +541,7 @@
 }
 .album-quests-more {
   justify-self: start; padding: 0; border: 0; background: none; cursor: pointer;
-  font: inherit; font-weight: 700; color: var(--al-green); text-decoration: underline; text-underline-offset: 3px;
+  font: inherit; font-weight: 700; color: var(--sm-title); text-decoration: underline; text-underline-offset: 3px;
 }
 
 /* Harvest shelf: the finished set standing on a ledge. */
@@ -614,7 +556,7 @@
 .album-totals-row li { display: grid; justify-items: center; align-content: end; width: 92px; padding-bottom: 6px; text-align: center; }
 .album-totals-count { font-size: 0.85rem; }
 .album-totals-name { font-size: 0.78rem; color: var(--al-muted); }
-.album-totals-row li.stamped .album-totals-name { color: var(--al-green); font-weight: 700; }
+.album-totals-row li.stamped .album-totals-name { color: var(--sm-title); font-weight: 700; }
 
 @media (max-width: 900px) {
   .album-hero { grid-template-columns: minmax(0, 1fr); }

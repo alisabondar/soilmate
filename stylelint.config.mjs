@@ -24,9 +24,13 @@ const config = {
       },
     },
     {
-      // Pixel art and drawings keep their own colors.
+      // Pixel art and drawings keep their own colors, but not their own type sizes, corners or stacking.
       files: ["**/*.art.css"],
-      rules: { "color-no-hex": null, "function-disallowed-list": null },
+      rules: {
+        "color-no-hex": null,
+        "function-disallowed-list": null,
+        "scale-unlimited/declaration-strict-value": [["font-size", "border-radius", "z-index"], { ignoreValues: ["inherit", "0", "50%"] }],
+      },
     },
   ],
 };
