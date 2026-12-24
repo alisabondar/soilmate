@@ -1,8 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { Checkbox, Select } from "radix-ui";
-import type { ReactNode } from "react";
+import { Select } from "radix-ui";
 
 export interface SelectOption {
   value: string;
@@ -19,15 +18,6 @@ interface SelectControlProps {
   options: readonly SelectOption[];
   ariaInvalid?: boolean;
   ariaLabel?: string;
-}
-
-interface CheckboxControlProps {
-  id: string;
-  checked: boolean;
-  onCheckedChange: (checked: boolean) => void;
-  label: ReactNode;
-  children?: ReactNode;
-  className?: string;
 }
 
 export function SelectControl({
@@ -78,33 +68,5 @@ export function SelectControl({
         </Select.Content>
       </Select.Portal>
     </Select.Root>
-  );
-}
-
-export function CheckboxControl({
-  id,
-  checked,
-  onCheckedChange,
-  label,
-  children,
-  className = "",
-}: CheckboxControlProps) {
-  return (
-    <div className={`ui-checkbox-row ${className}`.trim()}>
-      <Checkbox.Root
-        id={id}
-        className="ui-checkbox-root"
-        checked={checked}
-        onCheckedChange={(nextChecked) => onCheckedChange(nextChecked === true)}
-      >
-        <Checkbox.Indicator className="ui-checkbox-indicator">
-          <Check size={15} strokeWidth={3} aria-hidden="true" />
-        </Checkbox.Indicator>
-      </Checkbox.Root>
-      <label htmlFor={id} className="ui-checkbox-label">
-        {label}
-      </label>
-      {children}
-    </div>
   );
 }

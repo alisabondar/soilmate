@@ -1,0 +1,50 @@
+@layer base, legacy, ui, app;
+
+/* The planner's drawings: lined paper in a ring binder, and the plants' windows. */
+@layer app {
+  .planner-paper {
+    background-image: repeating-linear-gradient(transparent 0 31px, #e6d9b5 31px 32px);
+  }
+
+  .planner-rings {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 10px;
+    width: 24px;
+    border-right: 2px dashed var(--sm-rule);
+    background: repeating-linear-gradient(transparent 0 36px, #8a8f86 36px 50px, transparent 50px 96px);
+    pointer-events: none;
+  }
+
+  .plant-card-art,
+  .planner-opening-art {
+    display: grid;
+    place-items: end center;
+    overflow: hidden;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-s);
+    background: linear-gradient(#cfe3d0 0 70%, #8b6a45 70%);
+  }
+
+  .plant-card-art {
+    height: 96px;
+    margin: 4px 4px 6px;
+  }
+
+  .planner-opening-art {
+    height: 120px;
+    border-width: var(--sm-border-thick);
+  }
+
+  @media (max-width: 760px) {
+    .planner-rings {
+      left: 4px;
+      width: 18px;
+    }
+
+    .plant-card-art {
+      height: 80px;
+    }
+  }
+}

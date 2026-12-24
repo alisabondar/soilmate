@@ -29,8 +29,6 @@
 .home-sample,
 .home-page-sheet,
 .home-cta,
-.planner-album .panel.pa-page,
-.planner-album .planner-loading-card,
 .result-state-card,
 .album-binder,
 .album-box,
@@ -45,7 +43,6 @@
 }
 
 /* ...and what's dark inside them, or sticks out over the cloth, switches it back to gold. */
-.planner-album .planner-progress,
 .zone-bed-box,
 .album-amounts button.is-on {
   --sm-focus-ring: var(--sm-focus-on-cloth);
@@ -89,13 +86,8 @@
 }
 
 /* ---------- Form controls: written on album paper ---------- */
-.planner-page .field {
-  color: var(--al-ink);
-  font-weight: 600;
-}
 
 .planner-page input,
-.planner-page select,
 .planner-page textarea,
 .ui-select-trigger {
   background: #fffdf5;
@@ -106,7 +98,6 @@
 }
 
 .planner-page input:focus,
-.planner-page select:focus,
 .planner-page textarea:focus {
   border-color: var(--al-ink);
   /* The gap keeps the ring from reading as a thicker border. */
@@ -132,22 +123,6 @@
 
 .ui-select-item[data-state="checked"] {
   color: var(--sm-title);
-}
-
-.ui-checkbox-root {
-  border: 2px solid var(--al-ink);
-  border-radius: 4px;
-  background: #fffdf5;
-}
-
-.ui-checkbox-root[data-state="checked"] {
-  background: var(--al-green);
-  border-color: var(--al-ink);
-}
-
-.planner-page .error {
-  color: var(--al-red);
-  font-weight: 600;
 }
 
 /* Phones: keep the top bar to one row (logo + main action); page links stay in the content. */

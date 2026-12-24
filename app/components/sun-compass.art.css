@@ -1,0 +1,34 @@
+@layer base, legacy, ui, app;
+
+/* The plot, with a strip of sun along each chosen side. A corner lights both of its sides. */
+@layer app {
+  .sun-compass-plot {
+    --north: 0;
+    --east: 0;
+    --south: 0;
+    --west: 0;
+    grid-area: plot;
+    display: grid;
+    place-items: center;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-s);
+    background: #7a4a2a;
+    box-shadow:
+      inset 0 var(--north) 0 var(--sm-highlight),
+      inset 0 var(--south) 0 var(--sm-highlight),
+      inset var(--east) 0 0 var(--sm-highlight),
+      inset var(--west) 0 0 var(--sm-highlight);
+  }
+
+  .sun-compass-plot[class*="lit-north"] { --north: 12px; }
+  .sun-compass-plot[class*="lit-south"] { --south: -12px; }
+  .sun-compass-plot[class$="east"] { --east: -12px; }
+  .sun-compass-plot[class$="west"] { --west: 12px; }
+  .sun-compass-plot.shaded { background: #443026; }
+
+  .sun-compass-plot-label {
+    padding: 1px 6px;
+    background: var(--sm-ink);
+    color: var(--sm-paper);
+  }
+}

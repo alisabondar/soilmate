@@ -1,0 +1,451 @@
+@layer base, legacy, ui, app;
+
+@layer app {
+  .planner-main {
+    width: min(860px, 92%);
+    margin-inline: auto;
+    padding: 58px 0 36px;
+  }
+
+  /* A page of the album, with the steps as tabs along its top edge. */
+  .planner-page-sheet {
+    --sm-focus-ring: var(--sm-focus-on-paper);
+    position: relative;
+    padding: 32px 32px 28px 58px;
+    border: 4px solid var(--sm-ink);
+    border-radius: var(--sm-radius-m) var(--sm-radius-xl) var(--sm-radius-xl) var(--sm-radius-m);
+    background-color: var(--sm-page);
+    box-shadow: var(--sm-shadow-page);
+  }
+
+  .planner-title {
+    color: var(--sm-title);
+    font-size: var(--sm-text-9);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  /* Steps */
+  .planner-progress {
+    --sm-focus-ring: var(--sm-focus-on-cloth);
+    margin-bottom: 22px;
+  }
+
+  .planner-progress-count {
+    color: var(--sm-action);
+    font-size: var(--sm-text-4);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .planner-tabs {
+    position: absolute;
+    top: -41px;
+    right: 16px;
+    left: 51px;
+    display: flex;
+    gap: var(--sm-space-2);
+    list-style: none;
+  }
+
+  .planner-tabs > li {
+    min-width: 0;
+  }
+
+  .planner-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sm-space-2);
+    max-width: 100%;
+    height: 42px;
+    margin-top: 6px;
+    padding: 0 14px;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-bottom: 0;
+    border-radius: var(--sm-radius-l) var(--sm-radius-l) 0 0;
+    background: var(--sm-highlight);
+    color: var(--sm-ink);
+    font: inherit;
+    font-size: var(--sm-text-3);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .planner-tab:hover {
+    background: var(--sm-highlight-hover);
+  }
+
+  .planner-tab-number {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-s);
+    background: var(--sm-paper);
+  }
+
+  .planner-tab[aria-current] {
+    position: relative;
+    z-index: var(--sm-z-raised);
+    height: 48px;
+    margin-top: 0;
+    padding-bottom: 4px;
+    background: var(--sm-page);
+    color: var(--sm-title);
+  }
+
+  .planner-tab[aria-current] .planner-tab-number {
+    border-color: var(--sm-frame);
+    background: var(--sm-cloth);
+    color: var(--sm-on-action);
+  }
+
+  /* Not reached yet: faded into the cloth. */
+  .planner-tab:disabled {
+    background: color-mix(in srgb, var(--sm-cloth) 40%, var(--sm-paper));
+    cursor: not-allowed;
+  }
+
+  .planner-tab:disabled .planner-tab-number {
+    background: color-mix(in srgb, var(--sm-cloth) 25%, var(--sm-paper));
+  }
+
+  /* Fields */
+  .planner-step {
+    display: grid;
+    gap: 20px;
+  }
+
+  .planner-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  .planner-wide-field {
+    grid-column: 1 / -1;
+  }
+
+  /* The question a whole step asks, in place of the usual small label. */
+  .planner-group > fieldset > legend {
+    color: var(--sm-title);
+    font-size: var(--sm-text-7);
+  }
+
+  .experience-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .experience-option {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 11px 14px;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-field);
+    box-shadow: var(--sm-shadow-rest);
+    cursor: pointer;
+  }
+
+  .experience-option.is-checked {
+    background: var(--sm-selected);
+    /* stylelint-disable-next-line scale-unlimited/declaration-strict-value -- two of the shadows at once */
+    box-shadow: var(--sm-shadow-selected), var(--sm-shadow-rest);
+  }
+
+  .experience-option:has(:focus-visible) {
+    outline: 3px solid var(--sm-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .experience-option-name {
+    color: var(--sm-title);
+  }
+
+  .experience-option-detail {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  /* Beds */
+  .planner-beds {
+    display: grid;
+    gap: var(--sm-space-5);
+  }
+
+  .planner-bed {
+    --card-rim: var(--sm-accent-green);
+    padding: var(--sm-space-5) 18px;
+  }
+
+  .planner-bed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sm-space-5);
+    margin-bottom: var(--sm-space-4);
+  }
+
+  .planner-bed-head > h2 {
+    color: var(--sm-title);
+    font-size: var(--sm-text-5);
+    font-weight: 400;
+  }
+
+  .planner-bed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--sm-space-3);
+  }
+
+  .planner-bed-fields {
+    display: grid;
+    grid-template-columns: 0.8fr 0.8fr 1.4fr;
+    gap: var(--sm-space-4);
+    align-items: start;
+  }
+
+  /* An empty place in the album: add a bed, or take every kind of plant. */
+  .planner-empty-sleeve {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sm-space-3);
+    min-height: 70px;
+    padding: 11px 14px;
+    border: var(--sm-border-thick) dashed var(--sm-accent-green);
+    border-radius: var(--sm-radius-l);
+    background: none;
+    color: var(--sm-title);
+    font: inherit;
+    text-align: center;
+  }
+
+  .planner-add-bed {
+    width: 100%;
+    margin-top: var(--sm-space-4);
+    cursor: pointer;
+  }
+
+  .planner-add-bed:hover {
+    border-color: var(--sm-title);
+    background: color-mix(in srgb, var(--sm-field) 50%, transparent);
+  }
+
+  /* Plants */
+  .plant-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .plant-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--sm-space-3);
+    cursor: pointer;
+    transition: transform var(--sm-fast) ease;
+  }
+
+  .plant-card.is-checked {
+    --card-rim: var(--sm-title);
+  }
+
+  /* Only for the keyboard, so a clicked card doesn't stay outlined. */
+  .plant-card:has(:focus-visible) {
+    outline: 3px solid var(--sm-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .plant-card-check {
+    padding: 4px 4px 2px;
+  }
+
+  .plant-card-stamp {
+    position: absolute;
+    top: 14px;
+    right: 8px;
+    padding: 2px 6px;
+    border: 3px double var(--sm-action);
+    background: color-mix(in srgb, var(--sm-paper) 90%, transparent);
+    color: var(--sm-action);
+    font-size: var(--sm-text-3);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(-12deg) scale(0.6);
+    transition: opacity var(--sm-fast) ease, transform var(--sm-fast) ease;
+  }
+
+  .is-checked > .plant-card-stamp {
+    opacity: 1;
+    transform: rotate(-12deg);
+  }
+
+  .plant-card-help {
+    position: relative;
+    display: inline-flex;
+    margin-left: auto;
+    color: var(--sm-title);
+  }
+
+  .plant-card-tooltip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 7px);
+    width: 180px;
+    padding: 9px 10px;
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-ink);
+    color: var(--sm-paper);
+    font-size: var(--sm-text-2);
+    line-height: 1.45;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity var(--sm-slow) ease, transform var(--sm-slow) ease;
+  }
+
+  .plant-card-help:hover > .plant-card-tooltip {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plant-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .planner-actions {
+    display: flex;
+    gap: var(--sm-space-4);
+    margin-top: var(--sm-space-5);
+    padding-top: var(--sm-space-5);
+    border-top: 2px dashed var(--sm-rule);
+  }
+
+  .planner-back {
+    min-width: 112px;
+  }
+
+  .planner-next {
+    flex: 1;
+  }
+
+  /* Shown for a moment while saved answers load. */
+  .planner-opening {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 81px);
+    padding: 48px var(--sm-space-6);
+  }
+
+  .planner-opening-card {
+    display: grid;
+    gap: var(--sm-space-4);
+    width: min(260px, 100%);
+    padding: 26px 22px 19px;
+    border: 4px solid var(--sm-ink);
+    border-radius: var(--sm-radius-m) var(--sm-radius-xl) var(--sm-radius-xl) var(--sm-radius-m);
+    background: var(--sm-page);
+    box-shadow: var(--sm-shadow-page);
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .planner-main {
+      padding-top: 52px;
+    }
+
+    .planner-page-sheet {
+      padding: 22px 12px 21px 38px;
+    }
+
+    .planner-title {
+      font-size: var(--sm-text-8);
+    }
+
+    .planner-tabs {
+      right: 6px;
+      left: 32px;
+      gap: 3px;
+    }
+
+    .planner-tab {
+      gap: 0;
+      padding-inline: var(--sm-space-3);
+      font-size: var(--sm-text-2);
+    }
+
+    .planner-tabs > .is-current {
+      flex: 1;
+    }
+
+    .planner-tab[aria-current] {
+      gap: var(--sm-space-1);
+      width: 100%;
+    }
+
+    /* The other steps show just their number. Screen readers still get the name. */
+    .planner-tab:not([aria-current]) > .planner-tab-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .planner-fields,
+    .experience-options {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .planner-bed-fields {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .planner-bed-fields > :last-child {
+      grid-column: 1 / -1;
+    }
+
+    /* Two in a row, or one where two would split the plants' names. */
+    .plant-cards {
+      grid-template-columns: repeat(auto-fill, minmax(max(136px, 34%), 1fr));
+      gap: var(--sm-space-3);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .plant-card {
+      padding: 7px;
+    }
+
+    .plant-card-check {
+      gap: 3px;
+      padding-inline: 2px 0;
+      font-size: var(--sm-text-3);
+    }
+
+    /* The tooltip opens leftward from the icon, so it can't be wider than the card before it. */
+    .plant-card-tooltip {
+      width: min(150px, 42vw);
+    }
+
+    .planner-actions > .planner-back,
+    .planner-actions > .planner-next {
+      min-width: 0;
+      padding-inline: 14px;
+      font-size: var(--sm-text-4);
+    }
+  }
+}

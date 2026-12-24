@@ -17,7 +17,7 @@ export async function openPlannerStep(page: Page, step: 1 | 2 | 3, experience = 
 
   await page.getByLabel("ZIP Code *").fill("80205");
   await choose(page, "Garden Type *", "Raised beds");
-  await page.locator(".experience-option", { hasText: experience }).click();
+  await page.locator("label", { hasText: experience }).click();
   await page.getByRole("button", { name: "Next: Your space" }).click();
   await expect(page.getByText("Step 2 of 3")).toBeVisible();
   if (step === 2) return;

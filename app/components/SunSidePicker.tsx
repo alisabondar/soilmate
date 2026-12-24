@@ -2,35 +2,29 @@
 
 import { Sun } from "lucide-react";
 import { COMPASS_SIDES, SHADED, sidesOf, sunSideLabel, toggleSunSide } from "../../lib/sun-side";
+import "./sun-compass.css";
+import "./sun-compass.art.css";
 
 interface SunSidePickerProps {
-  id: string;
   value: string;
   onChange: (value: string) => void;
-  ariaInvalid?: boolean;
-  labelledBy?: string;
+  invalid?: boolean;
 }
 
 const SIDE_LABELS = { north: "North", east: "East", south: "South", west: "West" } as const;
 
 /**
  * Compass picker for the plot's sunniest side. Pick one side, or two adjacent sides for a
- * corner (South + West = Southwest); "Whole plot is shaded" is exclusive.
+ * corner (South + West = Southwest); "Whole plot is shaded" is exclusive. Goes in a FieldGroup, which names it.
  */
-export default function SunSidePicker({ id, value, onChange, ariaInvalid = false, labelledBy }: SunSidePickerProps) {
+export default function SunSidePicker({ value, onChange, invalid = false }: SunSidePickerProps) {
   const selected = sidesOf(value);
   const shaded = value === SHADED;
   const plotClass = shaded ? "shaded" : value ? `lit-${value}` : "";
 
   return (
-    <div className="sun-side-picker">
-      <div
-        id={id}
-        role="group"
-        aria-labelledby={labelledBy}
-        data-invalid={ariaInvalid || undefined}
-        className="sun-compass"
-      >
+    <div>
+      <div className={invalid ? "sun-compass is-invalid" : "sun-compass"}>
         {COMPASS_SIDES.map((side) => {
           const pressed = selected.includes(side);
           return (
@@ -47,7 +41,6 @@ export default function SunSidePicker({ id, value, onChange, ariaInvalid = false
           );
         })}
         <div className={`sun-compass-plot ${plotClass}`} aria-hidden="true">
-          <span className="sun-compass-soil" />
           <span className="sun-compass-plot-label">Plot</span>
         </div>
         <button
@@ -59,7 +52,7 @@ export default function SunSidePicker({ id, value, onChange, ariaInvalid = false
           Whole plot is shaded
         </button>
       </div>
-      <p className="sun-compass-result px" aria-live="polite">
+      <p className="sun-compass-result" aria-live="polite">
         {value ? `Most sun: ${sunSideLabel(value)}` : "No side picked yet"}
       </p>
       <p className="sun-compass-hint">

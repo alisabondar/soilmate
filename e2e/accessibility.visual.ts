@@ -10,8 +10,6 @@ const SIZES = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
  */
 const KNOWN: Record<string, string[]> = {
   "home-desktop": ["aria-prohibited-attr", "color-contrast"],
-  "planner-2-desktop": ["heading-order"],
-  "planner-two-beds-desktop": ["heading-order"],
   "loading-desktop": ["color-contrast"],
   "results-desktop": ["color-contrast", "nested-interactive"],
   "results-layout-desktop": ["label-content-name-mismatch"],
@@ -23,8 +21,6 @@ const KNOWN: Record<string, string[]> = {
   "albums-empty-desktop": ["page-has-heading-one"],
   "albums-removed-desktop": ["page-has-heading-one"],
   "home-phone": ["aria-prohibited-attr"],
-  "planner-2-phone": ["heading-order"],
-  "planner-two-beds-phone": ["heading-order"],
   "loading-phone": ["color-contrast"],
   "results-phone": ["nested-interactive"],
   "results-layout-phone": ["label-content-name-mismatch"],

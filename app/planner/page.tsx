@@ -1,5 +1,6 @@
 "use client";
 
+import { Button, Checkbox, Field, FieldGroup, Input, Select, Textarea } from "@soilmate/ui";
 import { Copy, Info, Plus, Sparkles, Trash2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -11,17 +12,15 @@ import SunSidePicker from "../components/SunSidePicker";
 import PixelSprite from "../components/PixelSprite";
 import { RosieSays } from "../components/RosieSays";
 import { EXPERIENCE_OPTIONS } from "../../lib/experience";
-import "./planner-album.css";
+import "../components/card-frame.css";
+import "./planner.css";
+import "./planner.art.css";
 import {
   firstInvalidStep,
   PLANNER_STEPS,
   validate,
   validateStep,
 } from "../../lib/planner-validation";
-import {
-  CheckboxControl,
-  SelectControl,
-} from "../components/FormControls";
 import {
   GARDEN_TYPE_OPTIONS,
   SUN_EXPOSURE_OPTIONS,
@@ -187,14 +186,14 @@ function formFromDraft(value: unknown): PlannerFormValues | null {
 
 function PlannerRestoreLoading() {
   return (
-    <div className="planner-page planner-album planner-loading-page" aria-busy="true">
+    <div className="planner" aria-busy="true">
       <SiteTopBar badge={false} />
-      <main className="planner-loading-main" aria-label="Loading saved planner inputs">
-        <div className="planner-loading-card planner-restore-loading-card pa-loading-card">
-          <div className="pa-loading-sprite" aria-hidden="true">
+      <main className="planner-opening" aria-label="Loading saved planner inputs">
+        <div className="planner-opening-card">
+          <div className="planner-opening-art" aria-hidden="true">
             <PixelSprite plantName="Lettuce" scale={4} motion="grow" />
           </div>
-          <p className="px pa-loading-text">Opening your album...</p>
+          <p>Opening your album...</p>
         </div>
       </main>
     </div>
@@ -411,351 +410,280 @@ function PlannerForm() {
   );
   const repeatableType = isRepeatableGardenType(formValues.gardenType);
   const areaCopy = getAreaCopy(formValues.gardenType);
+  const hasErrors = Object.keys(errors).length > 0;
 
   if (!restoreComplete) {
     return <PlannerRestoreLoading />;
   }
 
   return (
-    <div className="planner-page planner-album">
+    <div className="planner">
       <SiteTopBar links={<NavAlbumsLink />} />
 
-      <main id="top">
-        <section className="section planner-section" id="planner">
-          <div className="container planner-grid">
-            <div className="panel form-panel pa-page">
-              <span className="pa-rings" aria-hidden="true" />
-              <div className="panel-title-wrap">
-                <h1 className="pa-title">Garden Planner</h1>
-                <RosieSays mood={Object.keys(errors).length > 0 ? "oops" : "curious"} live>
-                  {Object.keys(errors).length > 0 ? "Hmm, a few answers need a look." : ROSIE_STEP_LINES[step]}
-                </RosieSays>
-              </div>
+      <main id="top" className="planner-main">
+        <section className="planner-page-sheet planner-paper" id="planner">
+          <span className="planner-rings" aria-hidden="true" />
+          <h1 className="planner-title">Garden Planner</h1>
+          <RosieSays mood={hasErrors ? "oops" : "curious"} live>
+            {hasErrors ? "Hmm, a few answers need a look." : ROSIE_STEP_LINES[step]}
+          </RosieSays>
 
-              <form onSubmit={handleSubmit} noValidate>
-                <div className="planner-progress" role="navigation" aria-label="Planner steps">
-                  <p className="planner-progress-count px">
-                    Step {step + 1} of {PLANNER_STEPS.length}
-                  </p>
-                  <ol>
-                    {PLANNER_STEPS.map((item, index) => (
-                      <li key={item.key} className={index === step ? "current" : index <= maxStep ? "reachable" : ""}>
-                        <button
-                          type="button"
-                          onClick={() => goToStep(index)}
-                          disabled={index > maxStep}
-                          aria-current={index === step ? "step" : undefined}
-                        >
-                          <span className="px" aria-hidden="true">{index + 1}</span>
-                          <span className="planner-step-label">{item.title}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ol>
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="planner-progress" role="navigation" aria-label="Planner steps">
+              <p className="planner-progress-count px">
+                Step {step + 1} of {PLANNER_STEPS.length}
+              </p>
+              <ol className="planner-tabs">
+                {PLANNER_STEPS.map((item, index) => (
+                  <li key={item.key} className={index === step ? "is-current" : undefined}>
+                    <button
+                      type="button"
+                      className="planner-tab"
+                      onClick={() => goToStep(index)}
+                      disabled={index > maxStep}
+                      aria-current={index === step ? "step" : undefined}
+                    >
+                      <span className="planner-tab-number" aria-hidden="true">{index + 1}</span>
+                      <span className="planner-tab-label">{item.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {step === 0 ? (
+              <div className="planner-step">
+                <div className="planner-fields">
+                  <Field id="zip-code" label="ZIP Code" required error={errors.zipCode}>
+                    <Input
+                      type="text"
+                      inputMode="numeric"
+                      placeholder="e.g. 80205"
+                      value={formValues.zipCode}
+                      onChange={(event) => updateField("zipCode", event.target.value)}
+                    />
+                  </Field>
+                  <Field id="garden-type" label="Garden Type" required error={errors.gardenType}>
+                    <Select
+                      value={formValues.gardenType}
+                      onValueChange={(value) => updateField("gardenType", value)}
+                      placeholder="Choose a garden type"
+                      options={GARDEN_TYPE_OPTIONS}
+                    />
+                  </Field>
                 </div>
 
-                {step === 0 ? (
-                  <div className="planner-step">
-                    <div className="input-grid">
-                      <label className="field" htmlFor="zip-code">
-                        ZIP Code *
+                <FieldGroup label="Experience">
+                  <div className="experience-options">
+                    {EXPERIENCE_OPTIONS.map((option) => (
+                      <label
+                        key={option.value}
+                        className={`experience-option${formValues.experience === option.value ? " is-checked" : ""}`}
+                      >
                         <input
-                          id="zip-code"
-                          type="text"
-                          inputMode="numeric"
-                          placeholder="e.g. 80205"
-                          value={formValues.zipCode}
-                          onChange={(event) => updateField("zipCode", event.target.value)}
-                          aria-invalid={Boolean(errors.zipCode)}
+                          type="radio"
+                          name="experience"
+                          className="visually-hidden"
+                          value={option.value}
+                          checked={formValues.experience === option.value}
+                          onChange={() => updateField("experience", option.value)}
                         />
-                        {errors.zipCode ? <span className="error">{errors.zipCode}</span> : null}
+                        <span className="experience-option-name">{option.label}</span>
+                        <span className="experience-option-detail">{option.detail}</span>
                       </label>
+                    ))}
+                  </div>
+                </FieldGroup>
+              </div>
+            ) : null}
 
-                      <div className="field">
-                        <label htmlFor="garden-type">Garden Type *</label>
-                        <SelectControl
-                          id="garden-type"
-                          value={formValues.gardenType}
-                          onValueChange={(value) => updateField("gardenType", value)}
-                          placeholder="Choose a garden type"
-                          options={GARDEN_TYPE_OPTIONS}
-                          ariaInvalid={Boolean(errors.gardenType)}
+            {step === 1 && formValues.gardenType === "in_ground" ? (
+              <div className="planner-step planner-group">
+                <FieldGroup label="In-ground plot">
+                  <div className="planner-fields">
+                    <Field label="Width (feet)" required error={errors["inGround.width"]}>
+                      <Input
+                        type="number"
+                        min="1"
+                        step="0.5"
+                        value={formValues.inGround.width}
+                        onChange={(event) => updateInGround("width", event.target.value)}
+                      />
+                    </Field>
+                    <Field label="Length (feet)" required error={errors["inGround.length"]}>
+                      <Input
+                        type="number"
+                        min="1"
+                        step="0.5"
+                        value={formValues.inGround.length}
+                        onChange={(event) => updateInGround("length", event.target.value)}
+                      />
+                    </Field>
+                    <div className="planner-wide-field">
+                      <FieldGroup label="Which side gets the most sun?" required error={errors["inGround.sunniestSide"]}>
+                        <SunSidePicker
+                          value={formValues.inGround.sunniestSide}
+                          onChange={(value) => updateInGround("sunniestSide", value)}
+                          invalid={Boolean(errors["inGround.sunniestSide"])}
                         />
-                        {errors.gardenType ? (
-                          <span className="error">{errors.gardenType}</span>
-                        ) : null}
-                      </div>
+                      </FieldGroup>
                     </div>
-
-                    <fieldset className="experience-fieldset">
-                      <legend>Experience</legend>
-                      <div className="experience-options">
-                        {EXPERIENCE_OPTIONS.map((option) => (
-                          <label
-                            key={option.value}
-                            className={`experience-option${formValues.experience === option.value ? " is-checked" : ""}`}
-                          >
-                            <input
-                              type="radio"
-                              name="experience"
-                              value={option.value}
-                              checked={formValues.experience === option.value}
-                              onChange={() => updateField("experience", option.value)}
-                            />
-                            <b>{option.label}</b>
-                            <span>{option.detail}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
+                    <Field label="Plot layout" required>
+                      <Select
+                        value={formValues.inGround.plotStyle}
+                        onValueChange={(value) => updateInGround("plotStyle", value)}
+                        options={PLOT_STYLE_OPTIONS}
+                      />
+                    </Field>
+                    {formValues.inGround.plotStyle === "sections" ? (
+                      <Field label="Number of sections" required error={errors["inGround.sectionCount"]}>
+                        <Input
+                          type="number"
+                          min="2"
+                          max="12"
+                          step="1"
+                          value={formValues.inGround.sectionCount}
+                          onChange={(event) => updateInGround("sectionCount", event.target.value)}
+                        />
+                      </Field>
+                    ) : null}
                   </div>
-                ) : null}
+                </FieldGroup>
+              </div>
+            ) : null}
 
-                {step === 1 ? (
-                  <div className="planner-step">
-                    {formValues.gardenType === "in_ground" ? (
-                      <fieldset className="conditional-fieldset">
-                        <legend>In-ground plot</legend>
-                        <div className="input-grid">
-                          <label className="field">
-                            Width (feet) *
-                            <input
-                              type="number"
-                              min="1"
-                              step="0.5"
-                              value={formValues.inGround.width}
-                              onChange={(event) => updateInGround("width", event.target.value)}
-                            />
-                            {errors["inGround.width"] ? (
-                              <span className="error">{errors["inGround.width"]}</span>
-                            ) : null}
-                          </label>
-                          <label className="field">
-                            Length (feet) *
-                            <input
-                              type="number"
-                              min="1"
-                              step="0.5"
-                              value={formValues.inGround.length}
-                              onChange={(event) => updateInGround("length", event.target.value)}
-                            />
-                            {errors["inGround.length"] ? (
-                              <span className="error">{errors["inGround.length"]}</span>
-                            ) : null}
-                          </label>
-                          <div className="field sun-side-field">
-                            <span id="sunniest-side-label">Which side gets the most sun? *</span>
-                            <SunSidePicker
-                              id="sunniest-side"
-                              labelledBy="sunniest-side-label"
-                              value={formValues.inGround.sunniestSide}
-                              onChange={(value) => updateInGround("sunniestSide", value)}
-                              ariaInvalid={Boolean(errors["inGround.sunniestSide"])}
-                            />
-                            {errors["inGround.sunniestSide"] ? (
-                              <span className="error">{errors["inGround.sunniestSide"]}</span>
-                            ) : null}
-                          </div>
-                          <div className="field">
-                            <label htmlFor="plot-style">Plot layout *</label>
-                            <SelectControl
-                              id="plot-style"
-                              value={formValues.inGround.plotStyle}
-                              onValueChange={(value) => updateInGround("plotStyle", value)}
-                              options={PLOT_STYLE_OPTIONS}
-                            />
-                          </div>
-                          {formValues.inGround.plotStyle === "sections" ? (
-                            <label className="field">
-                              Number of sections *
-                              <input
-                                type="number"
-                                min="2"
-                                max="12"
-                                step="1"
-                                value={formValues.inGround.sectionCount}
-                                onChange={(event) =>
-                                  updateInGround("sectionCount", event.target.value)
-                                }
-                              />
-                              {errors["inGround.sectionCount"] ? (
-                                <span className="error">{errors["inGround.sectionCount"]}</span>
+            {step === 1 && repeatableType ? (
+              <div className="planner-step planner-group">
+                <FieldGroup label={`${areaCopy.formLabel} details`}>
+                  <div className="planner-beds">
+                    {formValues.units.map((unit, index) => {
+                      const bedName = `${areaCopy.formLabel} ${index + 1}`;
+                      return (
+                        <article className="planner-bed card-frame" key={unit.id}>
+                          <div className="planner-bed-head">
+                            <h2>{bedName}</h2>
+                            <div className="planner-bed-actions">
+                              <Button variant="quiet" size="sm" onClick={() => duplicateUnit(unit.id)} aria-label={`Duplicate ${bedName.toLowerCase()}`}>
+                                <Copy size={16} aria-hidden="true" />
+                                Duplicate
+                              </Button>
+                              {formValues.units.length > 1 ? (
+                                <Button variant="quiet" tone="danger" size="sm" onClick={() => removeUnit(unit.id)} aria-label={`Remove ${bedName.toLowerCase()}`}>
+                                  <Trash2 size={16} aria-hidden="true" />
+                                  Remove
+                                </Button>
                               ) : null}
-                            </label>
-                          ) : null}
-                        </div>
-                      </fieldset>
-                    ) : null}
-
-                    {repeatableType ? (
-                      <fieldset className="conditional-fieldset">
-                        <legend>{areaCopy.formLabel} details</legend>
-                        <div className="garden-unit-list">
-                          {formValues.units.map((unit, index) => (
-                            <article className="garden-unit-card pa-sleeve" key={unit.id}>
-                              <div className="garden-unit-heading">
-                                <h3>{areaCopy.formLabel} {index + 1}</h3>
-                                <div className="garden-unit-actions">
-                                  <button
-                                    type="button"
-                                    className="icon-text-button"
-                                    onClick={() => duplicateUnit(unit.id)}
-                                    aria-label={`Duplicate ${areaCopy.formLabel.toLowerCase()} ${index + 1}`}
-                                  >
-                                    <Copy size={16} aria-hidden="true" />
-                                    Duplicate
-                                  </button>
-                                  {formValues.units.length > 1 ? (
-                                    <button
-                                      type="button"
-                                      className="icon-text-button danger-button"
-                                      onClick={() => removeUnit(unit.id)}
-                                    >
-                                      <Trash2 size={16} aria-hidden="true" />
-                                      Remove
-                                    </button>
-                                  ) : null}
-                                </div>
-                              </div>
-                              <div className="unit-input-grid">
-                                <label className="field">
-                                  Width (feet) *
-                                  <input
-                                    type="number"
-                                    min="0.5"
-                                    step="0.5"
-                                    value={unit.width}
-                                    onChange={(event) =>
-                                      updateUnit(unit.id, "width", event.target.value)
-                                    }
-                                  />
-                                  {errors[`unit.${unit.id}.width`] ? (
-                                    <span className="error">{errors[`unit.${unit.id}.width`]}</span>
-                                  ) : null}
-                                </label>
-                                <label className="field">
-                                  Length (feet) *
-                                  <input
-                                    type="number"
-                                    min="0.5"
-                                    step="0.5"
-                                    value={unit.length}
-                                    onChange={(event) =>
-                                      updateUnit(unit.id, "length", event.target.value)
-                                    }
-                                  />
-                                  {errors[`unit.${unit.id}.length`] ? (
-                                    <span className="error">{errors[`unit.${unit.id}.length`]}</span>
-                                  ) : null}
-                                </label>
-                                <div className="field">
-                                  <label htmlFor={`sun-${unit.id}`}>Sun exposure *</label>
-                                  <SelectControl
-                                    id={`sun-${unit.id}`}
-                                    value={unit.sunExposure}
-                                    onValueChange={(value) =>
-                                      updateUnit(unit.id, "sunExposure", value)
-                                    }
-                                    options={SUN_EXPOSURE_OPTIONS}
-                                    placeholder="Choose exposure"
-                                    ariaInvalid={Boolean(errors[`unit.${unit.id}.sunExposure`])}
-                                  />
-                                  {errors[`unit.${unit.id}.sunExposure`] ? (
-                                    <span className="error">
-                                      {errors[`unit.${unit.id}.sunExposure`]}
-                                    </span>
-                                  ) : null}
-                                </div>
-                              </div>
-                            </article>
-                          ))}
-                        </div>
-                        <button type="button" className="add-unit-button pa-empty-sleeve" onClick={addUnit}>
-                          <Plus size={17} aria-hidden="true" />
-                          Add another {areaCopy.singular}
-                        </button>
-                      </fieldset>
-                    ) : null}
+                            </div>
+                          </div>
+                          <div className="planner-bed-fields">
+                            <Field label="Width (feet)" required error={errors[`unit.${unit.id}.width`]}>
+                              <Input
+                                type="number"
+                                min="0.5"
+                                step="0.5"
+                                value={unit.width}
+                                onChange={(event) => updateUnit(unit.id, "width", event.target.value)}
+                              />
+                            </Field>
+                            <Field label="Length (feet)" required error={errors[`unit.${unit.id}.length`]}>
+                              <Input
+                                type="number"
+                                min="0.5"
+                                step="0.5"
+                                value={unit.length}
+                                onChange={(event) => updateUnit(unit.id, "length", event.target.value)}
+                              />
+                            </Field>
+                            <Field label="Sun exposure" required error={errors[`unit.${unit.id}.sunExposure`]}>
+                              <Select
+                                value={unit.sunExposure}
+                                onValueChange={(value) => updateUnit(unit.id, "sunExposure", value)}
+                                options={SUN_EXPOSURE_OPTIONS}
+                                placeholder="Choose exposure"
+                              />
+                            </Field>
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
-                ) : null}
+                  <button type="button" className="planner-empty-sleeve planner-add-bed" onClick={addUnit}>
+                    <Plus size={17} aria-hidden="true" />
+                    Add another {areaCopy.singular}
+                  </button>
+                </FieldGroup>
+              </div>
+            ) : null}
 
-                {step === 2 ? (
-                  <div className="planner-step">
-                    <fieldset className="plant-fieldset">
-                      <legend>What would you like to grow? *</legend>
-                      <div className="plant-options">
-                        {PLANT_OPTIONS.map((plant) => (
-                          <div
-                            key={plant.key}
-                            className={`pa-plant-card${formValues.plantTypes.includes(plant.key) ? " is-checked" : ""}`}
-                            // The whole card toggles; the checkbox row handles its own clicks.
-                            onClick={(event) => {
-                              if (!(event.target as Element).closest(".ui-checkbox-row")) togglePlant(plant.key);
-                            }}
-                          >
-                            <span className="pa-plant-art" aria-hidden="true">
-                              <PixelSprite plantName={plant.sprite} scale={3} motion="sway" />
-                            </span>
-                            <span className="pa-plant-stamp px" aria-hidden="true">In your album</span>
-                          <CheckboxControl
-                            id={`plant-${plant.key}`}
-                            checked={formValues.plantTypes.includes(plant.key)}
+            {step === 2 ? (
+              <div className="planner-step planner-group">
+                <FieldGroup label="What would you like to grow?" required error={errors.plantTypes}>
+                  <div className="plant-cards">
+                    {PLANT_OPTIONS.map((plant) => {
+                      const chosen = formValues.plantTypes.includes(plant.key);
+                      return (
+                        <div
+                          key={plant.key}
+                          className={`plant-card card-frame${chosen ? " is-checked" : ""}`}
+                          // The whole card toggles; the checkbox row handles its own clicks.
+                          onClick={(event) => {
+                            if (!(event.target as Element).closest(".plant-card-check")) togglePlant(plant.key);
+                          }}
+                        >
+                          <span className="plant-card-art" aria-hidden="true">
+                            <PixelSprite plantName={plant.sprite} scale={3} motion="sway" />
+                          </span>
+                          <span className="plant-card-stamp" aria-hidden="true">In your album</span>
+                          <Checkbox
+                            className="plant-card-check"
+                            checked={chosen}
                             onCheckedChange={() => togglePlant(plant.key)}
                             label={plant.label}
                           >
-                            <span className="tooltip-wrap">
+                            <span className="plant-card-help">
                               <Info size={15} aria-hidden="true" />
-                              <span className="tooltip-text">{plant.examples}</span>
+                              <span className="plant-card-tooltip">{plant.examples}</span>
                             </span>
-                          </CheckboxControl>
-                          </div>
-                        ))}
-                        <CheckboxControl
-                          id="plant-all"
-                          checked={allChecked}
-                          onCheckedChange={() => togglePlant(ALL_KEY)}
-                          label="All of the above"
-                          className="all-option"
-                        />
-                      </div>
-                      {errors.plantTypes ? (
-                        <span className="error">{errors.plantTypes}</span>
-                      ) : null}
-                    </fieldset>
-
-                    <label className="field preferences-field">
-                      Preferences (optional)
-                      <textarea
-                        rows={4}
-                        maxLength={PREFERENCES_MAX_LENGTH}
-                        placeholder="Tomatoes, pollinator-friendly, drought-tolerant, budget-friendly..."
-                        value={formValues.preferences}
-                        onChange={(event) => updateField("preferences", event.target.value)}
-                      />
-                    </label>
+                          </Checkbox>
+                        </div>
+                      );
+                    })}
+                    {/* The sixth card in the grid. */}
+                    <Checkbox
+                      className="planner-empty-sleeve"
+                      checked={allChecked}
+                      onCheckedChange={() => togglePlant(ALL_KEY)}
+                      label="All of the above"
+                    />
                   </div>
-                ) : null}
+                </FieldGroup>
 
-                <div className="planner-step-actions">
-                  {step > 0 ? (
-                    <button type="button" className="btn secondary-action" onClick={goBack}>
-                      Back
-                    </button>
-                  ) : null}
-                  {step < PLANNER_STEPS.length - 1 ? (
-                    <button type="submit" className="btn submit-btn">
-                      Next: {PLANNER_STEPS[step + 1].title}
-                    </button>
-                  ) : (
-                    <button type="submit" className="btn submit-btn">
-                      <Sparkles size={18} strokeWidth={2.3} aria-hidden="true" />
-                      Generate My Garden
-                    </button>
-                  )}
-                </div>
-              </form>
+                <Field label="Preferences (optional)">
+                  <Textarea
+                    rows={4}
+                    maxLength={PREFERENCES_MAX_LENGTH}
+                    placeholder="Tomatoes, pollinator-friendly, drought-tolerant, budget-friendly..."
+                    value={formValues.preferences}
+                    onChange={(event) => updateField("preferences", event.target.value)}
+                  />
+                </Field>
+              </div>
+            ) : null}
+
+            <div className="planner-actions">
+              {step > 0 ? <Button size="lg" variant="secondary" className="planner-back" onClick={goBack}>Back</Button> : null}
+              <Button size="lg" type="submit" className="planner-next">
+                {step < PLANNER_STEPS.length - 1 ? (
+                  `Next: ${PLANNER_STEPS[step + 1].title}`
+                ) : (
+                  <>
+                    <Sparkles size={18} strokeWidth={2.3} aria-hidden="true" />
+                    Generate My Garden
+                  </>
+                )}
+              </Button>
             </div>
-          </div>
+          </form>
         </section>
       </main>
 
@@ -773,7 +701,7 @@ const ROSIE_STEP_LINES = [
 
 export default function PlannerPage() {
   return (
-    <Suspense fallback={<div className="planner-page" aria-busy="true" />}>
+    <Suspense fallback={<div className="planner" aria-busy="true" />}>
       <PlannerForm />
     </Suspense>
   );

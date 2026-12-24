@@ -1,0 +1,85 @@
+@layer base, legacy, ui, app;
+
+/* The plot in the middle, with a button on each side of it. */
+@layer app {
+  .sun-compass {
+    display: grid;
+    grid-template-columns: 80px 1fr 80px;
+    grid-template-rows: auto 110px auto auto;
+    grid-template-areas:
+      ". north ."
+      "west plot east"
+      ". south ."
+      "shaded shaded shaded";
+    gap: var(--sm-space-2);
+    max-width: 360px;
+  }
+
+  .sun-compass-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sm-space-1);
+    min-height: 32px;
+    padding: var(--sm-space-2) var(--sm-space-3);
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-s);
+    background: var(--sm-paper);
+    box-shadow: var(--sm-shadow-pressed);
+    color: var(--sm-ink);
+    font: inherit;
+    font-size: var(--sm-text-3);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .sun-compass-option:hover {
+    background: var(--sm-field);
+  }
+
+  .sun-compass-option[aria-pressed="true"] {
+    background: var(--sm-highlight);
+  }
+
+  .sun-compass-option:focus-visible {
+    outline: 3px solid var(--sm-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .sun-compass.is-invalid .sun-compass-option {
+    border-color: var(--sm-danger);
+  }
+
+  .sun-compass-option.north { grid-area: north; }
+  .sun-compass-option.south { grid-area: south; }
+  .sun-compass-option.east { grid-area: east; align-self: center; }
+  .sun-compass-option.west { grid-area: west; align-self: center; }
+
+  .sun-compass-option.shaded {
+    grid-area: shaded;
+    justify-self: center;
+    text-transform: none;
+  }
+
+  .sun-compass-option.shaded[aria-pressed="true"] {
+    background: var(--sm-info);
+    color: var(--sm-on-action);
+  }
+
+  .sun-compass-result {
+    margin-top: var(--sm-space-3);
+    color: var(--sm-title);
+  }
+
+  .sun-compass-hint {
+    margin-top: var(--sm-space-2);
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-2);
+  }
+
+  @media (max-width: 760px) {
+    .sun-compass {
+      grid-template-columns: 70px 1fr 70px;
+    }
+  }
+}
