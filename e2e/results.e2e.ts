@@ -185,9 +185,10 @@ test("text is drawn at its own size", async ({ page }) => {
     document.body.append(text);
     const width = text.getBoundingClientRect().width / size;
     text.remove();
-    return width.toFixed(1);
+    return width;
   }));
-  expect(new Set(widths).size, widths.join(", ")).toBe(1);
+  // Linux rounds each letter to whole pixels, which is worth 6% here. The mix-up is 22%.
+  expect(Math.max(...widths) / Math.min(...widths), widths.join(", ")).toBeLessThan(1.12);
 });
 
 const NOTES = ["Shopping list", "Neighbors", "Tips", "Crop rotation"];
@@ -227,14 +228,18 @@ test("the grey completion lines up with what's typed", async ({ page }) => {
   await input.fill("how far");
   const ghost = page.locator(".garden-chat-ghost");
   await expect(ghost).toBeVisible();
-  const typed = await input.evaluate((box) => {
+  // Measured together, because typing can scroll the page.
+  const { typed, grey } = await input.evaluate((box) => {
+    const measure = (item: Element, inset: number) => {
+      const { left, top, height } = item.getBoundingClientRect();
+      const { fontSize, fontSizeAdjust } = getComputedStyle(item);
+      return { left: left + inset, middle: top + height / 2, size: fontSize, adjust: fontSizeAdjust };
+    };
     const style = getComputedStyle(box);
-    return { left: box.getBoundingClientRect().left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft), size: style.fontSize, adjust: style.fontSizeAdjust, middle: box.getBoundingClientRect().top + box.getBoundingClientRect().height / 2 };
-  });
-  const grey = await ghost.locator("> span").first().evaluate((text) => {
-    const style = getComputedStyle(text);
-    const box = text.getBoundingClientRect();
-    return { left: box.left, size: style.fontSize, adjust: style.fontSizeAdjust, middle: box.top + box.height / 2 };
+    return {
+      typed: measure(box, parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft)),
+      grey: measure(document.querySelector(".garden-chat-ghost > span")!, 0),
+    };
   });
   expect(Math.abs(grey.left - typed.left)).toBeLessThanOrEqual(1);
   expect(Math.abs(grey.middle - typed.middle)).toBeLessThanOrEqual(1);
