@@ -213,6 +213,7 @@
   }
 
   .plant-group-scroll {
+    container: plant-groups / inline-size;
     margin-top: 10px;
     overflow-x: auto;
   }
@@ -269,6 +270,78 @@
   @container garden-tabs (max-width: 520px) {
     .garden-tab-size {
       display: none;
+    }
+  }
+
+  /* Too narrow for five columns: each group is a card, and each value carries its column's name. */
+  @container plant-groups (max-width: 600px) {
+    .plant-group-table,
+    .plant-group-table tbody,
+    .plant-group-table tfoot {
+      display: block;
+      box-sizing: border-box;
+    }
+
+    .plant-group-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .plant-group-table tbody > tr,
+    .plant-group-table tfoot > tr {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: var(--sm-space-3) var(--sm-space-4);
+      padding: var(--sm-space-4);
+      border-bottom: var(--sm-border-thin) solid var(--sm-rule);
+    }
+
+    .plant-group-table tfoot > tr {
+      border-top: 2px dashed var(--sm-rule);
+      border-bottom: 0;
+      background: var(--sm-paper);
+    }
+
+    .plant-group-table tr > td,
+    .plant-group-table tr > th {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      white-space: normal;
+    }
+
+    /* The menus get the whole width, so names stay whole. */
+    .plant-group-table tr > :nth-child(2),
+    .plant-group-table tfoot td:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .plant-group-table [data-label]::before {
+      content: attr(data-label) / "";
+      display: block;
+      margin-bottom: 2px;
+      color: var(--sm-ink-muted);
+      font-size: var(--sm-text-2);
+    }
+
+    /* At the end of the bed's line, so that quantity and room, the two you can change, share one. */
+    .plant-group-table [data-label="Spacing"] {
+      grid-area: 1 / 2;
+      text-align: right;
+    }
+
+    .plant-group-table [data-label="Spacing"]::before {
+      display: inline;
+      margin-right: var(--sm-space-2);
+    }
+
+    .plant-group-table tfoot td:last-child {
+      align-self: end;
     }
   }
 

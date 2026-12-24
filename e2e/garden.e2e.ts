@@ -187,6 +187,33 @@ test("the plant table edits quantity and room", async ({ page }) => {
   await expect(room).not.toHaveValue(before);
 });
 
+test("on a phone, each plant group is a card with its own labels, and still a table to screen readers", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await planGarden(page);
+  await page.getByText("Edit plant groups").click();
+  const table = page.getByRole("table", { name: "Plant groups" });
+  await expect(table.getByRole("columnheader")).toHaveText(["Area", "Plant", "Quantity", "Spacing", "Room"]);
+  const groups = await groupNames(page);
+  // The headings, each group, and the row that adds one.
+  await expect(table.getByRole("row")).toHaveCount(groups.length + 2);
+  await expect(table.getByRole("rowheader")).toHaveCount(groups.length);
+
+  const labels = await table.getByRole("row").nth(1).getByRole("cell").evaluateAll((cells) =>
+    cells.map((cell) => getComputedStyle(cell, "::before").content));
+  expect(labels.join(" ")).toMatch(/Quantity.*Spacing.*Room/);
+
+  const add = page.getByRole("button", { name: "+ Add group" });
+  await add.scrollIntoViewIfNeeded();
+  const button = (await add.boundingBox())!;
+  expect(button.x).toBeGreaterThanOrEqual(0);
+  expect(button.x + button.width).toBeLessThanOrEqual(390);
+  // One more of the first plant, which is already in the bed.
+  const total = async () => (await groupQuantities(page)).reduce((sum, quantity) => sum + quantity, 0);
+  const before = await total();
+  await add.click();
+  await expect.poll(total).toBe(before + 1);
+});
+
 test("Tab completes a chat question", async ({ page }) => {
   await planGarden(page);
   const input = page.locator("#garden-chat-input");

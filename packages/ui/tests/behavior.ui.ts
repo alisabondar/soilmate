@@ -359,6 +359,14 @@ for (const width of [320, 390]) {
   });
 }
 
+test("a title tab is as big as the tabs it stands in for, on the smallest phones too", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  const size = (element: Element) => getComputedStyle(element).fontSize;
+  const title = await (await openStory(page, "tabs--static")).getByText("Raised bed 1").evaluate(size);
+  const tab = await (await openStory(page, "tabs--many-tabs")).getByRole("tab").first().evaluate(size);
+  expect(title).toBe(tab);
+});
+
 test("a button among the top bar's links keeps its own colors", async ({ page }) => {
   const story = await openStory(page, "topbar--button-in-links");
   await expect(story.getByRole("link", { name: "Start planning" })).toHaveCSS("color", "rgb(255, 248, 232)");

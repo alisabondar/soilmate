@@ -4,6 +4,7 @@
   /* Reversed, so when the row is too narrow the control at the end goes above the tabs, which stay
      attached to their panel. That also flips flex-start to mean the bottom. */
   .row {
+    container: tabs-row / inline-size;
     display: flex;
     flex-wrap: wrap-reverse;
     align-items: flex-start;
@@ -16,7 +17,6 @@
     position: relative;
     z-index: var(--sm-z-raised);
     display: flex;
-    align-items: flex-end;
     gap: var(--sm-space-2);
     min-width: 0;
     max-width: 100%;
@@ -25,13 +25,16 @@
     box-sizing: border-box;
   }
 
-  .wrap {
-    flex-wrap: wrap;
-  }
-
+  /* The last resort, whichever way they fit. */
+  .wrap,
   .scroll {
     overflow-x: auto;
     scrollbar-width: none;
+  }
+
+  /* One row always: a second would come between the open tab and its panel. */
+  .wrap > .tab {
+    flex: 0 1 auto;
   }
 
   .end {
@@ -43,7 +46,7 @@
     flex: none;
     box-sizing: border-box;
     min-height: 40px;
-    margin: 0;
+    margin: 6px 0 0;
     padding: var(--sm-space-2) var(--sm-space-5);
     border: var(--sm-border-thick) solid var(--sm-ink);
     border-radius: var(--sm-radius-l) var(--sm-radius-l) 0 0;
@@ -70,6 +73,7 @@
   .tab[data-state="active"],
   .tab.title {
     min-height: 46px;
+    margin-top: 0;
     border-bottom-color: var(--sm-paper);
     background: var(--sm-paper);
     color: var(--sm-title);
@@ -111,6 +115,18 @@
     .tab {
       padding-inline: var(--sm-space-3);
       font-size: var(--sm-text-3);
+    }
+  }
+
+  /* The smallest phones: four tabs with long names still fit. */
+  @container tabs-row (max-width: 330px) {
+    .wrap {
+      gap: var(--sm-space-1);
+    }
+
+    .wrap > .tab:not(.title) {
+      padding-inline: var(--sm-space-1);
+      font-size: var(--sm-text-2);
     }
   }
 

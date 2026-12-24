@@ -22,7 +22,7 @@ export interface TabsListProps {
   label: string;
   /** A control at the right end of the row. */
   end?: ReactNode;
-  /** What happens when they don't all fit. A scrolling row hides some, so keep it for tabs that are all alike. */
+  /** What happens when they don't all fit: long names wrap inside their tabs, or the row scrolls. Scrolling hides some, so keep it for tabs that are all alike. */
   overflow?: "wrap" | "scroll";
   children: ReactNode;
 }

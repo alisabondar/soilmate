@@ -31,7 +31,7 @@ export const WithEnd: Story = {
   parameters: { surface: "cloth" },
   render: () => <Notes end={<Button size="sm" variant="secondary">Edit beds</Button>} />,
 };
-/** Tabs wrap onto a second row rather than hide off screen, unless they're asked to scroll. */
+/** Long names wrap inside their tabs, so every tab still touches the panel, unless they're asked to scroll. */
 export const Wrapping: Story = { render: () => <Notes names={["Shopping list", "Neighbors", "Tips", "Crop rotation"]} /> };
 /** One garden bed has nothing to switch between, but keeps the same shape. */
 export const Static: Story = {

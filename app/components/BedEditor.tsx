@@ -230,25 +230,26 @@ export default function BedEditor({
 
         {/* One editable table: swap the plant, set how many, or give it more or less room. */}
         <div className="plant-group-scroll">
-          <table className="album-table plant-group-table" aria-label="Plant groups">
-            <thead>
-              <tr>
-                <th scope="col">Area</th>
-                <th scope="col">Plant</th>
-                <th scope="col">Quantity</th>
-                <th scope="col">Spacing</th>
-                <th scope="col">Room</th>
+          {/* The roles are what these elements already are. Some browsers drop them when CSS lays a table out as cards. */}
+          <table role="table" className="album-table plant-group-table" aria-label="Plant groups">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Area</th>
+                <th role="columnheader" scope="col">Plant</th>
+                <th role="columnheader" scope="col">Quantity</th>
+                <th role="columnheader" scope="col">Spacing</th>
+                <th role="columnheader" scope="col">Room</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {tableRows.map((row) => {
                 const plant = localLayout.plants.find((item) => item.id === row.id);
                 if (!plant) return null;
                 const swaps = alternatives?.[plant.bedId] ?? [];
                 return (
-                  <tr key={row.id}>
-                    <td>{row.area}</td>
-                    <th scope="row">
+                  <tr role="row" key={row.id}>
+                    <td role="cell">{row.area}</td>
+                    <th role="rowheader" scope="row">
                       {swaps.length && onSwapPlant ? (
                         <Select
                           value={plant.name}
@@ -267,7 +268,7 @@ export default function BedEditor({
                         plant.name
                       )}
                     </th>
-                    <td>
+                    <td role="cell" data-label="Quantity">
                       <NumberCell
                         value={row.quantity}
                         min={0}
@@ -277,8 +278,8 @@ export default function BedEditor({
                       />
                       <span className="plant-group-hint">{startingAmountLabel(plant.name, row.quantity)}</span>
                     </td>
-                    <td>{row.spacingInches} in</td>
-                    <td>
+                    <td role="cell" data-label="Spacing">{row.spacingInches} in</td>
+                    <td role="cell" data-label="Room">
                       <NumberCell
                         value={row.squareFeet}
                         min={1}
@@ -292,10 +293,10 @@ export default function BedEditor({
                 );
               })}
             </tbody>
-            <tfoot>
+            <tfoot role="rowgroup">
               {/* Add a group, in the same columns as the groups above it. */}
-              <tr>
-                <td>
+              <tr role="row">
+                <td role="cell">
                   <Select
                     value={newPlantBedId}
                     onValueChange={setNewPlantBedId}
@@ -304,7 +305,7 @@ export default function BedEditor({
                     aria-label="Area for the new group"
                   />
                 </td>
-                <td>
+                <td role="cell">
                   <Select
                     value={newPlantName}
                     onValueChange={setNewPlantName}
@@ -313,7 +314,7 @@ export default function BedEditor({
                     aria-label="Plant for the new group"
                   />
                 </td>
-                <td>
+                <td role="cell" data-label="Quantity">
                   <NumberCell
                     value={newPlantQuantity}
                     min={1}
@@ -322,7 +323,7 @@ export default function BedEditor({
                     onCommit={setNewPlantQuantity}
                   />
                 </td>
-                <td colSpan={2}>
+                <td role="cell" colSpan={2}>
                   <Button tone="gold" className="plant-group-add" onClick={addPlantGroup}>+ Add group</Button>
                 </td>
               </tr>

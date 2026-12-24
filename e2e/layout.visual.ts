@@ -30,6 +30,13 @@ function findOverflow(): string[] {
   // Every bed's tab is in sight, so nobody has to guess there are more.
   for (const tabs of document.querySelectorAll<HTMLElement>("[role=tablist]")) {
     if (tabs.scrollWidth > tabs.clientWidth + 1) problems.push(`the last tab of "${tabs.textContent?.slice(0, 40)}" is cut off`);
+    // All on one row, touching the page they open.
+    const bottoms = [...tabs.children].map((tab) => Math.round(tab.getBoundingClientRect().bottom));
+    if (new Set(bottoms).size > 1) problems.push(`the tabs of "${tabs.textContent?.slice(0, 40)}" are on two rows`);
+  }
+  for (const table of document.querySelectorAll("table")) {
+    const box = table.parentElement!;
+    if (box.scrollWidth > box.clientWidth + 1) problems.push(`the table "${table.getAttribute("aria-label")}" is cut off`);
   }
   // In the Layout view each name stays inside its own patch, clear of the next one. It may touch the dashed line.
   for (const label of document.querySelectorAll<HTMLElement>(".zone-card-chip")) {

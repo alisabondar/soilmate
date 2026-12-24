@@ -4,6 +4,7 @@
 
 What the app needed as its pages moved over.
 
+- **Tabs:** they always stay on one row. Long names wrap inside their own tab, where a second row used to separate the open tab from its panel.
 - **Tabs.Static:** a panel with a tab-shaped title, for when there's nothing to switch to.
 - **SegmentedControl:** an option can have a `title` that explains it.
 - **SpeechBubble:** no tail in high-contrast mode, where it was a solid block. Lines can be up to 76 characters wide instead of 48.
