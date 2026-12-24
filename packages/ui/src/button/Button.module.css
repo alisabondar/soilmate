@@ -18,7 +18,8 @@
     letter-spacing: 0.02em;
     text-align: center;
     text-decoration: none;
-    overflow-wrap: anywhere;
+    /* Not "anywhere": that lets a crowded row squeeze the button until a word splits. */
+    overflow-wrap: break-word;
     cursor: pointer;
     transition: transform var(--sm-fast) ease, box-shadow var(--sm-fast) ease;
   }

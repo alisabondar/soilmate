@@ -431,7 +431,7 @@
     }
 
     .plant-card-check {
-      gap: 3px;
+      gap: var(--sm-space-2);
       padding-inline: 2px 0;
       font-size: var(--sm-text-3);
     }

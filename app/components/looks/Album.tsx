@@ -386,7 +386,7 @@ export default function AlbumDashboard({
                     <button
                       key={stamp.id}
                       type="button"
-                      className="album-stamp px"
+                      className="album-stamp"
                       aria-pressed={active === stamp.id}
                       onClick={() => handleStamp(key, stamp.id)}
                     >

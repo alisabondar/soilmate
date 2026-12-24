@@ -10,6 +10,7 @@ What the app needed as its pages moved over.
 - **TopBar:** keeps the space between a link's words and a count after them.
 - **Tokens:** four more shadows (`box`, `page`, `rest`, `selected`), and black-on-white values for print. `--sm-text-9` grows from 2.4rem to 2.45rem.
 - **Layers:** a `base` layer now comes first, for the app's page reset. Every stylesheet names the order itself, so it no longer matters which one loads first. The `legacy` layer is gone: the app has no old styles left.
+- **Button:** a crowded row no longer squeezes the button until a word splits in two.
 
 ## 0.2.0 (2026-12-22)
 

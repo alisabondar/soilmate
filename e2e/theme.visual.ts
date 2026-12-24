@@ -10,7 +10,7 @@ const TEST_COLOR = "rgb(1, 200, 3)";
 const tokens = [...readFileSync(join(ROOT, "packages/ui/src/tokens/tokens.css"), "utf8")
   .matchAll(/(--sm-[\w-]+): var\(--sm-[a-z]+-\d+\)/g)].map(([, name]) => name);
 
-/** The classes that .art.css files give a color of their own: a raw one, or one that comes with a plant or feature. */
+/** The selectors that .art.css files give a color of their own: a raw one, or one that comes with a plant or feature. */
 const drawings = readdirSync(join(ROOT, "app"), { recursive: true, encoding: "utf8" })
   .filter((path) => path.endsWith(".art.css"))
   .flatMap((path) => {
@@ -18,8 +18,11 @@ const drawings = readdirSync(join(ROOT, "app"), { recursive: true, encoding: "ut
     const named = [...css.matchAll(/(--[\w-]+):\s*#/g)].map(([, name]) => name);
     const ownColor = new RegExp(`#[0-9a-f]{3,8}\\b|rgba?\\(|var\\((${["--rar", "--bg", ...named].join("|")})\\)`, "i");
     return [...css.matchAll(/([^{};]+)\{([^{}]*)\}/g)]
-      .filter(([, , body]) => ownColor.test(body))
-      .flatMap(([, selector]) => [...selector.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map(([, name]) => name));
+      // A shadow behind text doesn't make the text itself a drawing.
+      .filter(([, , body]) => ownColor.test(body.replace(/(text-shadow|filter):[^;]*;/g, "")))
+      .flatMap(([, selectors]) => selectors.split(","))
+      .map((selector) => selector.replace(/::?(before|after|hover|active|focus-visible)/g, "").trim())
+      .filter((selector) => selector.includes("."));
   });
 
 /** Runs in the browser. Each color on the page that isn't the test color, once for each element that sets it. */
@@ -36,12 +39,12 @@ function findRawColors([testColor, drawn]: [string, string[]]): string[] {
   const isClear = (color: string) => color === "none" || /^rgba\(.*,\s*0\)$|\/\s*0\)$/.test(color);
   const isDrawn = (element: Element): boolean =>
     Boolean(element.closest('[data-surface="day"]'))
-    || drawn.some((name) => element.classList.contains(name))
+    || drawn.some((selector) => element.matches(selector))
     // A part without a name of its own, such as a ring on the binder.
-    || (!element.classList.length && drawn.some((name) => element.parentElement?.classList.contains(name)));
+    || (!element.classList.length && drawn.some((selector) => element.parentElement?.matches(selector)));
 
   const found = new Set<string>();
-  for (const element of document.body.querySelectorAll("*")) {
+  for (const element of [document.body, ...document.body.querySelectorAll("*")]) {
     // Radix keeps an unseen native field behind each of its own: see-through, or one pixel big.
     const { width, height } = element.getBoundingClientRect();
     if (width * height <= 1 || !element.checkVisibility({ opacityProperty: true }) || isDrawn(element)) continue;
@@ -68,6 +71,13 @@ function findRawColors([testColor, drawn]: [string, string[]]): string[] {
       if (style.fill !== parent?.fill) colors.push(["fill", style.fill]);
       if (style.stroke !== parent?.stroke) colors.push(["stroke", style.stroke]);
     }
+    for (const part of ["::before", "::after"]) {
+      const drawnPart = getComputedStyle(element, part);
+      if (drawnPart.content === "none" || drawnPart.content === "normal") continue;
+      colors.push([`${part} background`, drawnPart.backgroundColor]);
+      if (drawnPart.color !== style.color) colors.push([`${part} text`, drawnPart.color]);
+      if (parseFloat(drawnPart.borderTopWidth)) colors.push([`${part} border`, drawnPart.borderTopColor]);
+    }
     for (const [part, color] of colors) {
       if (isClear(color) || solid(color) === wanted) continue;
       const name = typeof element.className === "string" ? element.className : element.getAttribute("class");
@@ -79,9 +89,21 @@ function findRawColors([testColor, drawn]: [string, string[]]): string[] {
 
 test("the theme tests know the tokens and the drawings", () => {
   expect(tokens).toEqual(expect.arrayContaining(["--sm-cloth", "--sm-ink", "--sm-action", "--sm-focus-on-paper"]));
-  expect(drawings).toEqual(expect.arrayContaining(["home-cover", "home-step-num", "album-packet"]));
+  expect(drawings).toEqual(expect.arrayContaining([".home-cover", ".home-step-num", ".album-packet"]));
   // Drawn, but only in tokens.
-  expect(drawings).not.toContain("card-frame");
+  expect(drawings.filter((selector) => /card-frame|home-title/.test(selector))).toEqual([]);
+});
+
+/** Every token becomes the test color, so whatever isn't that color didn't come from a token. */
+const everyTokenTheSame = `:root { ${tokens.map((token) => `${token}: ${TEST_COLOR};`).join(" ")} } *, *::before, *::after { transition: none !important; animation: none !important; }`;
+
+test("a color that isn't from a token is found, on a control, a heading and a mark drawn beside text", async ({ page }) => {
+  await STATES["planner-2"](page);
+  await page.addStyleTag({ content: `${everyTokenTheSame} button { border-color: red !important; } h2 { color: #123456 !important; } h2::before { content: "!"; background: #00f; }` });
+  const found = (await page.evaluate(findRawColors, [TEST_COLOR, drawings] as [string, string[]])).join("\n");
+  expect(found).toMatch(/^button.*: border rgb\(255, 0, 0\)$/m);
+  expect(found).toMatch(/^h2.*: text rgb\(18, 52, 86\)$/m);
+  expect(found).toMatch(/^h2.*: ::before background rgb\(0, 0, 255\)$/m);
 });
 
 // A theme is a new value for each token. Whatever keeps its color here would stay behind in Night garden.
@@ -89,9 +111,7 @@ for (const [name, open] of Object.entries(STATES)) {
   test(`every color comes from a token: ${name}`, async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-06-15T12:00:00Z"));
     await open(page);
-    await page.addStyleTag({
-      content: `:root { ${tokens.map((token) => `${token}: ${TEST_COLOR};`).join(" ")} } *, *::before, *::after { transition: none !important; animation: none !important; }`,
-    });
+    await page.addStyleTag({ content: everyTokenTheSame });
     expect(await page.evaluate(findRawColors, [TEST_COLOR, drawings] as [string, string[]])).toEqual([]);
   });
 }

@@ -221,6 +221,8 @@
   }
 
   .zone-card-chip {
+    box-sizing: border-box;
+    max-width: 100%;
     margin-top: 4px;
     padding: 2px 8px;
     border: var(--sm-border-thin) solid var(--sm-ink);
@@ -228,7 +230,8 @@
     box-shadow: 0 2px 0 #00000040;
     color: var(--sm-ink);
     font-size: var(--sm-text-3);
-    white-space: nowrap;
+    line-height: 1.2;
+    overflow-wrap: normal;
   }
 
   .zone-card-area {
@@ -262,6 +265,16 @@
     .zone-card-area,
     .zone-card-art {
       display: none;
+    }
+  }
+
+  /* The name may use the whole patch. */
+  @container (max-width: 60px) {
+    .zone-card-chip {
+      max-width: none;
+      margin-inline: -3px;
+      padding-inline: 1px;
+      letter-spacing: 0;
     }
   }
 

@@ -1,8 +1,9 @@
 @layer base, ui, app;
 
-/* A collectible card: a light mount with a colored rim, on a solid shadow. */
+/* A collectible card: a light mount with a colored rim, on a solid shadow. Inside :where(), these give way
+   to each kind of card's own rim, shadow and background, whichever stylesheet loads first. */
 @layer app {
-  .card-frame {
+  :where(.card-frame) {
     --card-mount: var(--sm-field);
     --card-rim: var(--sm-rule);
     --card-drop: 4px 5px 0 var(--sm-frame);

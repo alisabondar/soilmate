@@ -92,4 +92,10 @@
     color: var(--sm-ink-muted);
     font-size: var(--sm-text-3);
   }
+
+  @media (max-width: 560px) {
+    .album-shelf-list {
+      grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+    }
+  }
 }

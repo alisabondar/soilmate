@@ -12,6 +12,33 @@ function findOverflow(): string[] {
     if (!element.offsetWidth || getComputedStyle(element).overflowX === "visible") continue;
     if (element.scrollWidth > element.clientWidth + 1) problems.push(`"${element.textContent?.trim().slice(0, 40)}" is cut off`);
   }
+  // A word split over two lines reads as two words. A hyphen is a fair place to split.
+  for (const control of document.querySelectorAll<HTMLElement>("a, button, [role=tab], [role=radio]")) {
+    if (!control.checkVisibility()) continue;
+    const texts = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const text = texts.currentNode as Text;
+      for (const word of text.data.matchAll(/[^\s-]+/g)) {
+        const range = document.createRange();
+        range.setStart(text, word.index);
+        range.setEnd(text, word.index + word[0].length);
+        const lines = new Set([...range.getClientRects()].filter(({ width }) => width > 0).map(({ top }) => Math.round(top)));
+        if (lines.size > 1) problems.push(`"${word[0]}" is split over two lines`);
+      }
+    }
+  }
+  // Every bed's tab is in sight, so nobody has to guess there are more.
+  for (const tabs of document.querySelectorAll<HTMLElement>("[role=tablist]")) {
+    if (tabs.scrollWidth > tabs.clientWidth + 1) problems.push(`the last tab of "${tabs.textContent?.slice(0, 40)}" is cut off`);
+  }
+  // In the Layout view each name stays inside its own patch, clear of the next one. It may touch the dashed line.
+  for (const label of document.querySelectorAll<HTMLElement>(".zone-card-chip")) {
+    const patch = label.parentElement!.getBoundingClientRect();
+    const { left, right, top, bottom, width } = label.getBoundingClientRect();
+    if (width && (left < patch.left - 3 || right > patch.right + 3 || top < patch.top - 1 || bottom > patch.bottom + 1)) {
+      problems.push(`"${label.textContent}" sticks out of its patch`);
+    }
+  }
   return problems;
 }
 
@@ -37,3 +64,10 @@ for (const [name, open] of Object.entries(STATES)) {
     expect(problems).toEqual([]);
   });
 }
+
+test("one album to a row fills the page's sheet", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await STATES.albums(page);
+  const [list, item] = await page.evaluate(() => [".album-shelf-list", ".album-shelf-item"].map((name) => document.querySelector(name)!.getBoundingClientRect().width));
+  expect(item).toBe(list);
+});

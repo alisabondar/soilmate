@@ -2,6 +2,10 @@
 
 /* The garden panel: its season controls and jobs, the captions of the Layout view, and the plant table. */
 @layer app {
+  .garden-tabs {
+    container: garden-tabs / inline-size;
+  }
+
   .diorama {
     width: 100%;
   }
@@ -215,7 +219,6 @@
 
   .plant-group-table th,
   .plant-group-table td {
-    padding: 8px 14px;
     vertical-align: middle;
     white-space: nowrap;
   }
@@ -262,8 +265,14 @@
     appearance: none;
   }
 
+  /* Names only, so four beds fit across. Their sizes are in the Layout view. */
+  @container garden-tabs (max-width: 520px) {
+    .garden-tab-size {
+      display: none;
+    }
+  }
+
   @media (max-width: 560px) {
-    /* Names only, so four beds fit across a phone. Their sizes are in the Layout view. */
     .garden-tab-size {
       display: none;
     }
