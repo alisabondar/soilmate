@@ -13,10 +13,23 @@ async function settle(page: Page) {
   await page.evaluate(() => document.fonts.ready);
 }
 
+/**
+ * The top bar follows the scroll, so a full page taken from further down has it in the middle. The planner
+ * glides to each new step, which can start after a jump to the top: keep jumping until the page stays there.
+ */
+async function holdAtTop(page: Page) {
+  await page.evaluate(async () => {
+    for (let still = 0; still < 15; still += 1) {
+      if (window.scrollY !== 0) still = 0;
+      window.scrollTo({ top: 0, behavior: "instant" });
+      await new Promise(requestAnimationFrame);
+    }
+  });
+}
+
 async function capture(page: Page, name: string, fullPage = true) {
   await settle(page);
-  // The top bar follows the scroll, so a full page taken from further down has it in the middle.
-  if (fullPage) await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  if (fullPage) await holdAtTop(page);
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage });
 }
 
