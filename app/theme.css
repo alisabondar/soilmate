@@ -29,16 +29,12 @@
 .home-sample,
 .home-page-sheet,
 .home-cta,
-.result-state-card,
-.album-shelf,
-.look-album .result-content-section,
-.look-album .notes-panel > * {
+.album-shelf {
   --sm-focus-ring: var(--sm-focus-on-paper);
 }
 
 /* ---------- Buttons: cream album buttons with an inked edge ---------- */
-.landing-page .btn,
-.planner-page .btn {
+.landing-page .btn {
   background: var(--al-red);
   color: #fff8e8;
   border: 3px solid var(--al-ink);
@@ -50,46 +46,15 @@
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.landing-page .btn:hover,
-.planner-page .btn:hover {
+.landing-page .btn:hover {
   background: #8c2a45;
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0 var(--al-ink);
 }
 
-.landing-page .btn:active,
-.planner-page .btn:active {
+.landing-page .btn:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--al-ink);
-}
-
-.planner-page .btn.secondary-action {
-  background: var(--al-paper);
-  color: var(--al-ink);
-  border: 3px solid var(--al-ink);
-  border-radius: 10px;
-  box-shadow: 3px 3px 0 var(--al-ink);
-  font-family: var(--font-display);
-  font-weight: 400;
-}
-
-/* ---------- Form controls: written on album paper ---------- */
-
-.planner-page input,
-.planner-page textarea {
-  background: #fffdf5;
-  border: 2px solid var(--al-ink);
-  border-radius: 8px;
-  color: var(--al-ink);
-  font-family: var(--font-body);
-}
-
-.planner-page input:focus,
-.planner-page textarea:focus {
-  border-color: var(--al-ink);
-  /* The gap keeps the ring from reading as a thicker border. */
-  outline: 3px solid var(--sm-focus-ring);
-  outline-offset: 2px;
 }
 
 /* Phones: keep the top bar to one row (logo + main action); page links stay in the content. */

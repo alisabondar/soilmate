@@ -9,11 +9,9 @@ const SIZES = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
  * listed but no longer broken fails too, so the list can only shrink.
  */
 const KNOWN: Record<string, string[]> = {
-  "loading-desktop": ["color-contrast"],
   "albums-desktop": ["page-has-heading-one"],
   "albums-empty-desktop": ["page-has-heading-one"],
   "albums-removed-desktop": ["page-has-heading-one"],
-  "loading-phone": ["color-contrast"],
   "albums-phone": ["page-has-heading-one"],
   "albums-empty-phone": ["page-has-heading-one"],
   "albums-removed-phone": ["page-has-heading-one"],

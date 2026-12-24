@@ -29,11 +29,11 @@ test("Shuffle Plants changes the plants", async ({ page }) => {
 
 test("the garden helper answers a plan question without AI", async ({ page }) => {
   await planGarden(page);
-  const helper = page.locator(".garden-helper");
+  const helper = page.locator(".garden-chat-section");
   await expect(helper.locator("[inert]")).toHaveCount(0);
   await helper.getByRole("textbox").fill("How many plants are in my garden?");
   await helper.getByRole("button", { name: "Ask", exact: true }).click();
-  await expect(helper.locator(".garden-chat-message.assistant")).toHaveCount(1);
+  await expect(helper.locator(".garden-chat-message.is-assistant")).toHaveCount(1);
 });
 
 test("Add to calendar downloads an .ics file", async ({ page }) => {

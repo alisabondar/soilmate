@@ -1,136 +1,189 @@
 @layer base, legacy, ui, app;
 
-@layer legacy {
-/* Results page states outside the album dashboard: loading, empty, and no-plan/error. */
-.planner-loading-page .result-state-main {
-  min-height: calc(100vh - 80px);
-  display: grid;
-  place-items: center;
-  padding: 40px 16px;
-  background: transparent;
-}
-.result-state-card {
-  background: var(--al-page);
-  color: var(--al-ink);
-  font-family: var(--font-body);
-  border: 5px solid var(--al-green-dark);
-  border-radius: 14px;
-  box-shadow: 0 10px 0 var(--al-green-dark);
-}
-.planner-loading-page .planner-loading-card.result-state-card {
-  width: min(760px, 100%);
-  padding: 32px 36px;
-  text-align: center;
-}
-.result-state-kicker { margin: 0; color: var(--al-red); font-size: 0.9rem; }
-.result-state-rosie { display: block; margin: 12px auto 0; }
-.planner-loading-page .result-state-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  line-height: 1.1;
-  color: var(--sm-title);
-  margin: 8px 0;
-}
-.planner-loading-page .result-state-lead { color: var(--al-muted); font-size: 1.05rem; margin: 0 auto 16px; max-width: 46ch; }
-.planner-loading-page .result-state-slip {
-  display: inline-block;
-  background: var(--al-paper);
-  color: var(--al-ink);
-  border: 2px dashed var(--al-muted);
-  border-radius: 4px;
-  padding: 6px 14px;
-  font-weight: 600;
-  transform: rotate(-1deg);
-  box-shadow: 3px 3px 0 var(--al-rule);
-}
-.planner-loading-page .result-state-sleeves {
-  list-style: none;
-  margin: 26px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  counter-reset: none;
-}
-.planner-loading-page .result-state-sleeves li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 10px;
-  border: 3px dashed var(--al-muted);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.35);
-  color: var(--al-muted);
-  font-weight: 600;
-  transition: background 0.3s, border-color 0.3s;
-}
-.planner-loading-page .result-state-sleeves li::before,
-.planner-loading-page .result-state-sleeves li::after { content: none; display: none; }
-.planner-loading-page .result-state-sleeves li.active {
-  border: 3px solid var(--al-ink);
-  background: #fff;
-  color: var(--al-ink);
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--al-gold), 0 5px 0 var(--al-green-dark);
-}
-.planner-loading-page .result-state-sleeves li.done {
-  border: 3px solid var(--al-ink);
-  background: #fff;
-  color: var(--al-ink);
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--al-green-light);
-}
-.result-state-sleeve-art {
-  width: 100%;
-  height: 96px;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  border: 2px solid currentColor;
-  background: var(--al-paper);
-}
-.planner-loading-page li.active .result-state-sleeve-art { background: #e9f3d8; }
-.result-state-sleeve-empty { font-size: 2rem; color: var(--al-muted); }
-.result-state-sleeve-num { font-size: 0.85rem; color: var(--al-red); }
-.result-state-sleeve-label { font-size: 0.95rem; line-height: 1.3; }
+/* The results page's own frame, and what it shows before there's a plan: loading, an error, or nothing yet. */
+@layer app {
+  .result-container {
+    width: min(1120px, 92%);
+    margin-inline: auto;
+  }
 
-/* Empty state and no-plan/error block */
-.planner-result-page .result-state-compact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 24px 28px;
-  margin: 24px auto;
-  max-width: 720px;
-  text-align: center;
-}
-.planner-result-page .empty-state.result-state-compact p {
-  flex-basis: 100%;
-  margin: 0 0 4px;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  color: var(--sm-title);
-}
-.planner-result-page .result-actions.result-state-compact .generation-state {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--al-ink);
-  font-weight: 600;
-}
-.planner-result-page .result-actions.result-state-compact .generation-state svg { color: var(--al-gold); }
-.planner-result-page .result-actions.result-state-compact .ai-error { color: var(--al-red); }
+  /* No plan yet */
+  .result-without-plan {
+    padding-block: 28px 32px;
+  }
 
-@media (max-width: 640px) {
-  .planner-loading-page .planner-loading-card.result-state-card { padding: 24px 18px; }
-  .planner-loading-page .result-state-sleeves { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .planner-loading-page .result-state-sleeves li { transition: none; }
-}
-@media print {
-  .result-state-card { box-shadow: none; border-color: #000; background: #fff; }
-}
+  .result-title {
+    color: var(--sm-on-action);
+    font-size: var(--sm-text-10);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .result-lead {
+    margin-top: 6px;
+    color: var(--sm-on-action);
+  }
+
+  .result-message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sm-space-4);
+    max-width: 720px;
+    margin: 40px auto 24px;
+    text-align: center;
+  }
+
+  .result-error,
+  .result-missing {
+    flex-basis: 100%;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .result-error {
+    color: var(--sm-danger);
+  }
+
+  .result-missing {
+    color: var(--sm-title);
+    font-size: var(--sm-text-7);
+  }
+
+  /* Loading */
+  .loading-main {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 40px 16px;
+  }
+
+  .loading-card {
+    width: min(760px, 100%);
+    padding: 32px 36px;
+    text-align: center;
+  }
+
+  .loading-kicker {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  .loading-rosie {
+    display: block;
+    margin: 12px auto 0;
+  }
+
+  .loading-title {
+    margin: 8px 0;
+    color: var(--sm-title);
+    font-size: var(--sm-text-9);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .loading-lead {
+    max-width: 46ch;
+    margin: 0 auto 32px;
+    color: var(--sm-ink-muted);
+    line-height: 1.65;
+  }
+
+  .loading-slip {
+    display: inline-block;
+    padding: 6px 14px;
+    border: var(--sm-border-thin) dashed var(--sm-ink-muted);
+    border-radius: var(--sm-radius-s);
+    background: var(--sm-paper);
+    box-shadow: var(--sm-shadow-rest);
+    font-size: var(--sm-text-3);
+    transform: rotate(-1deg);
+  }
+
+  .loading-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 26px;
+    list-style: none;
+  }
+
+  .loading-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 10px;
+    font-size: var(--sm-text-3);
+    line-height: 1.3;
+  }
+
+  .loading-step.is-waiting {
+    border: var(--sm-border-thick) dashed var(--sm-rule);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-paper);
+    color: var(--sm-ink-muted);
+  }
+
+  .loading-step.is-active,
+  .loading-step.is-done {
+    background: var(--sm-field);
+  }
+
+  .loading-step.is-active {
+    --card-rim: var(--sm-highlight);
+  }
+
+  .loading-step.is-done {
+    --card-rim: var(--sm-accent-green);
+    --card-drop: 0 0;
+  }
+
+  .loading-step-art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 96px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-m);
+  }
+
+  .is-active > .loading-step-art {
+    background: color-mix(in srgb, var(--sm-garden) 12%, var(--sm-field));
+  }
+
+  .is-waiting > .loading-step-art {
+    border-color: var(--sm-rule);
+  }
+
+  .loading-step-empty {
+    font-size: var(--sm-text-8);
+  }
+
+  .loading-step-number {
+    color: var(--sm-action);
+  }
+
+  .is-waiting > .loading-step-number {
+    color: inherit;
+  }
+
+  @media (max-width: 760px) {
+    .result-title {
+      font-size: var(--sm-text-9);
+    }
+
+    .loading-title {
+      font-size: var(--sm-text-8);
+    }
+
+    .loading-card {
+      padding: 24px 18px;
+    }
+
+    .loading-steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }

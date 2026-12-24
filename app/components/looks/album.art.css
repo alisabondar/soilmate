@@ -32,6 +32,7 @@
   }
 
   .album-packet-window {
+    --arch: 50% 50% var(--sm-radius-m) var(--sm-radius-m) / 28% 28% var(--sm-radius-m) var(--sm-radius-m);
     display: grid;
     place-items: end center;
     height: 78px;
@@ -39,8 +40,7 @@
     padding-bottom: 18px;
     overflow: hidden;
     border: var(--sm-border-thin) solid var(--sm-ink);
-    /* An arched window. */
-    border-radius: 50% 50% var(--sm-radius-m) var(--sm-radius-m) / 28% 28% var(--sm-radius-m) var(--sm-radius-m);
+    border-radius: var(--arch);
     background: linear-gradient(var(--bg) 70%, #7a5532 70% 73%, #8a6240 73%);
   }
 

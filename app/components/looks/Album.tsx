@@ -18,7 +18,6 @@ import SeedPacketFan from "./SeedPacketFan";
 import type { LookDashboardProps } from "./types";
 import "../card-frame.art.css";
 import "./album.css";
-import "./album-legacy.css";
 import "./album.art.css";
 
 const STAMPS: { id: Stamp; label: string }[] = [

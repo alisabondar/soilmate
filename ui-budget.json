@@ -1,11 +1,6 @@
 {
   "app/components/albums/albums.css": 18,
-  "app/components/diorama.css": 97,
-  "app/components/looks/album.css": 232,
-  "app/components/progress/progress.css": 15,
-  "app/components/zone-cards.css": 44,
-  "app/globals.css": 226,
+  "app/globals.css": 19,
   "app/home.css": 62,
-  "app/planner/result/result-states.css": 28,
-  "app/theme.css": 18
+  "app/theme.css": 8
 }

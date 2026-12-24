@@ -419,7 +419,7 @@ for (const section of [".album-cards-section", ".album-lower", ".notes-tabs", ".
   await smoothScroll(section, { speed: 380, offset: 70, max: 4000 });
   await wait(1800);
   if (section === ".notes-tabs") {
-    const noteTabs = page.locator(".notes-tablist [role=tab]");
+    const noteTabs = page.locator(".notes-tabs [role=tab]");
     for (let index = 1; index < (await noteTabs.count()); index += 1) {
       await press(noteTabs.nth(index), { dom: true });
       await wait(1500);

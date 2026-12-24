@@ -1,6 +1,7 @@
 "use client";
 
 import { History, Save, Trash2 } from "lucide-react";
+import { Button, Chip } from "@soilmate/ui";
 import { useEffect, useMemo, useState } from "react";
 import {
   addSeason,
@@ -51,31 +52,28 @@ export default function CropRotation({ plan, planId, zipCode, onApplySwap }: Cro
   const currentSaved = history.some((entry) => entry.planId === planId);
 
   return (
-    <section className="result-content-section rotation-section print-section" aria-labelledby="rotation-title">
-      <div className="result-section-heading">
-        <span>06</span>
-        <div>
-          <h2 id="rotation-title">Crop rotation</h2>
-          <p>Save each season; next time we flag crop families returning to the same spot.</p>
-        </div>
-      </div>
+    <section>
+      <header className="notes-heading print-only">
+        <h2>Crop rotation</h2>
+        <p>Save each season; next time we flag crop families returning to the same spot.</p>
+      </header>
 
       <div className="rotation-actions no-print">
-        <button type="button" className="btn secondary-action" onClick={saveSeason}>
+        <Button tone="gold" onClick={saveSeason}>
           <Save size={16} aria-hidden="true" />
           {currentSaved ? "Update saved season" : "Save this season"}
-        </button>
+        </Button>
         {justSaved ? <span role="status">Saved on this device.</span> : null}
       </div>
 
       {earlier ? (
-        <div className="rotation-check">
-          <h3>
+        <div>
+          <h3 className="rotation-title">
             <History size={16} aria-hidden="true" /> Compared with {earlier.label}
           </h3>
           {check.length ? (
             check.map((area) => (
-              <article className="rotation-area" key={area.bedId}>
+              <article className="card-frame notes-card is-green rotation-area" key={area.bedId}>
                 <h4>{area.bedName}</h4>
                 <ul>
                   {area.repeats.map((repeat) => (
@@ -94,7 +92,7 @@ export default function CropRotation({ plan, planId, zipCode, onApplySwap }: Cro
                   ))}
                 </ul>
                 {area.recommendedGroup ? (
-                  <p className="rotation-next">
+                  <p>
                     Aim for {ROTATION_GROUP_LABELS[area.recommendedGroup]} here next, after{" "}
                     {area.lastGroup ? ROTATION_GROUP_LABELS[area.lastGroup] : null} last time.
                   </p>
@@ -102,24 +100,20 @@ export default function CropRotation({ plan, planId, zipCode, onApplySwap }: Cro
                 {area.suggestions.length ? (
                   <div className="rotation-swaps no-print">
                     {area.suggestions.map((suggestion) => (
-                      <button
-                        type="button"
-                        key={suggestion.plantId}
-                        onClick={() => onApplySwap(suggestion.plantId, suggestion.replacement)}
-                      >
+                      <Chip key={suggestion.plantId} onClick={() => onApplySwap(suggestion.plantId, suggestion.replacement)}>
                         Swap {suggestion.from} → {suggestion.replacement}
-                      </button>
+                      </Chip>
                     ))}
                   </div>
                 ) : null}
               </article>
             ))
           ) : (
-            <p className="rotation-ok">No crop family repeats in the same area. Nice rotation!</p>
+            <p>No crop family repeats in the same area. Nice rotation!</p>
           )}
         </div>
       ) : (
-        <p className="rotation-empty">
+        <p>
           {history.length
             ? "Only this plan is saved so far. Save next season's plan to see a rotation check."
             : "No seasons saved yet."}
@@ -128,7 +122,7 @@ export default function CropRotation({ plan, planId, zipCode, onApplySwap }: Cro
 
       {history.length ? (
         <div className="rotation-history no-print">
-          <h3>Saved seasons</h3>
+          <h3 className="rotation-title">Saved seasons</h3>
           <ul>
             {history.map((entry) => (
               <li key={entry.id}>
@@ -137,8 +131,9 @@ export default function CropRotation({ plan, planId, zipCode, onApplySwap }: Cro
                   {entry.areas.length === 1 ? "area" : "areas"}
                   {entry.planId === planId ? " · this plan" : ""}
                 </span>
-                <button
-                  type="button"
+                <Button
+                  variant="quiet"
+                  tone="danger"
                   onClick={() => {
                     updateHistory(removeSeason(history, entry.id));
                     setJustSaved(false);
@@ -147,7 +142,7 @@ export default function CropRotation({ plan, planId, zipCode, onApplySwap }: Cro
                 >
                   <Trash2 size={15} aria-hidden="true" />
                   Remove
-                </button>
+                </Button>
               </li>
             ))}
           </ul>

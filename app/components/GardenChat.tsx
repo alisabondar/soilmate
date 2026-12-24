@@ -1,6 +1,7 @@
 "use client";
 
 import { Send } from "lucide-react";
+import { Button, Card, Chip, Input } from "@soilmate/ui";
 import { useEffect, useRef, useState } from "react";
 import { recordProgress } from "./progress/store";
 import { Rosie } from "./Rosie";
@@ -9,6 +10,7 @@ import { moodForMessage } from "../../lib/chat/mood";
 import { answerFromPlan } from "../../lib/chat/plan-answers";
 import { CHAT_MESSAGE_MAX_LENGTH } from "../../lib/chat/prompt";
 import type { ChatMessage, ClimateContext, GardenPlan, SwapSuggestion } from "../../lib/types";
+import "./chat.css";
 
 interface GardenChatProps {
   plan: GardenPlan;
@@ -136,122 +138,117 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
   const completionTail = completion ? completion.slice(draft.length).slice(0, CHAT_MESSAGE_MAX_LENGTH - draft.length) : "";
 
   return (
-    <section className="result-content-section garden-chat-section no-print" aria-labelledby="garden-chat-title">
-      <div className="result-section-heading">
-        <span>07</span>
-        <div>
+    <Card variant="sheet" asChild className="garden-chat-section no-print">
+      <section aria-labelledby="garden-chat-title">
+        <header className="garden-chat-heading">
           <h2 id="garden-chat-title">Ask about my garden</h2>
           <p>Timing, spacing, or quantities, answered from your plan.</p>
-        </div>
-      </div>
+        </header>
 
-      <div className="garden-chat-log" ref={listRef} role="log" aria-live="polite" aria-label="Garden chat messages">
-        {messages.length ? (
-          messages.map((message) => (
-            <div className={`garden-chat-message ${message.role}`} key={message.id}>
-              {message.role === "assistant" ? (
-                <>
-                  <Rosie mood={moodForMessage({ source: message.source ?? "notice", mood: message.mood })} />
-                  <span className={`garden-chat-source ${message.source}`}>
-                    {message.source === "plan" ? "From your plan" : message.source === "ai" ? "Rosie" : "Notice"}
-                  </span>
-                </>
-              ) : null}
-              <p>{message.text}</p>
-              {message.suggestions?.length ? (
-                <div className="garden-chat-suggestions">
-                  {message.suggestions.map((suggestion) => {
-                    // A suggestion goes stale once its plant group is swapped or removed.
-                    const available = !suggestion.applied && plantIds.has(suggestion.plantId);
-                    return (
-                      <button
-                        type="button"
-                        key={`${message.id}-${suggestion.plantId}`}
-                        disabled={!available}
-                        onClick={() => applySuggestion(message.id, suggestion)}
-                        title={suggestion.reason}
-                      >
-                        {suggestion.applied
-                          ? `Swapped ${suggestion.from} → ${suggestion.replacement}`
-                          : `Swap ${suggestion.from} → ${suggestion.replacement}`}
-                      </button>
-                    );
-                  })}
+        <div className="garden-chat-log" ref={listRef} role="log" aria-live="polite" aria-label="Garden chat messages">
+          {messages.length ? (
+            messages.map((message) => (
+              <div className={`garden-chat-message is-${message.role}`} key={message.id}>
+                {message.role === "assistant" ? (
+                  <>
+                    <Rosie className="garden-chat-avatar" mood={moodForMessage({ source: message.source ?? "notice", mood: message.mood })} />
+                    <span className="garden-chat-source">
+                      {message.source === "plan" ? "From your plan" : message.source === "ai" ? "Rosie" : "Notice"}
+                    </span>
+                  </>
+                ) : null}
+                <p>{message.text}</p>
+                {message.suggestions?.length ? (
+                  <div className="garden-chat-chips">
+                    {message.suggestions.map((suggestion) => {
+                      // A suggestion goes stale once its plant group is swapped or removed.
+                      const available = !suggestion.applied && plantIds.has(suggestion.plantId);
+                      return (
+                        <Chip
+                          key={`${message.id}-${suggestion.plantId}`}
+                          disabled={!available}
+                          onClick={() => applySuggestion(message.id, suggestion)}
+                          title={suggestion.reason}
+                        >
+                          {suggestion.applied
+                            ? `Swapped ${suggestion.from} → ${suggestion.replacement}`
+                            : `Swap ${suggestion.from} → ${suggestion.replacement}`}
+                        </Chip>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            ))
+          ) : (
+            <div className="garden-chat-empty">
+              <Rosie mood="hello" size={64} />
+              <div>
+                <p>Try asking:</p>
+                <div className="garden-chat-chips">
+                  {EXAMPLE_QUESTIONS.map((example) => (
+                    <Chip key={example} onClick={() => ask(example)}>{example}</Chip>
+                  ))}
                 </div>
-              ) : null}
-            </div>
-          ))
-        ) : (
-          <div className="garden-chat-empty">
-            <Rosie mood="hello" size={64} />
-            <div>
-              <p>Try asking:</p>
-              <div className="garden-chat-examples">
-                {EXAMPLE_QUESTIONS.map((example) => (
-                  <button type="button" key={example} onClick={() => ask(example)}>
-                    {example}
-                  </button>
-                ))}
               </div>
             </div>
-          </div>
-        )}
-        {pending ? (
-          <p className="garden-chat-pending">
-            <Rosie mood="thinking" />
-            Thinking…
-          </p>
-        ) : null}
-      </div>
-
-      <form
-        className="garden-chat-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          ask(draft);
-        }}
-      >
-        <label htmlFor="garden-chat-input" className="visually-hidden">
-          Ask a question about your garden
-        </label>
-        <span className="garden-chat-input-wrap">
-          <input
-            id="garden-chat-input"
-            type="text"
-            value={draft}
-            maxLength={CHAT_MESSAGE_MAX_LENGTH}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              const atEnd = event.currentTarget.selectionStart === draft.length;
-              if (completionTail && (event.key === "Tab" || (event.key === "ArrowRight" && atEnd)) && !event.shiftKey) {
-                event.preventDefault();
-                setDraft(draft + completionTail);
-              }
-            }}
-            placeholder="e.g. How far apart should I plant the basil?"
-            aria-describedby={completionTail ? "garden-chat-completion" : undefined}
-            autoComplete="off"
-            disabled={pending}
-          />
-          {completionTail ? (
-            <span className="garden-chat-ghost" aria-hidden="true">
-              <span className="garden-chat-ghost-typed">{draft}</span>
-              {completionTail}
-              <kbd>Tab</kbd>
-            </span>
+          )}
+          {pending ? (
+            <p className="garden-chat-pending">
+              <Rosie mood="thinking" />
+              Thinking…
+            </p>
           ) : null}
-          <span id="garden-chat-completion" className="visually-hidden">
-            {completionTail ? `Press Tab to complete: ${draft}${completionTail}` : ""}
+        </div>
+
+        <form
+          className="garden-chat-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            ask(draft);
+          }}
+        >
+          <label htmlFor="garden-chat-input" className="visually-hidden">
+            Ask a question about your garden
+          </label>
+          <span className="garden-chat-input-wrap">
+            <Input
+              id="garden-chat-input"
+              type="text"
+              value={draft}
+              maxLength={CHAT_MESSAGE_MAX_LENGTH}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                const atEnd = event.currentTarget.selectionStart === draft.length;
+                if (completionTail && (event.key === "Tab" || (event.key === "ArrowRight" && atEnd)) && !event.shiftKey) {
+                  event.preventDefault();
+                  setDraft(draft + completionTail);
+                }
+              }}
+              placeholder="e.g. How far apart should I plant the basil?"
+              aria-describedby={completionTail ? "garden-chat-completion" : undefined}
+              autoComplete="off"
+              disabled={pending}
+            />
+            {completionTail ? (
+              <span className="garden-chat-ghost" aria-hidden="true">
+                <span><span className="garden-chat-ghost-typed">{draft}</span>{completionTail}</span>
+                <kbd>Tab</kbd>
+              </span>
+            ) : null}
+            <span id="garden-chat-completion" className="visually-hidden">
+              {completionTail ? `Press Tab to complete: ${draft}${completionTail}` : ""}
+            </span>
           </span>
-        </span>
-        <span className="garden-chat-count" aria-hidden="true">
-          {draft.length}/{CHAT_MESSAGE_MAX_LENGTH}
-        </span>
-        <button type="submit" className="btn" disabled={pending || !draft.trim()}>
-          <Send size={16} aria-hidden="true" />
-          Ask
-        </button>
-      </form>
-    </section>
+          <span className="garden-chat-count" aria-hidden="true">
+            {draft.length}/{CHAT_MESSAGE_MAX_LENGTH}
+          </span>
+          <Button tone="gold" type="submit" disabled={pending || !draft.trim()}>
+            <Send size={16} aria-hidden="true" />
+            Ask
+          </Button>
+        </form>
+      </section>
+    </Card>
   );
 }

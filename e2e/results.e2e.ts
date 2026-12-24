@@ -189,3 +189,77 @@ test("text is drawn at its own size", async ({ page }) => {
   }));
   expect(new Set(widths).size, widths.join(", ")).toBe(1);
 });
+
+const NOTES = ["Shopping list", "Neighbors", "Tips", "Crop rotation"];
+
+test("all four notes tabs are in view on a phone, and arrow keys move between them", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openResults(page);
+  const tabs = page.getByRole("tablist", { name: "Garden notes" }).getByRole("tab");
+  await expect(tabs).toHaveText(NOTES);
+  for (const tab of await tabs.all()) {
+    const { x, width } = (await tab.boundingBox())!;
+    expect(x).toBeGreaterThanOrEqual(0);
+    expect(x + width).toBeLessThanOrEqual(320);
+  }
+  await tabs.first().focus();
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await expect(page.getByRole("button", { name: "Save this season" })).toBeVisible();
+});
+
+test("every notes panel prints, and no button does", async ({ page }) => {
+  await openResults(page, "busy-plan");
+  await page.emulateMedia({ media: "print" });
+  for (const name of ["Shopping list", "Neighbor check", "Tips for this garden", "Crop rotation"]) {
+    await expect(page.getByRole("heading", { name, exact: true }), name).toBeVisible();
+  }
+  // Quests keep their tick boxes on paper; everything else that can be pressed stays off it.
+  await expect(page.locator("main button:not([role=checkbox]), main input, main a").filter({ visible: true })).toHaveCount(0);
+  // The notes line up with the album above them.
+  const left = (selector: string) => page.locator(selector).first().evaluate((item) => Math.round(item.getBoundingClientRect().left));
+  expect(await left(".notes-tabs")).toBe(await left(".album-binder"));
+});
+
+test("the grey completion lines up with what's typed", async ({ page }) => {
+  await openResults(page);
+  const input = page.getByLabel("Ask a question about your garden");
+  await input.fill("how far");
+  const ghost = page.locator(".garden-chat-ghost");
+  await expect(ghost).toBeVisible();
+  const typed = await input.evaluate((box) => {
+    const style = getComputedStyle(box);
+    return { left: box.getBoundingClientRect().left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft), size: style.fontSize, adjust: style.fontSizeAdjust, middle: box.getBoundingClientRect().top + box.getBoundingClientRect().height / 2 };
+  });
+  const grey = await ghost.locator("> span").first().evaluate((text) => {
+    const style = getComputedStyle(text);
+    const box = text.getBoundingClientRect();
+    return { left: box.left, size: style.fontSize, adjust: style.fontSizeAdjust, middle: box.top + box.height / 2 };
+  });
+  expect(Math.abs(grey.left - typed.left)).toBeLessThanOrEqual(1);
+  expect(Math.abs(grey.middle - typed.middle)).toBeLessThanOrEqual(1);
+  expect([grey.size, grey.adjust]).toEqual([typed.size, typed.adjust]);
+});
+
+test("a swap in chat can be applied once", async ({ page }) => {
+  await openResults(page, "busy-plan");
+  const chat = page.getByRole("log", { name: "Garden chat messages" });
+  await chat.getByRole("button", { name: "Swap Tomato → Pole Bean" }).click();
+  await expect(chat.getByRole("button", { name: "Swapped Tomato → Pole Bean" })).toBeDisabled();
+  await expect(page.locator(".album-card", { hasText: "Pole Bean" })).toHaveCount(1);
+  await expect(page.locator(".album-card", { hasText: "Tomato" })).toHaveCount(0);
+});
+
+test("buttons in the notes and the chat are the design system's", async ({ page }) => {
+  await openResults(page, "busy-plan");
+  await page.getByRole("tab", { name: "Crop rotation" }).click();
+  for (const [name, corner] of [["Save this season", "10px"], ["Remove Spring 2025 season", "6px"], ["Ask", "10px"]]) {
+    await expect(page.getByRole("button", { name, exact: true }), name).toHaveCSS("border-top-left-radius", corner);
+  }
+});
+
+test("the heading can be read when there's no plan", async ({ page }) => {
+  await page.goto("/planner/result");
+  await expect(page.getByRole("heading", { name: "Garden Blueprint" })).toHaveCSS("color", "rgb(255, 248, 232)");
+  await expect(page.getByText("Example garden")).toHaveCSS("color", "rgb(255, 248, 232)");
+});

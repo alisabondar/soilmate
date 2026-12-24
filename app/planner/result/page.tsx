@@ -1,12 +1,11 @@
 "use client";
 
-import { Leaf, Sparkles } from "lucide-react";
-import { Button } from "@soilmate/ui";
+import { Leaf } from "lucide-react";
+import { Button, Card, Tabs } from "@soilmate/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CropRotation from "../../components/CropRotation";
 import GardenChat from "../../components/GardenChat";
 import AlbumDashboard from "../../components/looks/Album";
-import NotesTabs from "../../components/NotesTabs";
 import { saveAlbum, savedCopy } from "../../components/albums/store";
 import NavAlbumsLink from "../../components/albums/NavAlbumsLink";
 import SiteFooter from "../../components/site/SiteFooter";
@@ -15,6 +14,8 @@ import { recordProgress, showNotice } from "../../components/progress/store";
 import PixelSprite from "../../components/PixelSprite";
 import { Rosie } from "../../components/Rosie";
 import { useFreshClimate } from "./useFreshClimate";
+import "../../components/card-frame.art.css";
+import "../../components/notes.css";
 import "./result-states.css";
 import {
   downloadPlantingCalendar,
@@ -119,41 +120,43 @@ function GardenLoadingPage({
     ? `/planner?edit=1&type=${encodeURIComponent(input.gardenType)}#planner`
     : "/planner?edit=1#planner";
   return (
-    <div className="planner-page planner-loading-page">
+    <div>
       <SiteTopBar
         badge={false}
         action={input ? <Button variant="secondary" asChild><a href={editHref}>Edit Inputs</a></Button> : null}
       />
-      <main className="planner-loading-main result-state-main">
-        <div className="planner-loading-card result-state-card">
-          <p className="result-state-kicker px" aria-hidden="true">Page 1 · being assembled</p>
-          <Rosie mood="thinking" size={64} className="result-state-rosie" />
-          <h1 className="result-state-title">Collecting your garden…</h1>
-          <p className="result-state-lead">
+      <main className="loading-main">
+        <Card variant="sheet" className="loading-card">
+          <p className="loading-kicker px" aria-hidden="true">Page 1 · being assembled</p>
+          <Rosie mood="thinking" size={64} className="loading-rosie" />
+          <h1 className="loading-title">Collecting your garden…</h1>
+          <p className="loading-lead">
             We are matching plants to your dimensions, sunlight, location, and preferences.
           </p>
-          {input ? <div className="loading-input-summary result-state-slip">{inputSummary(input)}</div> : null}
-          <ol className="loading-steps result-state-sleeves" aria-label="Plan generation in progress">
+          {input ? <div className="loading-slip">{inputSummary(input)}</div> : null}
+          <ol className="loading-steps" aria-label="Plan generation in progress">
             {stages.map((label, index) => {
-              const state = index < stageIndex ? "done" : index === stageIndex ? "active" : "";
+              const state = index < stageIndex ? "done" : index === stageIndex ? "active" : "waiting";
               return (
-                <li key={index} className={state} aria-current={index === stageIndex ? "step" : undefined}>
-                  <span className="result-state-sleeve-art" aria-hidden="true">
-                    {state === "active" ? (
-                      <PixelSprite plantName={LOADING_SPRITES[index] ?? "tomato"} scale={3} motion="grow" />
-                    ) : state === "done" ? (
-                      <PixelSprite plantName={LOADING_SPRITES[index] ?? "tomato"} scale={3} motion="still" />
+                <li
+                  key={index}
+                  className={`loading-step is-${state}${state === "waiting" ? "" : " card-frame"}`}
+                  aria-current={state === "active" ? "step" : undefined}
+                >
+                  <span className="loading-step-art" aria-hidden="true">
+                    {state === "waiting" ? (
+                      <span className="loading-step-empty px">?</span>
                     ) : (
-                      <span className="result-state-sleeve-empty px">?</span>
+                      <PixelSprite plantName={LOADING_SPRITES[index] ?? "tomato"} scale={3} motion={state === "active" ? "grow" : "still"} />
                     )}
                   </span>
-                  <span className="result-state-sleeve-num px" aria-hidden="true">No. {index + 1}</span>
-                  <span className="result-state-sleeve-label">{label}</span>
+                  <span className="loading-step-number px" aria-hidden="true">No. {index + 1}</span>
+                  <span>{label}</span>
                 </li>
               );
             })}
           </ol>
-        </div>
+        </Card>
       </main>
     </div>
   );
@@ -177,41 +180,36 @@ function TipsSection({ tips }: { tips: PlanTips | undefined }) {
   ].filter((column) => column.length > 0);
 
   return (
-    <section className="result-content-section tips-section print-section">
-      <div className="result-section-heading">
-        <span>03</span>
-        <div>
-          <h2>Tips for this garden</h2>
-        </div>
-      </div>
+    <section>
+      <header className="notes-heading print-only">
+        <h2>Tips for this garden</h2>
+      </header>
 
-      <div className="tips-flex screen-tips-grid">
+      <div className="tips-columns screen-only">
         {columns.map((column, columnIndex) => (
           <div className="tips-column" key={`tips-column-${columnIndex}`}>
             {column.map((group) => (
-              <article className="tip-group" key={group.key}>
+              <article className="card-frame notes-card is-gold" key={group.key}>
                 <h3>{group.title}</h3>
-                <div className="tip-list">
-                  {(tips[group.key] || []).map((tip: TipItem, index: number) => (
-                    <div className="tip-item" key={`${group.key}-${index}`}>
-                      <strong>{tip.title}</strong>
-                      <p>{tip.detail}</p>
-                    </div>
-                  ))}
-                </div>
+                {(tips[group.key] || []).map((tip: TipItem, index: number) => (
+                  <div className="tip" key={`${group.key}-${index}`}>
+                    <strong>{tip.title}</strong>
+                    <p>{tip.detail}</p>
+                  </div>
+                ))}
               </article>
             ))}
           </div>
         ))}
       </div>
 
-      <div className="print-only print-tips-list">
+      <div className="print-only tips-print">
         {groups.map((group) => (
           <div key={`print-${group.key}`}>
             <strong>{group.title}</strong>
             {(tips[group.key] || []).map((tip: TipItem, index: number) => (
               <p key={`${group.key}-print-${index}`}>
-                <b>{tip.title}:</b> {tip.detail}
+                {tip.title}: {tip.detail}
               </p>
             ))}
           </div>
@@ -220,20 +218,18 @@ function TipsSection({ tips }: { tips: PlanTips | undefined }) {
           <div>
             <strong>Container setup: {tips.containerSetup.popularContainer}</strong>
             <p>{tips.containerSetup.popularityReason}</p>
-            <p><b>Compost:</b> {tips.containerSetup.compostAdvice}</p>
-            <p><b>Drainage:</b> {tips.containerSetup.drainageAdvice}</p>
+            <p>Compost: {tips.containerSetup.compostAdvice}</p>
+            <p>Drainage: {tips.containerSetup.drainageAdvice}</p>
           </div>
         ) : null}
       </div>
 
       {tips.containerSetup ? (
-        <article className="container-setup-card screen-only">
-          <div>
-            <span className="section-kicker">Container setup for your area</span>
-            <h3>{tips.containerSetup.popularContainer}</h3>
-            <p>{tips.containerSetup.popularityReason}</p>
-          </div>
-          <div className="container-setup-grid">
+        <article className="card-frame notes-card is-blue container-setup screen-only">
+          <p className="container-setup-kicker">Container setup for your area</p>
+          <h3>{tips.containerSetup.popularContainer}</h3>
+          <p>{tips.containerSetup.popularityReason}</p>
+          <div className="container-setup-columns">
             <div>
               <h4>Set it up</h4>
               <ol>
@@ -577,7 +573,7 @@ export default function PlannerResultPage() {
   }
 
   return (
-    <div className="planner-page planner-result-page">
+    <div>
       <SiteTopBar
         // Without a plan there are two buttons here, and phones have room for only those.
         badge={Boolean(plan)}
@@ -596,9 +592,9 @@ export default function PlannerResultPage() {
         }
       />
 
-      <main className={plan ? "look-root look-album" : undefined}>
+      <main className={plan ? "look-album" : undefined}>
         {plan && result ? (
-          <div className="container look-dashboard-container">
+          <div className="result-container">
             <AlbumDashboard
               plan={plan}
               climate={climate}
@@ -631,82 +627,61 @@ export default function PlannerResultPage() {
             />
           </div>
         ) : (
-          <section className="hero planner-result-hero">
-            <div className="container hero-content">
-              <h1>Garden Blueprint</h1>
-              <p>{inputSummary(result?.plannerInput)}</p>
-            </div>
-          </section>
+          <div className="result-container result-without-plan">
+            <h1 className="result-title">Garden Blueprint</h1>
+            <p className="result-lead">{inputSummary(result?.plannerInput)}</p>
+            <Card variant="sheet" className="result-message">
+              {result ? (
+                <>
+                  {apiError ? <p className="result-error" role="alert">{apiError}</p> : null}
+                  <Button variant="secondary" onClick={loadStarterPlan}>Use Starter Plan</Button>
+                </>
+              ) : (
+                <>
+                  <p className="result-missing">No planner inputs were found.</p>
+                  <Button asChild><a href="/planner">Open Planner</a></Button>
+                  <Button variant="secondary" onClick={loadStarterPlan}>View Example</Button>
+                </>
+              )}
+            </Card>
+          </div>
         )}
 
-        <section className="section result-shell-section">
-          <div className="container result-container">
-            {result ? (
-              <>
-                {!plan ? (
-                  <>
-                    <div className="result-actions result-state-card result-state-compact no-print">
-                      <div className="generation-state">
-                        <Sparkles size={18} aria-hidden="true" />
-                        {status === "loading" ? <span>Designing your garden…</span> : null}
-                        {status === "error" ? <span className="ai-error">{apiError}</span> : null}
-                      </div>
-                      <div className="result-action-buttons">
-                        {status !== "loading" ? (
-                          <button type="button" className="btn secondary-action" onClick={loadStarterPlan}>
-                            Use Starter Plan
-                          </button>
-                        ) : null}
-                      </div>
-                    </div>
-                  </>
-                ) : null}
-
-                {plan ? (
-                  <>
-                    <NotesTabs
-                      title="Garden notes"
-                      tabs={[
-                        { id: "shopping", label: "Shopping list", content: <ShoppingList layout={plan.layout} /> },
-                        { id: "neighbors", label: "Neighbors", content: <NeighborCheck layout={plan.layout} pairingTips={plan.tips?.companionPlanting || []} /> },
-                        { id: "tips", label: "Tips", content: <TipsSection tips={plan.tips} /> },
-                        {
-                          id: "rotation",
-                          label: "Crop rotation",
-                          content: (
-                            <CropRotation
-                              plan={plan}
-                              planId={result.aiGeneratedAt || result.generatedAt}
-                              zipCode={result.plannerInput?.zipCode}
-                              onApplySwap={handleSwapPlant}
-                            />
-                          ),
-                        },
-                      ]}
-                    />
-                    <div className="garden-helper no-print">
-                      <GardenChat
-                        plan={plan}
-                        climate={climate}
-                        messages={result.chat || []}
-                        onMessagesChange={handleChatMessagesChange}
-                        onApplySwap={handleSwapPlant}
-                      />
-                    </div>
-                  </>
-                ) : null}
-              </>
-            ) : (
-              <div className="empty-state result-state-card result-state-compact">
-                <p>No planner inputs were found.</p>
-                <a href="/planner" className="btn">Open Planner</a>
-                <button type="button" className="btn secondary-action" onClick={loadStarterPlan}>
-                  View Example
-                </button>
-              </div>
-            )}
+        {plan && result ? (
+          <div className="result-container">
+            <section className="notes-tabs" aria-labelledby="notes-title">
+              <h2 id="notes-title" className="notes-title">Garden notes</h2>
+              <Tabs.Root defaultValue="shopping">
+                <Tabs.List label="Garden notes">
+                  <Tabs.Tab value="shopping">Shopping list</Tabs.Tab>
+                  <Tabs.Tab value="neighbors">Neighbors</Tabs.Tab>
+                  <Tabs.Tab value="tips">Tips</Tabs.Tab>
+                  <Tabs.Tab value="rotation">Crop rotation</Tabs.Tab>
+                </Tabs.List>
+                <Tabs.Panel value="shopping"><ShoppingList layout={plan.layout} /></Tabs.Panel>
+                <Tabs.Panel value="neighbors">
+                  <NeighborCheck layout={plan.layout} pairingTips={plan.tips?.companionPlanting || []} />
+                </Tabs.Panel>
+                <Tabs.Panel value="tips"><TipsSection tips={plan.tips} /></Tabs.Panel>
+                <Tabs.Panel value="rotation">
+                  <CropRotation
+                    plan={plan}
+                    planId={result.aiGeneratedAt || result.generatedAt}
+                    zipCode={result.plannerInput?.zipCode}
+                    onApplySwap={handleSwapPlant}
+                  />
+                </Tabs.Panel>
+              </Tabs.Root>
+            </section>
+            <GardenChat
+              plan={plan}
+              climate={climate}
+              messages={result.chat || []}
+              onMessagesChange={handleChatMessagesChange}
+              onApplySwap={handleSwapPlant}
+            />
           </div>
-        </section>
+        ) : null}
       </main>
 
       <SiteFooter />

@@ -30,22 +30,19 @@ export function NeighborCheck({ layout, pairingTips = [] }: { layout: Layout; pa
   const areas = useMemo(() => checkNeighbors(layout), [layout]);
 
   return (
-    <section className="result-content-section neighbor-section print-section">
-      <div className="result-section-heading">
-        <span>04</span>
-        <div>
-          <h2>Neighbor check</h2>
-          <p>Common good and bad pairings in each area.</p>
-        </div>
-      </div>
+    <section>
+      <header className="notes-heading print-only">
+        <h2>Neighbor check</h2>
+        <p>Common good and bad pairings in each area.</p>
+      </header>
       {areas.length ? (
         <div className="neighbor-areas">
           {areas.map((area) => (
-            <article className="neighbor-area" key={area.bedId}>
+            <article className="card-frame notes-card is-blue neighbor-area" key={area.bedId}>
               <h3>{area.bedName}</h3>
               <ul>
                 {area.conflicts.map((item) => (
-                  <li className="neighbor-conflict" key={item.key}>
+                  <li className="neighbor-pair is-conflict" key={item.key}>
                     <strong>
                       {item.plants.length === 1
                         ? `Keep ${item.plants[0]} contained.`
@@ -55,7 +52,7 @@ export function NeighborCheck({ layout, pairingTips = [] }: { layout: Layout; pa
                   </li>
                 ))}
                 {area.helpful.map((item) => (
-                  <li className="neighbor-helpful" key={item.key}>
+                  <li className="neighbor-pair" key={item.key}>
                     <strong>{pairLabel(item.plants)} may work well together.</strong> {item.reason}
                   </li>
                 ))}
@@ -64,15 +61,15 @@ export function NeighborCheck({ layout, pairingTips = [] }: { layout: Layout; pa
           ))}
         </div>
       ) : pairingTips.length ? null : (
-        <p className="neighbor-empty">No known pairings or conflicts here.</p>
+        <p>No known pairings or conflicts here.</p>
       )}
       {/* General pairing advice lives here, with the pairs, instead of in Tips. */}
       {pairingTips.length ? (
-        <article className="neighbor-area neighbor-tips">
+        <article className="card-frame notes-card is-blue neighbor-area">
           <h3>{areas.length ? "More pairing tips" : "Pairing tips"}</h3>
           <ul>
             {pairingTips.map((tip) => (
-              <li className="neighbor-helpful" key={tip.title}>
+              <li className="neighbor-pair" key={tip.title}>
                 <strong>{tip.title}.</strong> {tip.detail}
               </li>
             ))}
@@ -92,18 +89,15 @@ export function ShoppingList({ layout }: { layout: Layout }) {
   const compostPercent = Math.round(SHOPPING_ASSUMPTIONS.compostShare * 100);
 
   return (
-    <section className="result-content-section shopping-section print-section">
-      <div className="result-section-heading">
-        <span>05</span>
-        <div>
-          <h2>Shopping list</h2>
-        </div>
-      </div>
+    <section>
+      <header className="notes-heading print-only">
+        <h2>Shopping list</h2>
+      </header>
 
       <div className="shopping-columns">
         <div>
           <h3>Plants</h3>
-          <table className="shopping-table">
+          <table className="album-table">
             <thead>
               <tr>
                 <th scope="col">Plant</th>
@@ -129,7 +123,7 @@ export function ShoppingList({ layout }: { layout: Layout }) {
 
         <div>
           <h3>{soil.inGround ? "Compost top-dressing" : "Soil and compost"}</h3>
-          <table className="shopping-table">
+          <table className="album-table">
             <thead>
               <tr>
                 <th scope="col">Area</th>

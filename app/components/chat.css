@@ -1,0 +1,163 @@
+@layer base, legacy, ui, app;
+
+/* Ask about my garden: a notebook page of messages, and the box to type in. */
+@layer app {
+  .garden-chat-section {
+    margin-block: 28px 32px;
+  }
+
+  .garden-chat-heading {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: var(--sm-border-thick) dotted var(--sm-rule);
+  }
+
+  .garden-chat-heading > h2 {
+    margin-bottom: 8px;
+    color: var(--sm-title);
+    font-size: var(--sm-text-7);
+    font-weight: 400;
+  }
+
+  .garden-chat-heading > p {
+    color: var(--sm-ink-muted);
+    line-height: 1.55;
+  }
+
+  .garden-chat-log {
+    display: grid;
+    gap: 10px;
+    max-height: 360px;
+    padding: 12px;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-field) repeating-linear-gradient(transparent 0 27px, var(--sm-track) 27px 28px);
+    overflow-y: auto;
+  }
+
+  .garden-chat-message {
+    max-width: 85%;
+    padding: 9px 12px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    white-space: pre-wrap;
+  }
+
+  .garden-chat-message.is-user {
+    justify-self: end;
+    background: var(--sm-cloth);
+    color: var(--sm-on-action);
+  }
+
+  /* Rosie sits at the left, beside the label, the text and the swaps. */
+  .garden-chat-message.is-assistant {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: start;
+    justify-self: start;
+    column-gap: 10px;
+    background: var(--sm-page);
+  }
+
+  .garden-chat-message.is-assistant > * {
+    grid-column: 2;
+  }
+
+  .garden-chat-message.is-assistant > .garden-chat-avatar {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+  }
+
+  .garden-chat-source {
+    margin-bottom: 3px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-2);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .garden-chat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .garden-chat-empty,
+  .garden-chat-pending {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  .garden-chat-pending {
+    align-items: center;
+  }
+
+  .garden-chat-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .garden-chat-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* The grey completion: the Input's own edge, padding and text size, so it lands on the typed text. */
+  .garden-chat-ghost {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--sm-space-4);
+    border: var(--sm-border-thin) solid transparent;
+    color: var(--sm-placeholder);
+    font-size: var(--sm-text-4);
+    line-height: 1.3;
+    white-space: pre;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .garden-chat-ghost-typed {
+    color: transparent;
+  }
+
+  .garden-chat-ghost > kbd {
+    margin-left: 8px;
+    padding: 2px 5px;
+    border: 1px solid var(--sm-rule);
+    border-radius: var(--sm-radius-s);
+    background: var(--sm-paper);
+    color: var(--sm-ink-muted);
+    font: inherit;
+    font-size: var(--sm-text-2);
+    line-height: 1;
+  }
+
+  .garden-chat-count {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-2);
+  }
+
+  @media (max-width: 560px) {
+    /* The question gets a row of its own. */
+    .garden-chat-form {
+      flex-wrap: wrap;
+    }
+
+    .garden-chat-input-wrap {
+      flex-basis: 100%;
+    }
+
+    .garden-chat-count {
+      margin-right: auto;
+    }
+  }
+}

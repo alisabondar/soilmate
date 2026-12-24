@@ -1,0 +1,243 @@
+@layer base, legacy, ui, app;
+
+/* Garden notes: the shopping list, neighbors, tips and crop rotation. */
+@layer app {
+  .notes-tabs {
+    margin-top: 62px;
+  }
+
+  .notes-title {
+    margin-bottom: var(--sm-space-4);
+    color: var(--sm-on-action);
+    font-size: var(--sm-text-7);
+    font-weight: 400;
+  }
+
+  .notes-tabs h3,
+  .notes-tabs h4 {
+    margin-bottom: 8px;
+    color: var(--sm-title);
+    font-size: var(--sm-text-5);
+    font-weight: 400;
+  }
+
+  .notes-tabs h4 {
+    font-size: var(--sm-text-4);
+  }
+
+  .notes-tabs strong {
+    font-weight: 400;
+  }
+
+  /* On screen the tab already names the section. */
+  .notes-heading {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: var(--sm-border-thick) dotted var(--sm-rule);
+  }
+
+  .notes-heading > h2 {
+    color: var(--sm-title);
+    font-size: var(--sm-text-7);
+    font-weight: 400;
+  }
+
+  .notes-heading > p {
+    margin-top: 6px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  .notes-card {
+    --card-drop: var(--sm-shadow-rest);
+    padding: 14px 16px;
+    background: var(--sm-field);
+    font-size: var(--sm-text-3);
+    line-height: 1.55;
+  }
+
+  .notes-card.is-gold {
+    --card-rim: var(--sm-highlight);
+  }
+
+  .notes-card.is-blue {
+    --card-rim: var(--sm-info);
+  }
+
+  .notes-card.is-green {
+    --card-rim: var(--sm-accent-green);
+  }
+
+  /* Shopping list */
+  .shopping-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .shopping-subtle {
+    color: var(--sm-ink-muted);
+  }
+
+  /* A note, not a table: a dashed slip like the others on the page. */
+  .shopping-bags {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: var(--sm-border-thin) dashed var(--sm-frame);
+    border-radius: var(--sm-radius-l);
+    font-size: var(--sm-text-3);
+  }
+
+  .shopping-assumptions {
+    margin-top: 12px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  /* Neighbors */
+  .neighbor-areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .neighbor-areas + .neighbor-area {
+    margin-top: 16px;
+  }
+
+  .neighbor-area > ul {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .neighbor-pair {
+    padding: 8px 12px;
+    border-left: 4px solid var(--sm-accent-green);
+    border-radius: var(--sm-radius-s);
+    background: var(--sm-paper);
+  }
+
+  .neighbor-pair.is-conflict {
+    border-left-color: var(--sm-danger);
+    background: var(--sm-danger-soft);
+  }
+
+  /* Tips */
+  .tips-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .tips-column {
+    display: grid;
+    flex: 1 1 280px;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .tip + .tip {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--sm-rule);
+  }
+
+  .tip > strong,
+  .tips-print strong {
+    color: var(--sm-title);
+  }
+
+  .container-setup {
+    margin-top: 16px;
+  }
+
+  .container-setup-kicker {
+    color: var(--sm-action);
+  }
+
+  .container-setup-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .container-setup-columns ol {
+    padding-left: 20px;
+  }
+
+  .container-setup-columns p + h4 {
+    margin-top: 12px;
+  }
+
+  /* Crop rotation */
+  .rotation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: var(--sm-text-3);
+  }
+
+  .rotation-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rotation-area + .rotation-area {
+    margin-top: 12px;
+  }
+
+  .rotation-area > ul {
+    list-style: none;
+  }
+
+  .rotation-swaps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .rotation-history {
+    margin-top: 16px;
+  }
+
+  .rotation-history li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--sm-text-3);
+  }
+
+  .rotation-history li + li {
+    margin-top: 6px;
+  }
+
+  @media print {
+    .notes-heading {
+      margin-top: 20px;
+    }
+
+    .notes-card {
+      break-inside: avoid;
+    }
+
+    .tips-print {
+      columns: 2;
+      column-gap: 20px;
+      font-size: var(--sm-text-3);
+      line-height: 1.3;
+    }
+
+    .tips-print > div {
+      padding-bottom: 6px;
+      break-inside: avoid;
+    }
+  }
+}
