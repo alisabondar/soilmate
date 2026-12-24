@@ -22,9 +22,10 @@
   }
 
   @media print {
+    /* Whatever layout the element has on screen. */
     .no-print,
     .screen-only {
-      display: none;
+      display: none !important;
     }
 
     .print-only {

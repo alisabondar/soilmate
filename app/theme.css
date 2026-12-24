@@ -30,10 +30,6 @@
 .home-page-sheet,
 .home-cta,
 .result-state-card,
-.album-binder,
-.album-box,
-.album-hero,
-.album-card,
 .album-shelf,
 .look-album .result-content-section,
 .look-album .garden-sketch-editor,
@@ -43,8 +39,7 @@
 }
 
 /* ...and what's dark inside them, or sticks out over the cloth, switches it back to gold. */
-.zone-bed-box,
-.album-amounts button.is-on {
+.zone-bed-box {
   --sm-focus-ring: var(--sm-focus-on-cloth);
 }
 

@@ -1,561 +1,456 @@
 @layer base, legacy, ui, app;
 
-@layer legacy {
-/* Collector's Album look */
-.look-album {
-  background: var(--al-green);
-  color: var(--al-ink);
-  font-family: var(--font-body);
-  padding-bottom: 32px;
-}
-.look-album .px {
-  font-family: var(--font-body);
-  font-variant-ligatures: none;
-}
-.look-album :focus-visible {
-  outline: 3px solid var(--sm-focus-ring);
-  outline-offset: 2px;
-}
-.album-dash { padding: 16px 0 8px; }
-
-.album-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-bottom: 16px; }
-.album-btn {
-  font-family: var(--font-body); font-size: 1rem; color: var(--al-ink);
-  background: var(--al-page); border: 3px solid var(--al-green-dark); border-radius: 30px;
-  padding: 6px 18px; cursor: pointer; text-decoration: none; box-shadow: 0 4px 0 var(--al-green-dark);
-}
-.album-btn:hover { background: #fff; }
-.album-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--al-green-dark); }
-.album-btn-ghost { background: transparent; color: var(--al-page); border-color: var(--al-page); box-shadow: none; }
-.album-btn-ghost:hover { background: #ffffff1a; }
-
-.album-binder {
-  background: var(--al-page); border: 6px solid var(--al-green-dark); border-radius: 14px;
-  box-shadow: 0 14px 0 var(--al-green-dark); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  position: relative;
-}
-.album-binder::before {
-  content: ""; position: absolute; left: calc(100% / 2.3); top: 20px; bottom: 20px; width: 28px; margin-left: -14px;
-  background: repeating-linear-gradient(var(--al-page) 0 40px, #8a8f86 40px 56px, var(--al-page) 56px 120px);
-  border-left: 2px solid #d6caa8; border-right: 2px solid #d6caa8;
-}
-.album-page { padding: 32px 36px; min-width: 0; }
-.album-page-left { padding-right: 40px; }
-.album-page-right { padding-left: 40px; }
-
-.look-album .album-headline {
-  font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 4.4vw, 3.2rem);
-  line-height: 1; margin: 0; color: var(--al-green-dark);
-}
-
-/* The header: the title and tallies, with the plan's seed packets fanned out beside them. */
-.album-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; margin: 0 0 30px; }
-.album-tally { margin: 14px 0 0; font-size: 1.15rem; color: var(--al-ink); }
-.album-tally strong { color: var(--al-red); font-weight: 700; }
-.album-head .album-inputs { margin: 10px 0 0; color: #5d5142; font-size: 0.95rem; }
-.album-head .album-amounts { margin: 18px 0 0; }
-.album-packets { list-style: none; margin: 0; padding: 22px 28px 14px; display: flex; }
-.album-packet {
-  width: 122px; position: relative; margin-inline: -8px; background: #fbf4df;
-  border: 3px solid var(--al-ink); border-radius: 3px 3px 8px 8px; box-shadow: 0 6px 0 #142219;
-  --off: calc(var(--i) - (var(--n) - 1) / 2);
-  transform: rotate(calc(var(--off) * 6deg)) translateY(calc(var(--off) * var(--off) * 5px));
-}
-.album-packet-top {
-  height: 30px; padding: 5px 8px 0; background: var(--rar); color: #fff;
-  font-family: var(--font-display); font-size: 0.78rem;
-  clip-path: polygon(0 0, 100% 0, 100% 72%, 92% 100%, 84% 72%, 76% 100%, 68% 72%, 60% 100%, 52% 72%, 44% 100%, 36% 72%, 28% 100%, 20% 72%, 12% 100%, 4% 72%, 0 90%);
-}
-.album-packet-window {
-  margin: 4px 8px 0; height: 78px; border: 2px solid var(--al-ink);
-  border-radius: 50% 50% 5px 5px / 28% 28% 5px 5px;
-  background: linear-gradient(var(--bg) 70%, #7a5532 70% 73%, #8a6240 73%);
-  display: grid; place-items: end center; padding-bottom: 18px; overflow: hidden;
-}
-.album-packet-name { font-family: var(--font-display); font-size: 0.98rem; margin: 6px 8px 0; color: var(--al-ink); }
-.album-packet-qty { margin: 0 8px 8px; font-size: 0.78rem; color: #5d5142; }
-@media (max-width: 860px) {
-  .album-head { grid-template-columns: 1fr; gap: 8px; }
-  .album-packets { justify-content: center; padding-inline: 12px; }
-}
-@media (max-width: 560px) {
-  .album-tally { font-size: 1rem; text-wrap: balance; }
-  .album-packets { padding: 16px 8px 8px; }
-  .album-packet { width: 68px; margin-inline: -7px; border-width: 2px; box-shadow: 0 4px 0 #142219; }
-  .album-packet-top { height: 18px; font-size: 0.5rem; padding: 3px 4px 0; }
-  .album-packet-window { height: 62px; margin: 3px 4px 0; padding-bottom: 8px; border-width: 2px; }
-  /* Scale 2 instead of 3: the sprite sets its size inline, so override the variables it reads. */
-  .album-packet-window .pixel-sprite { --sprite-w: 32px !important; --sprite-h: 48px !important; }
-  .album-packet-name { font-size: 0.68rem; line-height: 1.1; margin: 4px 4px 0; overflow-wrap: anywhere; }
-  .album-packet-qty { font-size: 0.58rem; margin: 1px 4px 5px; }
-}
-@media print {
-  .album-packets { display: none; }
-  .album-head { grid-template-columns: 1fr; }
-}
-/* One-time note under the headline, the first time a plan lands in the albums. */
-/* The forecast's frost note under the turf chips. */
-.album-frost {
-  background: #fff4d6; border: 2px solid var(--al-ink); border-radius: 8px; padding: 6px 12px;
-  color: var(--al-ink); font-weight: 600; margin: 10px 0 0;
-}
-.album-lead { font-size: 1.05rem; line-height: 1.55; max-width: 42ch; }
-.album-inputs { font-weight: 600; margin: 8px 0; }
-
-.album-sleeves {
-  list-style: none; margin: 0; padding: 0; display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;
-}
-.album-card {
-  background: #fff; border: 3px solid var(--al-ink); border-radius: 10px; padding: 10px; position: relative;
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--rar);
-  display: flex; flex-direction: column;
-}
-.album-art {
-  height: 96px; border-radius: 6px; background: var(--bg); display: grid; place-items: center;
-  border: 2px solid var(--al-ink); overflow: hidden;
-}
-.album-rarity {
-  font-size: 0.8rem; color: #fff; background: var(--rar); padding: 1px 6px; border-radius: 4px;
-  position: absolute; top: 16px; right: 16px; z-index: 1;
-}
-.album-stamp-mark {
-  position: absolute; top: 22px; left: 16px; transform: rotate(-12deg); border: 3px solid; padding: 0 6px;
-  font-family: var(--font-body); font-variant-ligatures: none; font-size: 0.9rem;
-  background: #fffc; z-index: 1; color: #3f6b35;
-}
-.album-stamp-mark.is-growing { color: var(--al-blue); }
-.album-stamp-mark.is-harvested { color: var(--al-red); }
-.album-card-name { margin: 6px 0 2px; font-family: var(--font-body); font-weight: 400; font-size: 1.25rem; }
-.album-ct { font-weight: 600; line-height: 1.3; font-size: 0.95rem; margin: 0; }
-.album-stats {
-  display: grid; grid-template-columns: 1fr auto; gap: 0 8px; font-size: 0.85rem; margin: 6px 0 0;
-  border-top: 2px dotted #2b211866; padding-top: 4px;
-}
-.album-stats dt, .album-stats dd { margin: 0; }
-.album-stamps { display: flex; gap: 4px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
-.album-stamp-btn {
-  flex: 1 1 auto; font-size: 0.78rem; border: 2px solid var(--al-ink); border-radius: 4px;
-  background: var(--al-page); color: var(--al-ink); padding: 3px 4px; cursor: pointer;
-}
-.album-stamp-btn[aria-pressed="true"] { background: var(--al-green); color: #fff; }
-
-
-/* Shared sections below the dashboard: each reads as a cream album page. */
-.look-album .result-shell-section { background: transparent; padding-top: 28px; }
-.look-album .result-content-section {
-  background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 14px;
-  box-shadow: 0 8px 0 var(--al-green-dark); color: var(--al-ink); font-family: var(--font-body);
-  padding: 24px 28px; margin: 0 0 32px;
-}
-.look-album .result-content-section p,
-.look-album .result-content-section li,
-.look-album .result-content-section td,
-.look-album .result-content-section span,
-.look-album .result-content-section label { color: inherit; }
-.look-album .result-content-section h2,
-.look-album .result-content-section h3 {
-  font-family: var(--font-body); font-weight: 400; color: var(--sm-title); letter-spacing: 0.01em;
-}
-.look-album .result-content-section h2 { font-size: 1.7rem; margin: 0 0 8px; }
-.look-album .result-content-section h3 { font-size: 1.2rem; }
-.look-album .result-section-heading { border-bottom: 3px dotted #2b211866; padding-bottom: 8px; margin-bottom: 14px; }
-.look-album .result-section-heading p,
-.look-album .shopping-subtle,
-.look-album .shopping-assumptions { color: #5d5142; }
-.look-album .section-kicker { color: var(--al-red); font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
-
-
-/* The bag count is a note, not a table: a dashed slip like the other notes on the page. */
-.look-album .shopping-bags {
-  background: var(--al-page); color: var(--al-ink); border: 2px dashed var(--al-green-dark);
-  border-radius: 8px; padding: 10px 14px; margin-top: 12px;
-}
-
-/* Cards inside pages: white sleeves with ink borders */
-.look-album .tip-group,
-.look-album .neighbor-area,
-.look-album .container-setup-card,
-.look-album .rotation-area {
-  background: #fff; color: var(--al-ink); border: 3px solid var(--al-ink); border-radius: 10px;
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--al-blue), 3px 3px 0 var(--al-rule);
-  padding: 14px 16px;
-}
-.look-album .tip-group { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--al-gold), 3px 3px 0 var(--al-rule); }
-.look-album .rotation-area { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--al-green-light, #4f7a5e), 3px 3px 0 var(--al-rule); }
-.look-album .tip-item { color: var(--al-ink); border-bottom: 1px dashed var(--al-rule); }
-
-/* Neighbor check */
-.look-album .neighbor-conflict { color: var(--al-red); }
-.look-album .neighbor-helpful { color: #2f5f2a; }
-.look-album .neighbor-conflict,
-.look-album .neighbor-helpful { background: transparent; }
-.look-album .neighbor-empty,
-.look-album .rotation-empty,
-.look-album .rotation-ok,
-.look-album .rotation-next,
-.look-album .rotation-check { color: var(--al-ink); }
-
-/* Tables: shopping list, layout table */
-.look-album .shopping-table,
-.look-album .garden-layout-table {
-  width: 100%; border-collapse: collapse; background: #fff; color: var(--al-ink);
-  border: 3px solid var(--al-ink); font-family: var(--font-body);
-}
-.look-album .shopping-table th,
-.look-album .shopping-table td,
-.look-album .garden-layout-table th,
-.look-album .garden-layout-table td {
-  border-bottom: 1px solid var(--al-rule); padding: 6px 10px; color: var(--al-ink); text-align: left;
-}
-.look-album .shopping-table thead th,
-.look-album .garden-layout-table thead th {
-  background: var(--al-green); color: #fff; font-family: var(--font-body); font-weight: 400;
-  letter-spacing: 0.02em; text-transform: none;
-}
-.look-album .shopping-table td:last-child,
-.look-album .garden-layout-table td:last-child { font-family: var(--font-body); font-variant-ligatures: none; }
-.look-album .shopping-table tbody tr:nth-child(even) td,
-.look-album .garden-layout-table tbody tr:nth-child(even) td { background: #fbf6e6; }
-
-/* Buttons inside sections: album pill buttons */
-.look-album .result-content-section .btn,
-.look-album .rotation-actions button,
-.look-album .rotation-swaps button,
-.look-album .sketch-add-btn,
-.look-album .garden-chat-form button[type="submit"] {
-  font-family: var(--font-body); font-weight: 400; color: var(--al-ink); background: var(--al-gold);
-  border: 3px solid var(--al-ink); border-radius: 30px; box-shadow: 0 3px 0 var(--al-ink); padding: 4px 16px; cursor: pointer;
-}
-.look-album .result-content-section .btn:hover,
-.look-album .rotation-actions button:hover,
-.look-album .rotation-swaps button:hover,
-.look-album .sketch-add-btn:hover,
-.look-album .garden-chat-form button[type="submit"]:hover { background: #f0bf55; }
-.look-album .result-content-section button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-/* BedEditor: plant-group cards, steppers, add-group fields, toggles, table, meta */
-.look-album .bed-editor,
-.look-album .garden-sketch-editor { color: var(--al-ink); }
-.look-album .garden-sketch-editor {
-  background: var(--al-page); border: 3px solid var(--al-green-dark); border-radius: 12px; padding: 14px 16px; margin-top: 16px;
-}
-.look-album .garden-sketch-editor-heading h3,
-.look-album .garden-sketch-editor-heading strong { font-family: var(--font-body); font-weight: 400; color: var(--sm-title); }
-.look-album .garden-sketch-editor-heading p,
-.look-album .garden-sketch-editor-heading span { color: #5d5142; }
-
-/* Chat panel: a notebook page */
-.look-album .garden-chat-log {
-  background: #fff; border: 3px solid var(--al-ink); border-radius: 10px;
-  background-image: repeating-linear-gradient(transparent 0 27px, #e6dcc0 27px 28px);
-}
-.look-album .garden-chat-message { border: 2px solid var(--al-ink); }
-.look-album .garden-chat-message.user { background: var(--al-green); color: #fff; }
-.look-album .garden-chat-message.assistant { background: var(--al-page); color: var(--al-ink); }
-.look-album .garden-chat-source { color: #5d5142; font-family: var(--font-body); }
-.look-album .garden-chat-source.notice { color: #6b4a00; }
-.look-album .garden-chat-empty,
-.look-album .garden-chat-pending,
-.look-album .garden-chat-count { color: #5d5142; }
-.look-album .garden-chat-count { font-family: var(--font-body); }
-.look-album .garden-chat-suggestions button,
-.look-album .garden-chat-examples button {
-  background: #fff; color: var(--al-ink); border: 2px solid var(--al-ink); border-radius: 20px; font-family: var(--font-body);
-}
-.look-album .garden-chat-suggestions button:hover,
-.look-album .garden-chat-examples button:hover { background: var(--al-gold); }
-.look-album .garden-chat-form input {
-  background: #fff; color: var(--al-ink); border: 2px solid var(--al-ink); border-radius: 8px; font-family: var(--font-body);
-}
-.look-album .garden-chat-form label { color: var(--al-ink); }
-
-@media (max-width: 860px) {
-  .album-binder { grid-template-columns: 1fr; }
-  .album-binder::before { display: none; }
-  .album-page, .album-page-left, .album-page-right { padding: 22px 18px; }
-  .album-page-left { border-bottom: 3px dashed #d6caa8; }
-}
-@media (max-width: 420px) {
-  .album-sleeves { grid-template-columns: 1fr; }
-  /* Four actions as an even 2x2 grid instead of a ragged 3 + 1. */
-  .album-toolbar { display: grid; grid-template-columns: 1fr 1fr; }
-  .album-btn { text-align: center; }
-}
-@media print {
-  .look-album, .look-album .result-shell-section { background: #fff !important; color: #000; }
-  .album-binder, .album-box, .look-album .result-content-section, .look-album .tip-group, .look-album .neighbor-area, .look-album .rotation-area, .look-album .album-card {
-    box-shadow: none !important; background: #fff !important; color: #000; border-color: #000;
+/* The results page as a collector's album: the plan, its cards, and the season's progress. */
+@layer app {
+  .look-album {
+    padding-bottom: 32px;
+    background: var(--sm-cloth);
   }
-  .look-album h2, .look-album h3, .look-album .album-headline { color: #000 !important; }
-  .look-album .shopping-table thead th, .look-album .garden-layout-table thead th {
-    background: #fff !important; color: #000 !important; border-bottom: 2px solid #000;
+
+  .album-dash {
+    padding: 16px 0 8px;
   }
-  .look-album .shopping-table tbody tr:nth-child(even) td,
-  .look-album .garden-layout-table tbody tr:nth-child(even) td { background: #fff !important; }
-  body:has(.look-album) { background: #fff !important; background-image: none !important; }
-}
 
+  .album-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: var(--sm-space-5);
+  }
 
+  /* The open binder: what this plan is, then the garden across the whole page. */
+  .album-binder {
+    padding: 0;
+    /* Tables in here should scroll before they split a word. */
+    overflow-wrap: break-word;
+  }
 
-/* Phones: bed editor controls stack into one column so nothing runs off the page. */
-@media (max-width: 560px) {
-  .look-album.look-album .sketch-add-btn { width: 100%; }
-}
+  .album-page {
+    min-width: 0;
+    padding: 32px 36px 24px;
+  }
 
+  .album-page + .album-page {
+    padding: 24px 36px 32px;
+    border-top: 3px dashed var(--sm-rule);
+  }
 
-/* ===== Results layout: spread → plant cards → quests + level → notes tabs → chat ===== */
-.look-album .album-binder { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); }
-.look-album .album-binder::before { left: calc(100% * 0.85 / 2.25); }
-.look-album .album-page-title,
-.look-album .album-section-title,
-.look-album .notes-tabs-title {
-  font-family: var(--font-display); font-weight: 400; color: var(--sm-title); margin: 0 0 12px; font-size: 1.5rem;
-}
-.look-album .album-section-title,
-.look-album .notes-tabs-title { color: var(--al-page); }
+  /* The seed packets sit beside the title, or under it where they don't both fit. */
+  .album-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sm-space-3) 32px;
+    margin-bottom: 30px;
+  }
 
-/* Home turf: one strip of four facts under the header, divided like a seed-packet label. */
-.look-album .album-turf-chips {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0 6px;
-  border: 2px solid var(--al-ink); border-radius: 10px; background: #fffdf5; overflow: hidden;
-}
-.look-album .album-turf-chips div { padding: 10px 14px; }
-.look-album .album-turf-chips div + div { border-left: 2px dashed #d6caa8; }
-.look-album .album-turf-chips dt { font-size: 0.8rem; color: #5d5142; }
-.look-album .album-turf-chips dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.25rem; color: var(--al-green-dark); }
-@media (max-width: 560px) {
-  .look-album .album-turf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .look-album .album-turf-chips div:nth-child(3) { border-left: 0; }
-  .look-album .album-turf-chips div:nth-child(n + 3) { border-top: 2px dashed #d6caa8; }
-}
+  .album-head-text {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
 
-.look-album .album-cards-section { margin-top: 34px; }
-.look-album .album-cards-section .album-sleeves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.look-album .album-when { margin: 2px 0 6px; color: var(--al-red); font-size: 0.85rem; }
+  .album-headline {
+    color: var(--sm-title);
+    font-size: var(--sm-text-10);
+    font-weight: 400;
+    line-height: 1;
+  }
 
-.look-album .album-guide { margin: 8px 0 4px; border-top: 2px dotted #2b211866; padding-top: 6px; }
-.look-album .album-guide summary {
-  cursor: pointer; font-weight: 700; color: var(--sm-title); list-style: none; display: flex; align-items: center; gap: 6px;
-}
-.look-album .album-guide summary::-webkit-details-marker { display: none; }
-.look-album .album-guide summary::before { content: "▸"; transition: transform 0.15s ease; }
-.look-album .album-guide[open] summary::before { transform: rotate(90deg); }
-.look-album .album-guide p { margin: 6px 0; font-size: 0.88rem; }
-.look-album .album-guide dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 0.85rem; margin: 0; }
-.look-album .album-guide dt { font-weight: 700; }
-.look-album .album-guide dd { margin: 0; }
-.look-album .album-guide-note { color: var(--al-muted); }
+  .album-tally {
+    margin-top: 14px;
+    font-size: var(--sm-text-5);
+    text-wrap: balance;
+  }
 
+  .album-tally > strong {
+    color: var(--sm-action);
+  }
 
-/* Folded editor: the heading is the toggle. */
-.look-album .garden-sketch-editor > summary { cursor: pointer; list-style: none; }
-.look-album .garden-sketch-editor > summary::-webkit-details-marker { display: none; }
-.look-album .garden-sketch-editor > summary strong::after { content: " ▸"; }
-.look-album .garden-sketch-editor[open] > summary strong::after { content: " ▾"; }
-.look-album .garden-sketch-editor:not([open]) > summary { margin-bottom: 0; }
+  .album-inputs {
+    margin-top: 10px;
+    color: var(--sm-ink-muted);
+  }
 
-/* Garden notes: one tabbed panel instead of four long sections. */
-.look-album .notes-tabs { margin-top: 34px; }
-.look-album .notes-tablist { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: -3px; position: relative; z-index: 1; }
-.look-album .notes-tablist [role="tab"] {
-  border: 3px solid var(--al-ink); border-bottom: 0; border-radius: 10px 10px 0 0; background: #d9cda9;
-  color: var(--al-ink); font: inherit; font-weight: 700; padding: 8px 16px; cursor: pointer;
-}
-.look-album .notes-tablist [role="tab"][aria-selected="true"] { background: var(--al-page); }
-.look-album .notes-panel {
-  border: 3px solid var(--al-ink); border-radius: 0 12px 12px 12px; background: var(--al-page); padding: 4px 0 0;
-}
-.look-album .notes-panel:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 2px; }
-/* Sections inside a tab drop their own card frame and number; the tab names them. */
-.look-album .notes-panel > .result-content-section { margin: 0; border: 0; box-shadow: none; background: transparent; }
-.look-album .notes-panel .result-section-heading > span,
-.look-album .garden-helper .result-section-heading > span { display: none; }
+  .album-amounts {
+    margin-top: 18px;
+  }
 
-@media (max-width: 900px) {
-  .look-album .album-binder { grid-template-columns: minmax(0, 1fr); }
-  .look-album .album-binder::before { display: none; }
-  .look-album .album-cards-section .album-sleeves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .look-album .album-cards-section .album-sleeves { grid-template-columns: minmax(0, 1fr); }
-  .look-album .notes-tablist [role="tab"] { padding: 6px 10px; font-size: 0.85rem; }
-}
-@media print {
-  .look-album .notes-panel[hidden] { display: block !important; }
-  .look-album .notes-panel { border: 0; }
-}
+  .album-lead {
+    max-width: 70ch;
+    line-height: 1.55;
+  }
 
-/* Card art is a still, fully grown plant; only the totals row moves. */
-.album-art { position: relative; }
+  /* Home turf: one strip of four facts, divided like a seed-packet label. */
+  .album-turf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 18px 0 6px;
+    overflow: hidden;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-field);
+  }
 
-/* Clicking a garden patch spotlights its card. */
-.album-card.is-spotlit { animation: album-spotlight 2.4s ease-out; }
-@keyframes album-spotlight {
-  0%, 60% { outline: 4px solid var(--al-gold); outline-offset: 4px; box-shadow: 0 0 0 10px #f4c04255; }
-  100% { outline: 4px solid transparent; outline-offset: 4px; }
-}
+  .album-turf > div {
+    padding: 10px 14px;
+  }
 
+  .album-turf > div + div {
+    border-left: 2px dashed var(--sm-rule);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .album-card.is-spotlit { animation: none; outline: 4px solid var(--al-gold); outline-offset: 4px; }
-}
+  .album-turf dt {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
 
-.garden-helper { margin-top: 28px; }
+  .album-turf dd {
+    margin-top: 2px;
+    color: var(--sm-title);
+    font-size: var(--sm-text-6);
+  }
 
-/* Header on top, sketch below across the whole page, so the garden has room to draw big. */
-.look-album .album-binder.album-binder-stacked { grid-template-columns: minmax(0, 1fr); }
-.look-album .album-binder.album-binder-stacked::before { display: none; }
-.look-album .album-binder-stacked .album-page-left { padding: 32px 36px 24px; border-bottom: 3px dashed #d6caa8; }
-.look-album .album-binder-stacked .album-page-right { padding: 24px 36px 32px; }
-.look-album .album-binder-stacked .album-lead { max-width: 70ch; }
-@media (max-width: 760px) {
-  .look-album .album-binder-stacked .album-page-left,
-  .look-album .album-binder-stacked .album-page-right { padding: 22px 18px; }
-}
+  .album-frost {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-selected);
+  }
 
-/* Garden helper on phones: the question gets its own full-width row. */
-@media (max-width: 560px) {
-  .look-album .garden-chat-form { flex-wrap: wrap; }
-  .look-album .garden-chat-form input { flex: 1 1 100%; }
-  .look-album .garden-chat-form .garden-chat-count { margin-right: auto; }
-  .look-album .garden-chat-form button[type="submit"] { flex: 0 0 auto; width: auto; }
-}
+  .album-page-title,
+  .album-section-title {
+    margin-bottom: var(--sm-space-4);
+    color: var(--sm-title);
+    font-size: var(--sm-text-7);
+    font-weight: 400;
+  }
 
-/* Edit plant groups: one compact editable table, columns only as wide as their contents. */
-/* Full width: Plant takes the spare room; the number columns stay as wide as their inputs. */
-.look-album .plant-group-table { width: 100%; }
-.look-album .plant-group-table th,
-.look-album .plant-group-table td { white-space: nowrap; vertical-align: middle; padding: 8px 14px; }
-.look-album .plant-group-table thead th:nth-child(2) { width: 32%; }
-.look-album .plant-group-table .ui-select-trigger { width: 100%; }
-.look-album .plant-group-table tfoot td { background: #fbf6e6; border-top: 2px dashed var(--al-rule); padding-block: 12px; }
-.look-album .plant-group-table .sketch-add-btn { width: 100%; margin: 0; }
-.look-album .plant-group-table tbody th { font-weight: 700; }
-.number-cell { display: inline-flex; align-items: center; gap: 6px; }
-.number-cell input {
-  width: 7ch; padding: 2px 6px; -moz-appearance: textfield; border: 2px solid var(--al-ink, #2b2118); border-radius: 6px;
-  background: #fffdf5; color: inherit; font: inherit; font-weight: 700;
-}
-.number-cell input:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 1px; }
-.number-cell span { color: #5d5142; font-size: 0.85rem; }
-.plant-group-hint { display: block; color: #5d5142; font-size: 0.8rem; margin-top: 2px; }
-.number-cell input::-webkit-outer-spin-button,
-.number-cell input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  /* These sit on the cloth. */
+  .album-section-title {
+    color: var(--sm-on-action);
+  }
 
-/* Chat: the grey Tab completion sits exactly under the typed text. */
-.garden-chat-input-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
-.garden-chat-input-wrap input { flex: 1; min-width: 0; background: transparent !important; position: relative; z-index: 1; }
-.look-album .garden-chat-input-wrap { background: #fff; border-radius: 8px; }
-.garden-chat-ghost {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; white-space: pre;
-  padding: 0.6rem 0.75rem; border: 2px solid transparent; font: inherit; font-family: var(--font-body);
-  color: #b3a891; display: flex; align-items: center;
-}
-.garden-chat-ghost-typed { color: transparent; }
-.garden-chat-ghost kbd {
-  margin-left: 8px; font: 700 0.7rem/1 var(--font-body); color: #5d5142;
-  border: 1px solid #b9ad97; border-radius: 4px; padding: 2px 5px; background: #fbf6e6;
-}
+  /* Plant cards */
+  .album-cards-section {
+    margin-top: 34px;
+  }
 
-/* Starter / Ambitious: a two-way switch under the plan's title. */
-.album-amounts { display: inline-flex; margin: 8px 0 4px; border: 3px solid var(--al-ink); border-radius: 12px; overflow: hidden; background: #fff; }
-.album-amounts button {
-  padding: 4px 16px; border: 0; background: transparent; cursor: pointer;
-  font-family: var(--font-body); font-size: 1.05rem; color: var(--al-ink);
-}
-.album-amounts button + button { border-left: 3px solid var(--al-ink); }
-.album-amounts button.is-on { background: var(--al-green); color: #fff; }
-.album-amounts button:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: -3px; }
+  .album-sleeves {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sm-space-5);
+    list-style: none;
+  }
 
-/* Inside Garden notes the tab already names the section, so its own heading is dropped on screen. */
-@media screen { .notes-tabs .result-section-heading { display: none; } }
+  .album-card-name {
+    margin: 6px 0 2px;
+    font-size: var(--sm-text-6);
+    font-weight: 400;
+  }
 
-/* ===== Season progress: level banner → quests | badges → harvest shelf =====
-   A fixed structure (like Duolingo's profile cards or Steam's achievement page):
-   the content changes, the layout doesn't. */
-.album-season { margin-top: 40px; display: grid; gap: 16px; }
-.album-season > .album-section-title { margin-bottom: 0; }
+  .album-ct {
+    line-height: 1.3;
+  }
 
-.album-box {
-  background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 12px;
-  padding: 18px 20px; min-width: 0; display: flex; flex-direction: column;
-}
-.album-box-head {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px;
-  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid #2b21181f;
-}
-.album-box-head h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--sm-title); }
-.album-box-meta { font-size: 0.8rem; color: var(--al-muted); }
-.album-box-empty { margin: 0; color: var(--al-muted); }
+  .album-when {
+    margin: 2px 0 6px;
+    color: var(--sm-action);
+    font-size: var(--sm-text-3);
+  }
 
-/* Banner: who you are (level) on the left, the season in four numbers on the right. */
-.album-hero {
-  display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.6fr); align-items: center; gap: 20px 28px;
-  background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 12px; padding: 18px 22px;
-}
-.album-hero-stats {
-  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-}
-.album-hero-stats li {
-  display: grid; gap: 2px; padding: 10px 12px; border: 2px solid #2b211833; border-radius: 10px; background: #fffdf5;
-}
-.album-hero-stats strong { font-size: 1.5rem; line-height: 1.1; color: var(--al-ink); }
-.album-hero-stats small { font-size: 0.95rem; color: var(--al-muted); }
-.album-hero-stats span { font-size: 0.78rem; color: var(--al-muted); }
+  .album-stats {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 var(--sm-space-3);
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 2px dotted var(--sm-rule);
+    font-size: var(--sm-text-3);
+  }
 
-/* Quests and badges: equal columns, equal heights. */
-.look-album .album-lower { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .album-guide {
+    margin: 8px 0 4px;
+    padding-top: 6px;
+    border-top: 2px dotted var(--sm-rule);
+    font-size: var(--sm-text-3);
+  }
 
-.album-stages { display: grid; gap: 12px; }
-.album-stage-title { margin: 0 0 4px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--al-red); }
-.album-quests { list-style: none; margin: 0; padding: 0; }
-.album-quests li {
-  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 2px; border-bottom: 1px dashed #2b211833;
-}
-.album-quests li:last-child { border-bottom: 0; }
-.album-quests input { width: 18px; height: 18px; margin: 0; accent-color: var(--al-green); flex-shrink: 0; cursor: pointer; }
-.album-quests label { flex: 1; min-width: 0; cursor: pointer; }
-.album-quests li.done label { text-decoration: line-through; color: var(--al-muted); }
-.album-quest-xp {
-  flex-shrink: 0; font-size: 0.72rem; color: var(--al-ink); background: #f6d98a; border: 2px solid var(--al-ink);
-  border-radius: 999px; padding: 1px 8px;
-}
-.album-quests li.done .album-quest-xp { background: transparent; color: var(--al-muted); border-color: #2b211855; }
-/* Pinned to the card's bottom, so a short list still ends level with the badges. */
-.album-quests-foot { margin-top: auto; padding-top: 12px; display: grid; gap: 12px; }
-.album-quests-progress { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 2px solid #2b21181f; }
-.album-quests-progress span { flex-shrink: 0; font-size: 0.8rem; color: var(--al-muted); }
-.album-mini-bar { flex: 1; height: 12px; border: 2px solid var(--al-ink); border-radius: 999px; background: #fffdf5; overflow: hidden; }
-.album-mini-bar i {
-  display: block; height: 100%; transition: width 0.3s;
-  background: repeating-linear-gradient(90deg, #7cc35a 0 12px, #5ea53e 12px 16px);
-}
-.album-quests-more {
-  justify-self: start; padding: 0; border: 0; background: none; cursor: pointer;
-  font: inherit; font-weight: 700; color: var(--sm-title); text-decoration: underline; text-underline-offset: 3px;
-}
+  .album-guide > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--sm-space-2);
+    min-height: 24px;
+    color: var(--sm-title);
+    font-size: var(--sm-text-4);
+    list-style: none;
+    cursor: pointer;
+  }
 
-/* Harvest shelf: the finished set standing on a ledge. */
-.album-totals-row {
-  position: relative; list-style: none; margin: 0; padding: 4px 0 14px;
-  display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 8px 12px;
-}
-.album-totals-row::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
-  background: #a8774a; border-radius: 3px; box-shadow: inset 0 -3px 0 #6f4b2c;
-}
-.album-totals-row li { display: grid; justify-items: center; align-content: end; width: 92px; padding-bottom: 6px; text-align: center; }
-.album-totals-count { font-size: 0.85rem; }
-.album-totals-name { font-size: 0.78rem; color: var(--al-muted); }
-.album-totals-row li.stamped .album-totals-name { color: var(--sm-title); font-weight: 700; }
+  .album-guide > summary::-webkit-details-marker {
+    display: none;
+  }
 
-@media (max-width: 900px) {
-  .album-hero { grid-template-columns: minmax(0, 1fr); }
-  .look-album .album-lower { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .album-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .album-totals-row li { width: 80px; }
-}
+  .album-guide > summary::before {
+    content: "▸";
+    transition: transform var(--sm-fast) ease;
+  }
+
+  .album-guide[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  .album-guide > p {
+    margin: 6px 0;
+  }
+
+  .album-guide > dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+  }
+
+  .album-guide-note {
+    color: var(--sm-ink-muted);
+  }
+
+  .album-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sm-space-1);
+    margin-top: auto;
+    padding-top: var(--sm-space-3);
+  }
+
+  .album-stamp {
+    flex: 1 1 auto;
+    min-height: 32px;
+    padding: 3px 4px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-s);
+    background: var(--sm-page);
+    color: var(--sm-ink);
+    font: inherit;
+    font-size: var(--sm-text-2);
+    cursor: pointer;
+  }
+
+  .album-stamp[aria-pressed="true"] {
+    background: var(--sm-cloth);
+    color: var(--sm-on-action);
+  }
+
+  /* Season progress: a banner, then quests beside badges, then the finished set. The content
+     changes, the layout doesn't. */
+  .album-season {
+    display: grid;
+    gap: var(--sm-space-5);
+    margin-top: 40px;
+  }
+
+  .album-season > .album-section-title {
+    margin-bottom: 0;
+  }
+
+  .album-box {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    overflow-wrap: break-word;
+  }
+
+  .album-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px var(--sm-space-4);
+    margin-bottom: var(--sm-space-4);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--sm-rule);
+  }
+
+  .album-box-head > h3 {
+    color: var(--sm-title);
+    font-size: var(--sm-text-6);
+    font-weight: 400;
+  }
+
+  .album-box-meta,
+  .album-box-empty {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  .album-hero {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 1.6fr);
+    align-items: center;
+    gap: 20px 28px;
+    padding: 18px 22px;
+  }
+
+  .album-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    list-style: none;
+  }
+
+  .album-hero-stats > li {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border: var(--sm-border-thin) solid var(--sm-rule);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-field);
+  }
+
+  .album-hero-stats strong {
+    font-size: var(--sm-text-7);
+    line-height: 1.1;
+  }
+
+  .album-hero-stats small {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-4);
+  }
+
+  .album-hero-stats span {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-2);
+  }
+
+  /* Equal columns, equal heights. */
+  .album-lower {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sm-space-5);
+  }
+
+  .album-stages {
+    display: grid;
+    gap: var(--sm-space-4);
+  }
+
+  .album-stage-title {
+    margin-bottom: 4px;
+    color: var(--sm-action);
+    font-size: var(--sm-text-2);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .album-quests {
+    list-style: none;
+  }
+
+  .album-quests > li {
+    padding: 5px 2px;
+    border-bottom: 1px dashed var(--sm-rule);
+  }
+
+  .album-quests > li:last-child {
+    border-bottom: 0;
+  }
+
+  .album-quest-done {
+    color: var(--sm-ink-muted);
+    text-decoration: line-through;
+  }
+
+  .album-quest-xp {
+    flex: none;
+    margin-left: auto;
+    padding: 1px 8px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-round);
+    background: var(--sm-highlight-hover);
+    font-size: var(--sm-text-2);
+  }
+
+  .album-quest-xp.is-earned {
+    border-color: var(--sm-rule);
+    background: none;
+    color: var(--sm-ink-muted);
+  }
+
+  /* At the box's bottom, so a short list still ends level with the badges. */
+  .album-quests-foot {
+    display: grid;
+    gap: var(--sm-space-4);
+    margin-top: auto;
+    padding-top: var(--sm-space-4);
+  }
+
+  .album-quests-more {
+    justify-self: start;
+  }
+
+  .album-quests-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--sm-space-4);
+    padding-top: var(--sm-space-4);
+    border-top: 2px solid var(--sm-rule);
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  .album-quests-bar {
+    flex: 1;
+  }
+
+  @media (max-width: 980px) {
+    .album-sleeves {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .album-hero,
+    .album-lower {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .album-page,
+    .album-page + .album-page {
+      padding: 22px 18px;
+    }
+
+    .album-headline {
+      font-size: var(--sm-text-9);
+    }
+  }
+
+  @media (max-width: 560px) {
+    /* Four actions as an even two by two. */
+    .album-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .album-tally {
+      font-size: var(--sm-text-4);
+    }
+
+    .album-turf,
+    .album-hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .album-turf > :nth-child(3) {
+      border-left: 0;
+    }
+
+    .album-turf > :nth-child(n + 3) {
+      border-top: 2px dashed var(--sm-rule);
+    }
+
+    .album-sleeves {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }

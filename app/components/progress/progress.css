@@ -1,109 +1,100 @@
 @layer base, legacy, ui, app;
 
-@layer legacy {
+/* The gardener's level, and the badge case. */
+@layer app {
+  .gardener-level {
+    display: flex;
+    align-items: center;
+    gap: var(--sm-space-5);
+    min-width: 0;
+  }
 
-.gardener-level {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  min-width: 0;
-}
+  .gardener-level-text {
+    flex: 1;
+    min-width: 0;
+  }
 
-.gardener-level-text {
-  flex: 1;
-  min-width: 0;
-}
+  .gardener-level-num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: 50%;
+    background: var(--sm-highlight);
+    box-shadow: var(--sm-shadow-raised);
+    font-size: var(--sm-text-8);
+  }
 
-.gardener-level-num {
-  display: grid;
-  place-items: center;
-  width: 68px;
-  height: 68px;
-  flex-shrink: 0;
-  border: 3px solid var(--al-ink);
-  border-radius: 50%;
-  background: var(--al-gold);
-  color: var(--al-ink);
-  font-size: 1.9rem;
-  font-weight: 700;
-  box-shadow: 3px 3px 0 var(--al-ink);
-}
+  .gardener-kicker {
+    color: var(--sm-action);
+    font-size: var(--sm-text-2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 
-.gardener-kicker {
-  margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--al-red);
-}
+  .gardener-title {
+    margin-bottom: 8px;
+    color: var(--sm-title);
+    font-size: var(--sm-text-7);
+    font-weight: 400;
+    line-height: 1.1;
+  }
 
-.gardener-level h3 {
-  margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.6rem;
-  line-height: 1.1;
-  color: var(--sm-title);
-}
+  .gardener-xp {
+    margin-top: 6px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
 
-.gardener-xp {
-  margin: 6px 0 0;
-  font-size: 0.82rem;
-  color: var(--al-muted);
-}
+  /* Always a full three by three. Rows share the box's height, to end level with the quests beside it. */
+  .gardener-badges {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--sm-space-3);
+    list-style: none;
+  }
 
-/* Badge case: always a full 3 × 3 grid of equal tiles. */
-.gardener-badges {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* Rows share the card's height, so the grid ends level with the quests beside it. */
-  grid-auto-rows: 1fr;
-  flex: 1;
-  gap: 8px;
-}
+  .gardener-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sm-space-2);
+    min-width: 0;
+    min-height: 64px;
+    padding: 8px 6px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-l);
+    background: var(--sm-field);
+    font-size: var(--sm-text-3);
+    line-height: 1.15;
+    text-align: center;
+  }
 
-.gardener-badges li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  min-height: 64px;
-  padding: 8px 6px;
-  text-align: center;
-  border: 2px solid var(--al-ink);
-  border-radius: 10px;
-  background: #fffdf5;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
+  .gardener-badge-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: 50%;
+    background: var(--sm-highlight);
+  }
 
-.gardener-badges li.locked {
-  border: 2px dashed #2b211866;
-  background: transparent;
-  color: var(--al-muted);
-}
+  .gardener-badge.is-locked {
+    border-color: var(--sm-rule);
+    border-style: dashed;
+    background: none;
+    color: var(--sm-ink-muted);
+  }
 
-.gardener-badge-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 2px solid var(--al-ink);
-  background: var(--al-gold);
-  font-size: 0.85rem;
-}
-
-.gardener-badges li.locked .gardener-badge-icon {
-  border-color: #2b211866;
-  background: #e6dcc2;
-}
-
+  .is-locked > .gardener-badge-icon {
+    border-color: var(--sm-rule);
+    background: var(--sm-track);
+  }
 }

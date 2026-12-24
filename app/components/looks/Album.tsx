@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
+import { Button, Card, Checkbox, Progress, SegmentedControl } from "@soilmate/ui";
 import { getPlantSectionSizes } from "../../../lib/garden-layout";
 import { groupGuideByTiming, slugify, startingAmountLabel } from "../../../lib/garden-plan";
 import { frostTonight } from "../../../lib/climate";
@@ -15,13 +16,21 @@ import { recordProgress, showNotice } from "../progress/store";
 import PixelSprite from "../PixelSprite";
 import SeedPacketFan from "./SeedPacketFan";
 import type { LookDashboardProps } from "./types";
+import "../card-frame.art.css";
 import "./album.css";
+import "./album-legacy.css";
+import "./album.art.css";
 
 const STAMPS: { id: Stamp; label: string }[] = [
   { id: "planted", label: "Planted" },
   { id: "growing", label: "Growing" },
   { id: "harvested", label: "Harvested" },
 ];
+
+const AMOUNTS = [
+  { value: "starter", label: "Starter", title: "A manageable first planting" },
+  { value: "ambitious", label: "Ambitious", title: "Every bed planted full" },
+] as const;
 
 type Rarity = "Easy" | "Patient" | "Common";
 const RARITY_COLORS: Record<Rarity, { rar: string; bg: string }> = {
@@ -181,88 +190,86 @@ export default function AlbumDashboard({
   const foldsQuests = questCount > QUEST_PREVIEW;
   let questsShown = 0;
   const questsBox = (
-    <section className="album-box album-quests-box" aria-labelledby="album-season-title">
-      <div className="album-box-head">
-        <h3 id="album-season-title">Season quests</h3>
-        <span className="album-box-meta">+{QUEST_XP} XP each</span>
-      </div>
-      {levels.length ? (
-        <div className="album-stages">
-          {levels.map((level) => {
-            const items = showAllQuests ? level.items : level.items.slice(0, Math.max(0, QUEST_PREVIEW - questsShown));
-            questsShown += items.length;
-            if (!items.length) return null;
-            const verb = level.key === "now" ? "Plant" : level.key === "next_month" ? "Get ready to plant" : "Plan to plant";
-            return (
-              <div key={level.key} className="album-stage">
-                <h4 className="album-stage-title px">{levelTitle(level.key, level.items)}</h4>
-                <ul className="album-quests">
-                  {items.map((item) => {
-                    const done = quests.includes(item.plantName.toLowerCase());
-                    const id = `quest-${level.key}-${item.plantName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-                    return (
-                      <li key={item.plantName} className={done ? "done" : undefined}>
-                        <input id={id} type="checkbox" checked={done} onChange={() => handleQuest(item.plantName)} />
-                        <label htmlFor={id}>{verb} {item.plantName}</label>
-                        <span className="album-quest-xp px" aria-hidden="true">+{QUEST_XP}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            );
-          })}
+    <Card asChild className="album-box">
+      <section aria-labelledby="album-season-title">
+        <div className="album-box-head">
+          <h3 id="album-season-title">Season quests</h3>
+          <span className="album-box-meta">+{QUEST_XP} XP each</span>
         </div>
-      ) : (
-        <p className="album-box-empty">No planting windows yet.</p>
-      )}
-      {questCount ? (
-        <div className="album-quests-foot">
-          {foldsQuests ? (
-            <button
-              type="button"
-              className="album-quests-more no-print"
-              aria-expanded={showAllQuests}
-              onClick={() => setShowAllQuests((open) => !open)}
-            >
-              {showAllQuests ? "Show fewer" : `Show all ${questCount} quests`}
-            </button>
-          ) : null}
-          <div className="album-quests-progress">
-            <div
-              className="album-mini-bar"
-              role="progressbar"
-              aria-label="Season quests done"
-              aria-valuemin={0}
-              aria-valuemax={questCount}
-              aria-valuenow={questsDone}
-            >
-              <i style={{ width: `${Math.round((questsDone / questCount) * 100)}%` }} />
-            </div>
-            <span className="px">
-              {questsDone === questCount ? "All quests done!" : `${(questCount - questsDone) * QUEST_XP} XP left to earn`}
-            </span>
+        {levels.length ? (
+          <div className="album-stages">
+            {levels.map((level) => {
+              const items = showAllQuests ? level.items : level.items.slice(0, Math.max(0, QUEST_PREVIEW - questsShown));
+              questsShown += items.length;
+              if (!items.length) return null;
+              const verb = level.key === "now" ? "Plant" : level.key === "next_month" ? "Get ready to plant" : "Plan to plant";
+              return (
+                <div key={level.key} className="album-stage">
+                  <h4 className="album-stage-title px">{levelTitle(level.key, level.items)}</h4>
+                  <ul className="album-quests">
+                    {items.map((item) => {
+                      const done = quests.includes(item.plantName.toLowerCase());
+                      return (
+                        <li key={item.plantName}>
+                          <Checkbox
+                            checked={done}
+                            onCheckedChange={() => handleQuest(item.plantName)}
+                            label={<span className={done ? "album-quest-done" : undefined}>{verb} {item.plantName}</span>}
+                          >
+                            <span className={`album-quest-xp px${done ? " is-earned" : ""}`} aria-hidden="true">+{QUEST_XP}</span>
+                          </Checkbox>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
-        </div>
-      ) : null}
-    </section>
+        ) : (
+          <p className="album-box-empty">No planting windows yet.</p>
+        )}
+        {questCount ? (
+          <div className="album-quests-foot">
+            {foldsQuests ? (
+              <Button
+                variant="text"
+                className="album-quests-more no-print"
+                aria-expanded={showAllQuests}
+                onClick={() => setShowAllQuests((open) => !open)}
+              >
+                {showAllQuests ? "Show fewer" : `Show all ${questCount} quests`}
+              </Button>
+            ) : null}
+            <div className="album-quests-progress">
+              <div className="album-quests-bar">
+                <Progress label="Season quests done" value={(questsDone / questCount) * 100} />
+              </div>
+              <span className="px">
+                {questsDone === questCount ? "All quests done!" : `${(questCount - questsDone) * QUEST_XP} XP left to earn`}
+              </span>
+            </div>
+          </div>
+        ) : null}
+      </section>
+    </Card>
   );
 
   return (
-    <section className="look-dashboard album-dash" aria-labelledby="album-headline">
+    <section className="album-dash" aria-labelledby="album-headline">
       <div className="album-toolbar no-print" role="toolbar" aria-label="Plan actions">
         {canShuffle ? (
-          <button type="button" className="album-btn" onClick={onShuffle}>Shuffle</button>
+          <Button variant="secondary" onClick={onShuffle}>Shuffle</Button>
         ) : null}
-        <button type="button" className="album-btn" onClick={onCalendar}>Add to calendar</button>
-        <button type="button" className="album-btn" onClick={onPrint}>Print</button>
-        <button type="button" className="album-btn" onClick={() => downloadBackup()}>Download backup</button>
-        <a className="album-btn album-btn-ghost" href={editHref}>Edit inputs</a>
+        <Button variant="secondary" onClick={onCalendar}>Add to calendar</Button>
+        <Button variant="secondary" onClick={onPrint}>Print</Button>
+        <Button variant="secondary" onClick={() => downloadBackup()}>Download backup</Button>
+        <Button variant="ghost" asChild><a href={editHref}>Edit inputs</a></Button>
       </div>
 
       {/* 1. The spread: what this plan is (top) and the garden itself, full width, below it. */}
-      <div className="album-binder album-binder-stacked">
-        <div className="album-page album-page-left">
+      <Card variant="sheet" className="album-binder">
+        <div className="album-page">
           <header className="album-head">
             <div className="album-head-text">
               <h1 id="album-headline" className="album-headline">{headline}</h1>
@@ -279,20 +286,8 @@ export default function AlbumDashboard({
                 </p>
               ) : null}
               {amounts && onAmountsChange ? (
-                <div className="album-amounts no-print" role="radiogroup" aria-label="How many plants">
-                  {(["starter", "ambitious"] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      role="radio"
-                      aria-checked={amounts === mode}
-                      className={amounts === mode ? "is-on" : undefined}
-                      onClick={() => onAmountsChange(mode)}
-                      title={mode === "starter" ? "A manageable first planting" : "Every bed planted full"}
-                    >
-                      {mode === "starter" ? "Starter" : "Ambitious"}
-                    </button>
-                  ))}
+                <div className="album-amounts no-print">
+                  <SegmentedControl label="How many plants" value={amounts} onValueChange={onAmountsChange} options={AMOUNTS} />
                 </div>
               ) : null}
             </div>
@@ -303,7 +298,7 @@ export default function AlbumDashboard({
           {/* Starter plans all share one generic summary, so only an AI plan's own summary is shown. */}
           {plan.summary && !warning ? <p className="album-lead">{plan.summary}</p> : null}
           {climate ? (
-            <dl className="album-turf-chips" aria-label="Home turf">
+            <dl className="album-turf" aria-label="Home turf">
               <div><dt>Zone</dt><dd className="px">{climate.hardinessZone || "Unknown"}</dd></div>
               {climate.frost ? (
                 <>
@@ -319,7 +314,7 @@ export default function AlbumDashboard({
           ) : null}
         </div>
 
-        <div className="album-page album-page-right">
+        <div className="album-page">
           <section aria-labelledby="album-plot-title">
             <h2 id="album-plot-title" className="album-page-title">Your garden</h2>
             <BedEditor
@@ -334,7 +329,7 @@ export default function AlbumDashboard({
             />
           </section>
         </div>
-      </div>
+      </Card>
 
       {/* 2. The cards: one per plant, each with its own planting guide. */}
       <section className="album-cards-section" aria-labelledby="album-cards-title">
@@ -349,7 +344,7 @@ export default function AlbumDashboard({
             const sizes = sectionSizes[key] || [];
             const style = { "--rar": colors.rar, "--bg": colors.bg } as CSSProperties;
             return (
-              <li key={key} className="album-card" style={style}>
+              <li key={key} className="card-frame album-card" data-surface="day" style={style}>
                 <span className="album-rarity px">{card.rarity}</span>
                 {activeLabel ? <span className={`album-stamp-mark is-${active}`} aria-hidden="true">{activeLabel}</span> : null}
                 <div className="album-art" aria-hidden="true">
@@ -392,7 +387,7 @@ export default function AlbumDashboard({
                     <button
                       key={stamp.id}
                       type="button"
-                      className="album-stamp-btn px"
+                      className="album-stamp px"
                       aria-pressed={active === stamp.id}
                       onClick={() => handleStamp(key, stamp.id)}
                     >
@@ -410,7 +405,7 @@ export default function AlbumDashboard({
       <section className="album-season" aria-labelledby="album-season-heading">
         <h2 id="album-season-heading" className="album-section-title">Season progress</h2>
 
-        <div className="album-hero">
+        <Card className="album-hero">
           <GardenerLevel />
           <ul className="album-hero-stats">
             <li>
@@ -430,7 +425,7 @@ export default function AlbumDashboard({
               <span>Plants to grow</span>
             </li>
           </ul>
-        </div>
+        </Card>
 
         <div className="album-lower">
           {questsBox}
@@ -438,21 +433,23 @@ export default function AlbumDashboard({
         </div>
 
         {/* The whole set fully grown, the only moving sprites on the page. */}
-        <section className="album-box album-totals" aria-labelledby="album-totals-title">
-          <div className="album-box-head">
-            <h3 id="album-totals-title">Your set at harvest</h3>
-            <span className="album-box-meta">Stamp each card as you plant to earn XP</span>
-          </div>
-          <ul className="album-totals-row">
-            {cards.map((card, index) => (
-              <li key={card.name} className={stamps[card.name.toLowerCase()] ? "stamped" : undefined}>
-                <PixelSprite plantName={card.name} motion="sway" delay={index * 0.2} />
-                <span className="album-totals-count px">×{card.quantity}</span>
-                <span className="album-totals-name">{card.name}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Card asChild className="album-box">
+          <section aria-labelledby="album-totals-title">
+            <div className="album-box-head">
+              <h3 id="album-totals-title">Your set at harvest</h3>
+              <span className="album-box-meta">Stamp each card as you plant to earn XP</span>
+            </div>
+            <ul className="album-totals">
+              {cards.map((card, index) => (
+                <li key={card.name} className={stamps[card.name.toLowerCase()] ? "stamped" : undefined}>
+                  <PixelSprite plantName={card.name} motion="sway" delay={index * 0.2} />
+                  <span className="album-totals-count px">×{card.quantity}</span>
+                  <span className="album-totals-name">{card.name}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Card>
       </section>
     </section>
   );

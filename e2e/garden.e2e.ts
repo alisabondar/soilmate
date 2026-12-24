@@ -228,8 +228,8 @@ test("sample gardens float without a lawn, and tabs name the beds instead of a l
 
 const stampButton = (page: Page, card: number, name: string) =>
   page.locator(".album-card").nth(card).getByRole("button", { name, exact: true });
-const pressedStamps = (page: Page) => page.locator('.album-stamp-btn[aria-pressed="true"]');
-const doneQuests = (page: Page) => page.locator(".album-quests input:checked");
+const pressedStamps = (page: Page) => page.locator('.album-stamp[aria-pressed="true"]');
+const doneQuests = (page: Page) => page.locator('.album-quests [role="checkbox"][aria-checked="true"]');
 const xp = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("soilmate_progress") ?? "{}").xp as number);
 
 test("stamps, quests and XP survive swapping a plant", async ({ page }) => {
@@ -237,7 +237,7 @@ test("stamps, quests and XP survive swapping a plant", async ({ page }) => {
   const beforeStamps = await page.evaluate(() => sessionStorage.getItem("soilmate_planner_result") ?? "");
   const cards = await page.locator(".album-card").count();
   for (let index = 0; index < cards; index += 1) await stampButton(page, index, "Planted").click();
-  const quests = page.locator(".album-quests input");
+  const quests = page.locator(".album-quests").getByRole("checkbox");
   for (let index = 0; index < cards; index += 1) await quests.nth(index).check();
 
   // Swap the first plant: only its own card starts over.

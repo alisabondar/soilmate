@@ -1,0 +1,241 @@
+@layer base, legacy, ui, app;
+
+/* The album's drawings: seed packets, trading cards, the quest bar and the harvest shelf. */
+@layer app {
+  .album-packets {
+    display: flex;
+    margin-inline: auto;
+    padding: 22px 28px 14px;
+    list-style: none;
+  }
+
+  /* Fanned out like a hand of cards. */
+  .album-packet {
+    --off: calc(var(--i) - (var(--n) - 1) / 2);
+    position: relative;
+    width: 122px;
+    margin-inline: -8px;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-radius: var(--sm-radius-s) var(--sm-radius-s) var(--sm-radius-l) var(--sm-radius-l);
+    background: #fbf4df;
+    box-shadow: 0 6px 0 var(--sm-frame);
+    transform: rotate(calc(var(--off) * 6deg)) translateY(calc(var(--off) * var(--off) * 5px));
+  }
+
+  .album-packet-top {
+    height: 30px;
+    padding: 5px 8px 0;
+    background: var(--rar);
+    color: #fff;
+    font-size: var(--sm-text-2);
+    clip-path: polygon(0 0, 100% 0, 100% 72%, 92% 100%, 84% 72%, 76% 100%, 68% 72%, 60% 100%, 52% 72%, 44% 100%, 36% 72%, 28% 100%, 20% 72%, 12% 100%, 4% 72%, 0 90%);
+  }
+
+  .album-packet-window {
+    display: grid;
+    place-items: end center;
+    height: 78px;
+    margin: 4px 8px 0;
+    padding-bottom: 18px;
+    overflow: hidden;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    /* An arched window. */
+    border-radius: 50% 50% var(--sm-radius-m) var(--sm-radius-m) / 28% 28% var(--sm-radius-m) var(--sm-radius-m);
+    background: linear-gradient(var(--bg) 70%, #7a5532 70% 73%, #8a6240 73%);
+  }
+
+  .album-packet-name {
+    margin: 6px 8px 0;
+    font-size: var(--sm-text-4);
+  }
+
+  .album-packet-qty {
+    margin: 0 8px 8px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-2);
+  }
+
+  /* A flat trading card in its sleeve: the frame without the shadow under it. */
+  .album-card {
+    --card-rim: var(--rar);
+    --card-drop: 0 0 0 transparent;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background: var(--sm-field);
+  }
+
+  .album-art {
+    display: grid;
+    place-items: center;
+    height: 96px;
+    overflow: hidden;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-m);
+    background: var(--bg);
+  }
+
+  .album-rarity {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: var(--sm-z-raised);
+    padding: 1px 6px;
+    border-radius: var(--sm-radius-s);
+    background: var(--rar);
+    color: #fff;
+    font-size: var(--sm-text-3);
+  }
+
+  .album-stamp-mark {
+    position: absolute;
+    top: 22px;
+    left: 16px;
+    z-index: var(--sm-z-raised);
+    padding: 0 6px;
+    border: 3px solid;
+    background: #fffc;
+    color: #3f6b35;
+    font-size: var(--sm-text-3);
+    transform: rotate(-12deg);
+  }
+
+  .album-stamp-mark.is-growing {
+    color: var(--sm-info);
+  }
+
+  .album-stamp-mark.is-harvested {
+    color: var(--sm-action);
+  }
+
+  /* Clicking a garden patch spotlights its card. */
+  .album-card.is-spotlit {
+    animation: album-spotlight 2.4s ease-out;
+  }
+
+  @keyframes album-spotlight {
+    0%, 60% {
+      outline: 4px solid var(--sm-highlight);
+      outline-offset: 4px;
+      box-shadow: 0 0 0 10px #f4c04255;
+    }
+
+    100% {
+      outline: 4px solid transparent;
+      outline-offset: 4px;
+    }
+  }
+
+  /* A striped green bar instead of the usual gold. */
+  .album-quests-bar {
+    --sm-highlight: repeating-linear-gradient(90deg, #7cc35a 0 12px, #5ea53e 12px 16px);
+    --sm-track: var(--sm-field);
+  }
+
+  /* The finished set standing on a ledge. */
+  .album-totals {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 8px 12px;
+    padding: 4px 0 14px;
+    list-style: none;
+  }
+
+  .album-totals::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 8px;
+    border-radius: var(--sm-radius-s);
+    background: #a8774a;
+    box-shadow: inset 0 -3px 0 #6f4b2c;
+  }
+
+  .album-totals > li {
+    display: grid;
+    align-content: end;
+    justify-items: center;
+    width: 92px;
+    padding-bottom: 6px;
+    text-align: center;
+  }
+
+  .album-totals-count {
+    font-size: var(--sm-text-3);
+  }
+
+  .album-totals-name {
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-2);
+  }
+
+  .album-totals > .stamped > .album-totals-name {
+    color: var(--sm-title);
+  }
+
+  @media (max-width: 560px) {
+    .album-packets {
+      padding: 16px 8px 8px;
+    }
+
+    .album-packet {
+      width: 68px;
+      margin-inline: -7px;
+      border-width: var(--sm-border-thin);
+      box-shadow: 0 4px 0 var(--sm-frame);
+    }
+
+    .album-packet-top {
+      height: 18px;
+      padding: 3px 4px 0;
+      font-size: var(--sm-text-1);
+    }
+
+    .album-packet-window {
+      height: 62px;
+      margin: 3px 4px 0;
+      padding-bottom: 8px;
+    }
+
+    /* Scale 2 instead of 3. The sprite sets its size inline, so this has to insist. */
+    .album-packet-window > .pixel-sprite {
+      --sprite-w: 32px !important;
+      --sprite-h: 48px !important;
+    }
+
+    .album-packet-name {
+      margin: 4px 4px 0;
+      font-size: var(--sm-text-2);
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .album-packet-qty {
+      margin: 1px 4px 5px;
+      font-size: var(--sm-text-1);
+    }
+
+    .album-totals > li {
+      width: 80px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .album-card.is-spotlit {
+      outline: 4px solid var(--sm-highlight);
+      outline-offset: 4px;
+      animation: none;
+    }
+  }
+
+  @media print {
+    .album-packets {
+      display: none;
+    }
+  }
+}

@@ -23,6 +23,7 @@ export default function SeedPacketFan({ packets }: { packets: SeedPacket[] }) {
         <li
           key={packet.name}
           className="album-packet"
+          data-surface="day"
           style={{ "--rar": packet.rar, "--bg": packet.bg, "--i": index, "--n": shown.length } as CSSProperties}
         >
           <div className="album-packet-top" aria-hidden="true">
