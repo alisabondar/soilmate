@@ -368,7 +368,7 @@
     }
 
     .planner-page-sheet {
-      padding: 22px 12px 21px 38px;
+      padding: 22px 12px 21px 34px;
     }
 
     .planner-title {
@@ -421,7 +421,7 @@
     /* Two in a row, or one where two would split the plants' names. */
     .plant-cards {
       grid-template-columns: repeat(auto-fill, minmax(max(136px, 34%), 1fr));
-      gap: var(--sm-space-3);
+      gap: var(--sm-space-3) var(--sm-space-2);
     }
   }
 
