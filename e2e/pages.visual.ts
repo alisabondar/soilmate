@@ -7,8 +7,14 @@ const SIZES = {
   phone: { width: 390, height: 844 },
 };
 
-async function capture(page: Page, name: string, fullPage = true) {
+/** The mouse stays where it last clicked, where a button may or may not show its hover color. */
+async function settle(page: Page) {
+  await page.mouse.move(0, 0);
   await page.evaluate(() => document.fonts.ready);
+}
+
+async function capture(page: Page, name: string, fullPage = true) {
+  await settle(page);
   // The top bar follows the scroll, so a full page taken from further down has it in the middle.
   if (fullPage) await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage });
@@ -26,7 +32,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       test(name, async ({ page }) => {
         await open(page);
         if (name.startsWith("notes-")) {
-          await page.evaluate(() => document.fonts.ready);
+          await settle(page);
           await expect(page.locator(".notes-tabs")).toHaveScreenshot(`${name}-${size}.png`);
         } else {
           await capture(page, `${name}-${size}`);
