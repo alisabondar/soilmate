@@ -1,0 +1,171 @@
+@layer base, legacy, ui, app;
+
+/* The home page's drawings: the binder cover, the feature cards and the fan of sample cards. */
+@layer app {
+  .home-cover {
+    --cover-edge: #142219;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    border: 4px solid var(--cover-edge);
+    border-radius: var(--sm-radius-l) var(--sm-radius-xl) var(--sm-radius-xl) var(--sm-radius-l);
+    background: var(--sm-frame);
+    box-shadow: 0 12px 0 var(--cover-edge), inset 0 0 0 10px var(--sm-cloth), inset 0 0 0 12px var(--cover-edge);
+  }
+
+  .home-cover-rings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    border-right: 4px solid var(--cover-edge);
+    border-radius: var(--sm-radius-m) 0 0 var(--sm-radius-m);
+    background: #1a2b21;
+  }
+
+  .home-cover-rings > span {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--cover-edge);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e6e8e2, #8a8f86 60%, #4a4e48);
+  }
+
+  .home-title {
+    text-shadow: 0 3px 0 var(--cover-edge);
+  }
+
+  .home-step-num {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--cover-edge);
+    border-radius: 50%;
+    background: var(--sm-paper);
+    box-shadow: 0 3px 0 var(--cover-edge);
+    color: var(--sm-frame);
+  }
+
+  .home-feature,
+  .home-card {
+    --card-rim: var(--rar);
+    position: relative;
+    background: var(--sm-field);
+  }
+
+  .home-feature {
+    --card-drop: 0 0 0 transparent;
+    padding: 12px 16px 18px;
+  }
+
+  .home-card {
+    --tilt: rotate(calc((var(--i) - 1.5) * 6deg));
+    --card-drop: 0 6px 0 var(--sm-frame);
+    margin-inline: -10px;
+    padding: 8px;
+    transform: var(--tilt);
+    transition: transform var(--sm-slow) ease;
+  }
+
+  .home-card:nth-child(2),
+  .home-card:nth-child(3) {
+    transform: var(--tilt) translateY(-10px);
+  }
+
+  .home-card:hover {
+    z-index: var(--sm-z-raised);
+    transform: rotate(0) translateY(-16px);
+  }
+
+  .home-feature-art,
+  .home-card-art {
+    display: grid;
+    place-items: end center;
+    overflow: hidden;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-m);
+  }
+
+  /* A wash of the card's color, so the art strip isn't an empty box. */
+  .home-feature-art {
+    height: 88px;
+    padding-bottom: 2px;
+    background: color-mix(in srgb, var(--rar) 14%, #fffaf0);
+  }
+
+  .home-card-art {
+    height: 96px;
+    padding-bottom: 4px;
+    background: var(--bg);
+  }
+
+  .home-rarity {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: var(--sm-z-raised);
+    padding: 1px 6px;
+    border-radius: var(--sm-radius-s);
+    background: var(--rar);
+    color: #fff;
+    font-size: var(--sm-text-2);
+  }
+
+  .home-card-name {
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+
+  .home-stats {
+    padding-top: 4px;
+    border-top: 2px dotted var(--sm-rule);
+    font-size: var(--sm-text-3);
+  }
+
+  .home-stats > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  /* Fanned out like a hand of cards. */
+  .home-fan {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 12px;
+    list-style: none;
+  }
+
+  @media (max-width: 560px) {
+    .home-cover {
+      grid-template-columns: 30px minmax(0, 1fr);
+    }
+
+    .home-cover-rings > span {
+      width: 18px;
+      height: 18px;
+    }
+
+    .home-fan {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 18px;
+    }
+
+    .home-card {
+      margin-inline: 2px;
+    }
+  }
+
+  /* Dark text on white, like the rest of the page on paper. */
+  @media print {
+    .home-cover {
+      --sm-highlight: var(--sm-ink);
+      background: none;
+      box-shadow: none;
+    }
+
+    .home-title {
+      text-shadow: none;
+    }
+  }
+}

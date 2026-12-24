@@ -7,6 +7,12 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* The page's width: centered, with a margin on narrow screens. */
+  .container {
+    width: min(1200px, 92%);
+    margin-inline: auto;
+  }
+
   /* For screen readers only. */
   .visually-hidden {
     position: absolute;

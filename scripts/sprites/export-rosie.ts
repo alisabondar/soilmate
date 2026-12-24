@@ -13,7 +13,7 @@ import { chromium } from "playwright-core";
 import { ROSIE_MOODS, rosie, rosie16Svg, rosieSvg } from "../../lib/rosie";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
-const CREAM = "#f3ead2"; // the app's page color (--al-page in app/theme.css)
+const CREAM = "#f3ead2"; // the app's page color (--sm-page)
 const APPLE_SIZE = 180;
 const APPLE_ROSIE = 160; // 5 x the 32-pixel grid, so every pixel stays square
 

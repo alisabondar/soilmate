@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
+import { Button } from "@soilmate/ui";
 import { backupFileName, createBackup, isBackupKey } from "../../../lib/backup";
 import "./albums.css";
 
@@ -38,13 +39,14 @@ export default function DownloadBackupButton() {
   const [note, setNote] = useState("");
   return (
     <span className="backup-download no-print">
-      <button
-        type="button"
+      <Button
+        variant="quiet"
+        size="sm"
         onClick={() => setNote(downloadBackup() ? "" : "Nothing saved yet.")}
         title="Albums live in this browser only. Keep a copy, or move them to another device."
       >
         <Download size={16} aria-hidden="true" /> Download backup
-      </button>
+      </Button>
       {note ? <span role="status">{note}</span> : null}
     </span>
   );

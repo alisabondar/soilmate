@@ -313,7 +313,7 @@ await smoothScroll("#features", { speed: 700 });
 await wait(1600);
 await smoothScroll("end", { speed: 800 });
 await wait(1200);
-await press(page.locator(".home-cta .btn"));
+await press(page.locator(".home-cta .home-start"));
 
 // ---------- Planner: three steps ----------
 await page.getByText("Step 1 of 3").waitFor();

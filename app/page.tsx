@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Button } from "@soilmate/ui";
+import { Button, Card } from "@soilmate/ui";
 import GardenDiorama from "./components/GardenDiorama";
 import NavAlbumsLink from "./components/albums/NavAlbumsLink";
 import PixelSprite from "./components/PixelSprite";
@@ -9,7 +9,9 @@ import SiteFooter from "./components/site/SiteFooter";
 import SiteTopBar from "./components/site/SiteTopBar";
 import { createExampleGardenPlan } from "../lib/garden-plan";
 import { findPlantFacts } from "../lib/plant-facts";
+import "./components/card-frame.art.css";
 import "./home.css";
+import "./home.art.css";
 
 interface HeroCard {
   plant: string;
@@ -64,7 +66,7 @@ export default function Home() {
   const examplePlan = createExampleGardenPlan();
 
   return (
-    <div className="landing-page home-album">
+    <div className="home">
       <SiteTopBar
         links={
           <>
@@ -102,88 +104,91 @@ export default function Home() {
                   ))}
                 </ol>
                 <div className="home-actions">
-                  <Link href="/planner" className="btn">
-                    Start planning
-                  </Link>
-                  <a href="#features" className="home-btn-ghost">
-                    See what you get
-                  </a>
+                  <Button size="lg" className="home-start" asChild><Link href="/planner">Start planning</Link></Button>
+                  <Button variant="ghost" size="lg" asChild><a href="#features">See what you get</a></Button>
                 </div>
               </div>
             </div>
 
             <div className="home-showcase">
-
               {examplePlan ? (
-                <figure className="home-sample">
-                  {/* Rosie peeks over the card's top edge; she introduces herself in the planner. */}
-                  <span className="home-rosie-peek" aria-hidden="true">
-                    <Rosie mood="hello" size={64} className="rosie-float" />
-                  </span>
-                  <figcaption className="home-kicker">Example garden · drag through the season</figcaption>
-                  {/* Opens in July, when most of the sample is ready to pick. */}
-                  <GardenDiorama layout={examplePlan.layout} initialMonth={6} showTasks={false} showLabels={false} />
-                </figure>
+                <Card asChild>
+                  <figure className="home-sample">
+                    {/* Rosie peeks over the card's top edge; she introduces herself in the planner. */}
+                    <span className="home-rosie-peek" aria-hidden="true">
+                      <Rosie mood="hello" size={64} className="rosie-float" />
+                    </span>
+                    <figcaption className="home-kicker">Example garden · drag through the season</figcaption>
+                    {/* Opens in July, when most of the sample is ready to pick. */}
+                    <GardenDiorama layout={examplePlan.layout} initialMonth={6} showTasks={false} showLabels={false} />
+                  </figure>
+                </Card>
               ) : null}
             </div>
           </div>
         </section>
 
-
         <section className="home-section" id="features" aria-labelledby="features-title">
-          <div className="container home-page-sheet">
+          <Card variant="sheet" className="container home-page-sheet">
             <header className="home-section-head">
-              <h2 id="features-title">Everything in your album</h2>
+              <h2 id="features-title" className="home-heading">Everything in your album</h2>
               <p>Each plan comes with the full set. No cards to trade for.</p>
             </header>
             <ul className="home-features">
               {features.map((feature) => (
-                <li key={feature.title} className="home-feature" style={{ "--rar": feature.color } as CSSProperties}>
+                <li
+                  key={feature.title}
+                  className="card-frame home-feature"
+                  data-surface="day"
+                  style={{ "--rar": feature.color } as CSSProperties}
+                >
                   <span className="home-rarity px">{feature.tag}</span>
                   <div className="home-feature-art">
                     <PixelSprite plantName={feature.sprite} scale={3} motion="sway" />
                   </div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.body}</p>
+                  <h3 className="home-feature-title">{feature.title}</h3>
+                  <p className="home-feature-body">{feature.body}</p>
                 </li>
               ))}
             </ul>
-          </div>
+          </Card>
         </section>
 
         <section className="home-section" aria-labelledby="cta-title">
-          <div className="container home-cta">
+          <Card variant="sheet" className="container home-cta">
             <div className="home-cta-text">
-              <h2 id="cta-title">Ready to plant?</h2>
-              <p>Start your album: every plant you grow becomes a card to collect.</p>
-              <Link href="/planner" className="btn">
-                Start planning
-              </Link>
+              <h2 id="cta-title" className="home-heading">Ready to plant?</h2>
+              <p className="home-cta-body">Start your album: every plant you grow becomes a card to collect.</p>
+              <Button size="lg" className="home-start" asChild><Link href="/planner">Start planning</Link></Button>
             </div>
-                <ul className="home-fan" aria-label="Sample plant cards">
-                  {heroCards.map((card, index) => (
-                    <li
-                      key={card.plant}
-                      className="home-card"
-                      style={{ "--rar": card.color, "--bg": card.bg, "--i": index } as CSSProperties}
-                    >
-                      <span className="home-rarity px">{cardDetails(card.plant).rarity}</span>
-                      <div className="home-card-art">
-                        <PixelSprite plantName={card.plant} scale={3} motion="sway" delay={index * 0.3} />
-                      </div>
-                      <p className="home-card-name">{card.plant}</p>
-                      <dl className="home-stats">
-                        {cardDetails(card.plant).stats.map(([label, value]) => (
-                          <div key={label}>
-                            <dt>{label}</dt>
-                            <dd>{value}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </li>
-                  ))}
-                </ul>
-          </div>
+            <ul className="home-fan" aria-label="Sample plant cards">
+              {heroCards.map((card, index) => {
+                const { rarity, stats } = cardDetails(card.plant);
+                return (
+                  <li
+                    key={card.plant}
+                    className="card-frame home-card"
+                    data-surface="day"
+                    style={{ "--rar": card.color, "--bg": card.bg, "--i": index } as CSSProperties}
+                  >
+                    <span className="home-rarity px">{rarity}</span>
+                    <div className="home-card-art">
+                      <PixelSprite plantName={card.plant} scale={3} motion="sway" delay={index * 0.3} />
+                    </div>
+                    <p className="home-card-name">{card.plant}</p>
+                    <dl className="home-stats">
+                      {stats.map(([label, value]) => (
+                        <div key={label}>
+                          <dt>{label}</dt>
+                          <dd>{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
         </section>
       </main>
 

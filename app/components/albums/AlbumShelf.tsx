@@ -2,19 +2,16 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { Button, Card } from "@soilmate/ui";
 import PixelSprite from "../PixelSprite";
 import type { SavedAlbum } from "../../../lib/saved-albums";
 import { deleteAlbum, openAlbum, putBackAlbum, useSavedAlbums } from "./store";
 import "./albums.css";
+import "./albums.art.css";
 
 interface AlbumShelfProps {
-  /** Hide the album that's open right now (on the results page). */
-  currentId?: string;
-  heading?: string;
   /** A control at the right end of the heading row, e.g. "Download backup". */
   action?: ReactNode;
-  /** With no albums, show a short empty shelf instead of nothing (the home page). */
-  showEmpty?: boolean;
 }
 
 function formatSaved(iso: string) {
@@ -58,9 +55,24 @@ function albumDetails(album: SavedAlbum) {
   };
 }
 
-/** Saved plans on this device; renders nothing until there is at least one, unless `showEmpty`. */
-export default function AlbumShelf({ currentId, heading = "Your albums", showEmpty = false, action }: AlbumShelfProps) {
-  const albums = useSavedAlbums().filter((album) => album.id !== currentId);
+/** The sheet the albums sit on, under the page's heading. */
+function Shelf({ action, className = "", children }: AlbumShelfProps & { className?: string; children: ReactNode }) {
+  return (
+    <Card variant="sheet" asChild>
+      <section className={`album-shelf no-print ${className}`.trim()} aria-labelledby="album-shelf-title">
+        <div className="album-shelf-head">
+          <h1 id="album-shelf-title" className="album-shelf-heading">Your albums</h1>
+          {action}
+        </div>
+        {children}
+      </section>
+    </Card>
+  );
+}
+
+/** Every plan saved on this device. */
+export default function AlbumShelf({ action }: AlbumShelfProps) {
+  const albums = useSavedAlbums();
   // Albums load from storage after the first render; wait for that so the empty shelf doesn't flash.
   const [loaded, setLoaded] = useState(false);
   useEffect(() => setLoaded(true), []);
@@ -68,72 +80,77 @@ export default function AlbumShelf({ currentId, heading = "Your albums", showEmp
   const [removed, setRemoved] = useState<SavedAlbum[]>([]);
   const lastRemoved = removed.at(-1);
   const undoRef = useRef<HTMLButtonElement>(null);
-  // The pressed Remove button is gone, so focus moves to the way back.
+  const [returnedId, setReturnedId] = useState<string>();
+  const returnedRef = useRef<HTMLButtonElement>(null);
+  // The pressed button is gone, so focus moves on: from Remove to the way back, from the last Undo to its album.
   useEffect(() => {
-    if (lastRemoved) undoRef.current?.focus();
+    (lastRemoved ? undoRef : returnedRef).current?.focus();
   }, [lastRemoved]);
   if (!albums.length && !lastRemoved) {
-    return showEmpty && loaded ? (
-      <section className="album-shelf album-shelf-empty no-print" aria-labelledby="album-shelf-title">
-        <div className="album-shelf-head">
-          <h2 id="album-shelf-title">{heading}</h2>
-        </div>
+    return loaded ? (
+      <Shelf className="album-shelf-empty">
         <p>No albums yet. Every garden you plan is saved here on this device.</p>
-      </section>
+      </Shelf>
     ) : null;
   }
   return (
-    <section className="album-shelf no-print" aria-labelledby="album-shelf-title">
-      <div className="album-shelf-head">
-        <h2 id="album-shelf-title">{heading}</h2>
-        {action}
-      </div>
+    <Shelf action={action}>
       {lastRemoved ? (
         <p className="album-shelf-undo">
           <span role="status">Removed {albumDetails(lastRemoved).plants}.</span>
-          <button
+          <Button
             ref={undoRef}
-            type="button"
+            variant="text"
+            tone="danger"
             onClick={() => {
               putBackAlbum(lastRemoved);
+              setReturnedId(lastRemoved.id);
               setRemoved((list) => list.slice(0, -1));
             }}
           >
             Undo
-          </button>
+          </Button>
         </p>
       ) : null}
-      <ul>
+      <ul className="album-shelf-list">
         {albums.map((album) => {
           const details = albumDetails(album);
           return (
-            <li key={album.id} className="album-shelf-item">
-              <button type="button" className="album-shelf-open" onClick={() => openAlbum(album)}>
-                <span className="album-shelf-art" aria-hidden="true">
-                  {details.sprites.map((name) => (
-                    <PixelSprite key={name} plantName={name} scale={2} motion="still" />
-                  ))}
-                </span>
-                <span className="album-shelf-title">{details.plants}</span>
-                <span className="album-shelf-meta">{details.meta}</span>
-                {details.kinds ? <span className="album-shelf-kinds">{details.kinds}</span> : null}
-                <span className="album-shelf-date">Saved {formatSaved(album.savedAt)}</span>
-              </button>
-              <button
-                type="button"
-                className="album-shelf-remove"
-                onClick={() => {
-                  setRemoved((list) => [...list, album]);
-                  deleteAlbum(album.id);
-                }}
-                aria-label={`Remove album ${details.plants}`}
-              >
-                Remove
-              </button>
-            </li>
+            <Card key={album.id} variant="item" asChild>
+              <li className="album-shelf-item">
+                <button
+                  ref={album.id === returnedId ? returnedRef : undefined}
+                  type="button"
+                  className="album-shelf-open"
+                  onClick={() => openAlbum(album)}
+                >
+                  <span className="album-shelf-art" aria-hidden="true">
+                    {details.sprites.map((name) => (
+                      <PixelSprite key={name} plantName={name} scale={2} motion="still" />
+                    ))}
+                  </span>
+                  <span className="album-shelf-title">{details.plants}</span>
+                  <span className="album-shelf-meta">{details.meta}</span>
+                  {details.kinds ? <span className="album-shelf-kinds">{details.kinds}</span> : null}
+                  <span className="album-shelf-date">Saved {formatSaved(album.savedAt)}</span>
+                </button>
+                <Button
+                  variant="text"
+                  size="sm"
+                  className="album-shelf-remove"
+                  onClick={() => {
+                    setRemoved((list) => [...list, album]);
+                    deleteAlbum(album.id);
+                  }}
+                  aria-label={`Remove album ${details.plants}`}
+                >
+                  Remove
+                </Button>
+              </li>
+            </Card>
           );
         })}
       </ul>
-    </section>
+    </Shelf>
   );
 }

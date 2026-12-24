@@ -1,165 +1,200 @@
 @layer base, legacy, ui, app;
 
-@layer legacy {
-/* Homepage: the cover and first pages of the Collector's Album. */
-.home-album main { padding-bottom: 48px; }
+/* The home page: the cover and first pages of the collector's album. */
+@layer app {
+  .home > main {
+    padding-bottom: 48px;
+  }
 
-/* ---------- Hero: binder cover ---------- */
-.home-hero { padding: 48px 0 32px; }
-.home-hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: stretch;
-}
-.home-cover {
-  position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr);
-  background: var(--al-green-dark); border: 4px solid #142219; border-radius: 8px 18px 18px 8px;
-  box-shadow: 0 12px 0 #142219, inset 0 0 0 10px var(--al-green), inset 0 0 0 12px #142219;
-}
-.home-cover-rings {
-  display: flex; flex-direction: column; justify-content: space-evenly; align-items: center;
-  border-right: 4px solid #142219; background: #1a2b21; border-radius: 6px 0 0 6px;
-}
-.home-cover-rings span {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #e6e8e2, #8a8f86 60%, #4a4e48);
-  border: 2px solid #142219;
-}
-.home-cover-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
-.home-kicker {
-  margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 0.85rem;
-  text-transform: uppercase; letter-spacing: 0.14em;
-}
-.landing-page h1.home-title {
-  font-family: var(--font-display); font-weight: 400; color: var(--al-page);
-  font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.12; margin: 0; text-shadow: 0 3px 0 #142219;
-}
-.home-cover-lead { color: var(--al-page); font-size: 1.05rem; line-height: 1.6; margin: 0; max-width: 46ch; }
-.home-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.home-album .home-actions .btn { padding: 12px 22px; font-size: 1.1rem; text-decoration: none; }
-.home-btn-ghost {
-  font-family: var(--font-display); color: var(--al-page); text-decoration: none; font-size: 1.05rem;
-  border: 3px solid var(--al-page); border-radius: 10px; padding: 9px 18px;
-}
-.home-btn-ghost:hover { background: #ffffff1a; }
+  .home-hero {
+    padding: 48px 0 32px;
+  }
 
-/* Three steps, inside the cover: same rhythm as the actions below them. */
-.home-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.home-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--al-page); }
-.home-steps b { display: block; color: var(--al-gold); font-size: 1.05rem; }
-.home-step-num {
-  display: grid; place-items: center; width: 36px; height: 36px;
-  background: var(--al-paper); color: var(--al-green-dark); border: 3px solid #142219; border-radius: 50%;
-  box-shadow: 0 3px 0 #142219;
-}
+  .home-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    gap: 32px;
+  }
 
-/* ---------- Showcase: the example garden, as tall as the cover ---------- */
-.home-showcase { display: grid; min-width: 0; }
-.home-showcase .home-sample { display: flex; flex-direction: column; justify-content: center; }
-.home-fan {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding-top: 12px;
-}
-.home-card {
-  background: #fff; border: 3px solid var(--al-ink); border-radius: 10px; padding: 8px; position: relative;
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--rar), 0 6px 0 #142219;
-  margin-inline: -10px; transform: rotate(calc((var(--i) - 1.5) * 6deg));
-  transition: transform 0.2s ease;
-}
-.home-card:nth-child(2), .home-card:nth-child(3) { transform: rotate(calc((var(--i) - 1.5) * 6deg)) translateY(-10px); }
-.home-card:hover { transform: rotate(0) translateY(-16px); z-index: 2; }
-.home-card-art {
-  height: 96px; border-radius: 6px; background: var(--bg); border: 2px solid var(--al-ink);
-  display: grid; place-items: end center; overflow: hidden; padding-bottom: 4px;
-}
-.home-rarity {
-  position: absolute; top: 12px; right: 12px; z-index: 1; font-size: 0.72rem;
-  color: #fff; background: var(--rar); padding: 1px 6px; border-radius: 4px;
-}
-.home-card-name { font-family: var(--font-display); font-size: 1.05rem; margin: 6px 0 2px; color: var(--al-ink); }
-.home-stats { margin: 0; border-top: 2px dotted #2b211866; padding-top: 4px; font-size: 0.8rem; }
-.home-stats div { display: flex; justify-content: space-between; gap: 4px; }
-.home-stats dt, .home-stats dd { margin: 0; }
-.home-stats dd { font-weight: 700; }
+  .home-cover-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 32px;
+    color: var(--sm-on-action);
+  }
 
-.home-sample {
-  margin: 0; background: var(--al-page); border: 4px solid var(--al-green-dark); border-radius: 10px;
-  padding: 12px; box-shadow: 0 8px 0 #142219; min-width: 0;
-}
-/* Rosie peeks over the example garden's top edge: only her head shows above the card. */
-.home-sample { position: relative; }
-.home-rosie-peek {
-  position: absolute; top: -51px; right: 48px; height: 47px; overflow: hidden; pointer-events: none;
-}
-.home-rosie-peek .rosie { display: block; margin-top: 4px; }
-.home-sample figcaption { color: var(--al-muted); font-size: 0.9rem; margin-bottom: 8px; }
+  .home-title {
+    font-size: var(--sm-text-9);
+    font-weight: 400;
+    line-height: 1.12;
+  }
 
-/* ---------- Album pages ---------- */
-.home-section { padding: 28px 0; }
-.home-page-sheet {
-  background: var(--al-page); border: 6px solid var(--al-green-dark); border-radius: 14px;
-  box-shadow: 0 12px 0 var(--al-green-dark); padding: 36px clamp(18px, 4vw, 44px);
-}
-.home-section-head { text-align: center; margin-bottom: 28px; }
-.home-section-head h2 {
-  font-family: var(--font-display); font-weight: 400; color: var(--sm-title);
-  font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 4px 0 8px; line-height: 1.1;
-}
-.home-section-head p { margin: 0; color: var(--al-muted); }
-.home-kicker { color: var(--al-red) !important; font-size: 0.95rem; }
+  .home-cover-lead {
+    max-width: 46ch;
+    line-height: 1.6;
+  }
 
-.home-features {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: 18px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.home-feature {
-  background: #fff; border: 3px solid var(--al-ink); border-radius: 10px; padding: 12px 16px 18px; position: relative;
-  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--rar);
-}
-.home-feature-art {
-  height: 88px; border-radius: 6px; border: 2px solid var(--al-ink);
-  /* A wash of the card's colour, so the art strip isn't an empty box. */
-  background: color-mix(in srgb, var(--rar) 14%, #fffaf0);
-  display: grid; place-items: end center; overflow: hidden; padding-bottom: 2px;
-}
-.home-feature h3 {
-  font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin: 12px 0 6px; color: var(--al-ink);
-}
-.home-feature p { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--al-ink); }
+  .home-steps {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+  }
 
-/* ---------- Final CTA ---------- */
-.home-cta {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: center;
-  background: var(--al-paper); border: 6px solid var(--al-green-dark);
-  border-radius: 14px; box-shadow: 0 12px 0 var(--al-green-dark); padding: 40px clamp(18px, 4vw, 44px);
-}
-.home-cta-text { display: grid; gap: 4px; justify-items: start; }
-.home-cta h2 {
-  font-family: var(--font-display); font-weight: 400; color: var(--sm-title);
-  font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 10px;
-}
-.home-cta p { max-width: 40ch; margin: 0 0 18px; line-height: 1.55; }
-.home-album .home-cta .btn { display: inline-flex; padding: 12px 24px; font-size: 1.1rem; text-decoration: none; }
+  .home-steps > li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sm-space-4);
+  }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .home-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .home-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-cta { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .home-hero { padding-top: 24px; }
-  .home-cover { grid-template-columns: 30px minmax(0, 1fr); min-height: 0; }
-  .home-cover-rings span { width: 18px; height: 18px; }
-  .home-cover-body { padding: 24px 18px; }
-  .home-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
-  .home-card { margin-inline: 2px; }
-  .home-features { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-card { transition: none; }
-}
+  .home-steps b {
+    display: block;
+    color: var(--sm-highlight);
+  }
 
-.albums-main { padding: 40px 0 64px; min-height: 60vh; }
-/* A page of its own: heading on top, albums in a grid under it. */
-.albums-page .album-shelf { display: grid; gap: 16px; padding: 22px 24px; }
-.albums-page .album-shelf h2 { font-size: 2rem; }
+  .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* The example garden, as tall as the cover. */
+  .home-showcase {
+    display: grid;
+    min-width: 0;
+  }
+
+  .home-sample {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--sm-space-4);
+    box-shadow: var(--sm-shadow-box);
+    /* The garden should scroll or shrink before it splits a word. */
+    overflow-wrap: break-word;
+  }
+
+  /* Only Rosie's head shows above the card's top edge. */
+  .home-rosie-peek {
+    position: absolute;
+    top: -50px;
+    right: 48px;
+    height: 47px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .home-rosie-peek > * {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .home-kicker {
+    margin-bottom: var(--sm-space-3);
+    color: var(--sm-action);
+    font-size: var(--sm-text-3);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .home-section {
+    padding: 28px 0;
+  }
+
+  .home-page-sheet {
+    padding: 36px clamp(18px, 4vw, 44px);
+  }
+
+  .home-section-head {
+    margin-bottom: 28px;
+    color: var(--sm-ink-muted);
+    text-align: center;
+  }
+
+  .home-heading {
+    margin-bottom: var(--sm-space-3);
+    color: var(--sm-title);
+    font-size: var(--sm-text-9);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .home-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    list-style: none;
+  }
+
+  .home-feature-title {
+    margin: 12px 0 6px;
+    font-size: var(--sm-text-5);
+    font-weight: 400;
+  }
+
+  .home-feature-body {
+    line-height: 1.5;
+  }
+
+  .home-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 32px;
+    padding: 40px clamp(18px, 4vw, 44px);
+    background: var(--sm-paper);
+  }
+
+  .home-cta-text {
+    display: grid;
+    justify-items: start;
+    gap: var(--sm-space-1);
+  }
+
+  .home-cta-body {
+    max-width: 40ch;
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 980px) {
+    .home-hero-grid,
+    .home-cta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-features {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .home-title,
+    .home-heading {
+      font-size: var(--sm-text-8);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .home-hero {
+      padding-top: 24px;
+    }
+
+    .home-cover-body {
+      padding: 24px 18px;
+    }
+
+    .home-start {
+      width: 100%;
+    }
+
+    .home-features {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }

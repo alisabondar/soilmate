@@ -3,8 +3,6 @@ import { Jersey_15 } from "next/font/google";
 import type { ReactNode } from "react";
 import "@soilmate/ui/tokens.css";
 import "./base.css";
-import "./globals.css";
-import "./theme.css";
 import "./utilities.css";
 import ProgressToasts from "./components/progress/ProgressToasts";
 

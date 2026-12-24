@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-import { choose, planGarden } from "./helpers";
+import { choose, planGarden, seedPlan } from "./helpers";
 
 /** Plant names in the "Edit plant groups" table, top to bottom. */
 const groupNames = (page: Page) => page.locator(".plant-group-table tbody tr").evaluateAll((rows) =>
@@ -343,6 +343,29 @@ test("a winter plan opened in spring says what to plant now, and warns of tonigh
   await expect(page.locator(".album-frost")).toBeVisible();
 });
 
+test("with two albums removed, focus stays on Undo until the last one is back", async ({ page }) => {
+  await seedPlan(page, "plan", "busy-plan");
+  await page.goto("/albums");
+  const titles = page.locator(".album-shelf-title");
+  await expect(titles).toHaveCount(2);
+  const [first, second] = await titles.allTextContents();
+  await page.getByRole("button", { name: `Remove album ${first}` }).click();
+  await page.getByRole("button", { name: `Remove album ${second}` }).click();
+  const undo = page.getByRole("button", { name: "Undo" });
+  await undo.click();
+  await expect(titles).toHaveText([second]);
+  await expect(undo).toBeFocused();
+  await undo.click();
+  await expect(titles).toHaveText([first, second]);
+  await expect(page.locator(".album-shelf-open", { hasText: first })).toBeFocused();
+});
+
+test("the home page's cards stay in day colors", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('#features li[data-surface="day"]')).toHaveCount(6);
+  await expect(page.getByRole("list", { name: "Sample plant cards" }).locator('li[data-surface="day"]')).toHaveCount(4);
+});
+
 test("a removed album can be put back", async ({ page }) => {
   await planGarden(page);
   await stampButton(page, 0, "Planted").click();
@@ -355,6 +378,8 @@ test("a removed album can be put back", async ({ page }) => {
   await undo.click();
   await expect(albums).toHaveCount(1);
   await expect(undo).toHaveCount(0);
+  // Undo is gone, so focus goes to what it brought back.
+  await expect(page.locator(".album-shelf-open")).toBeFocused();
 
   await page.locator(".album-shelf-open").click();
   await expect(pressedStamps(page)).toHaveCount(1);

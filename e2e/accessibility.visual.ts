@@ -4,19 +4,6 @@ import { STATES } from "./states";
 
 const SIZES = { desktop: { width: 1280, height: 900 }, phone: { width: 390, height: 844 } };
 
-/**
- * Rules these pages broke before V3. Each goes when its page moves to the design system. A rule that's
- * listed but no longer broken fails too, so the list can only shrink.
- */
-const KNOWN: Record<string, string[]> = {
-  "albums-desktop": ["page-has-heading-one"],
-  "albums-empty-desktop": ["page-has-heading-one"],
-  "albums-removed-desktop": ["page-has-heading-one"],
-  "albums-phone": ["page-has-heading-one"],
-  "albums-empty-phone": ["page-has-heading-one"],
-  "albums-removed-phone": ["page-has-heading-one"],
-};
-
 for (const [size, viewport] of Object.entries(SIZES)) {
   test.describe(size, () => {
     test.use({ viewport });
@@ -27,7 +14,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
         await open(page);
         const { violations } = await new AxeBuilder({ page }).analyze();
         const where = violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`).join("\n");
-        expect(violations.map(({ id }) => id).sort(), where).toEqual(KNOWN[`${name}-${size}`] ?? []);
+        expect(violations.map(({ id }) => id).sort(), where).toEqual([]);
       });
     }
   });

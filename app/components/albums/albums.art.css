@@ -1,0 +1,17 @@
+@layer base, legacy, ui, app;
+
+/* The strip of garden on a saved album: its first plants, standing in soil. */
+@layer app {
+  .album-shelf-art {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    height: 64px;
+    margin-bottom: var(--sm-space-2);
+    padding-bottom: 6px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-m);
+    background: linear-gradient(#dcebd5 0 68%, #7a4a2a 68%);
+  }
+}
