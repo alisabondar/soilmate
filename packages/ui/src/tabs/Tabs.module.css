@@ -59,7 +59,14 @@
     background: var(--sm-selected);
   }
 
-  .tab[data-state="active"] {
+  .title {
+    display: flex;
+    align-items: center;
+    cursor: default;
+  }
+
+  .tab[data-state="active"],
+  .tab.title {
     min-height: 46px;
     border-bottom-color: var(--sm-paper);
     background: var(--sm-paper);

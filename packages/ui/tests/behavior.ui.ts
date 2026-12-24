@@ -172,6 +172,11 @@ test.describe("SegmentedControl", () => {
     await group.getByText("Starter").click();
     await expect(group.getByRole("radio", { name: "Starter" })).toBeChecked();
   });
+
+  test("an option can explain itself", async ({ page }) => {
+    const story = await openStory(page, "segmentedcontrol--with-explanations");
+    await expect(story.getByRole("radio", { name: "Starter" })).toHaveAttribute("title", "Household-sized amounts");
+  });
 });
 
 test.describe("Tabs", () => {
@@ -201,6 +206,14 @@ test.describe("Tabs", () => {
     await page.emulateMedia({ media: "print" });
     for (const name of ["watering", "pests", "harvest"]) await expect(story.getByText(`What to know about ${name}.`)).toBeVisible();
     await expect(story.getByRole("tablist")).toBeHidden();
+  });
+
+  test("a static tab isn't announced as a tab", async ({ page }) => {
+    const story = await openStory(page, "tabs--static");
+    await expect(story.getByText("Raised bed 1")).toBeVisible();
+    for (const role of ["tab", "tablist", "tabpanel"] as const) await expect(story.getByRole(role)).toHaveCount(0);
+    await expect(story.getByRole("button", { name: "Edit beds" })).toBeVisible();
+    await expect(story.getByText("One bed, planted for spring.")).toBeVisible();
   });
 
   test("a focused tab in a long row scrolls into view", async ({ page }) => {
@@ -357,6 +370,18 @@ test("the top bar doesn't print", async ({ page }) => {
   await expect(story.locator("nav")).toBeHidden();
 });
 
+for (const [id, surface] of [["card--sheet", ""], ["card--item", ""], ["tabs--default", ""], ["card--sheet", "day"]] as const) {
+  test(`prints black on white, without shadows: ${id}${surface && " on a day surface"}`, async ({ page }) => {
+    const story = await openStory(page, id);
+    if (surface) await page.locator("#storybook-root").evaluate((root) => root.setAttribute("data-surface", "day"));
+    await page.emulateMedia({ media: "print" });
+    const card = story.locator("p").first().locator("..");
+    await expect(card).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(card).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(card).toHaveCSS("box-shadow", "none");
+  });
+}
+
 test.describe("In high-contrast mode, where backgrounds are dropped", () => {
   test.beforeEach(({ page }) => page.emulateMedia({ forcedColors: "active" }));
 
@@ -376,6 +401,13 @@ test.describe("In high-contrast mode, where backgrounds are dropped", () => {
   test("a selected chip stands out", async ({ page }) => {
     const selected = await colorAt(page, (await openStory(page, "chip--selected")).getByRole("button"));
     expect(selected).not.toBe(await colorAt(page, (await openStory(page, "chip--default")).getByRole("button")));
+  });
+
+  test("a speech bubble has no tail, which would be a solid block", async ({ page }) => {
+    const story = await openStory(page, "speechbubble--default");
+    const tail = await story.getByText("Tell me about your beds.").evaluate((bubble) =>
+      ["::before", "::after"].map((part) => getComputedStyle(bubble, part).display));
+    expect(tail).toEqual(["none", "none"]);
   });
 
   test("a progress bar shows how full it is", async ({ page }) => {

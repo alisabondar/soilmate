@@ -29,7 +29,7 @@ function isLayered(text: string, layers: string): boolean {
 
 // A rule outside every layer beats every layered one, so it would silently override the library.
 test.each([
-  ["app", APP, "legacy|app"],
+  ["app", APP, "base|legacy|app"],
   ["library", LIBRARY, "ui"],
 ])("every %s stylesheet is in its layer", async (_, folder, layers) => {
   const stylesheets = await readStylesheets(folder);
@@ -38,7 +38,7 @@ test.each([
 });
 
 test("layers.css sets the order", async () => {
-  expect((await Bun.file(join(APP, "layers.css")).text()).trim()).toBe("@layer legacy, ui, app;");
+  expect((await Bun.file(join(APP, "layers.css")).text()).trim()).toBe("@layer base, legacy, ui, app;");
 });
 
 /** Every class each stylesheet writes rules for. */

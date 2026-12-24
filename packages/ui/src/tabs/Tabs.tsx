@@ -50,3 +50,25 @@ export function TabsTab({ value, children }: TabsItemProps) {
 export function TabsPanel({ value, children }: TabsItemProps) {
   return <RadixTabs.Content value={value} forceMount className={styles.panel}>{children}</RadixTabs.Content>;
 }
+
+export interface TabsStaticProps {
+  title: ReactNode;
+  /** A control at the right end of the row. */
+  end?: ReactNode;
+  children: ReactNode;
+}
+
+/** A panel with a title shaped like an open tab, for when there's only one thing and nothing to switch to. */
+export function TabsStatic({ title, end, children }: TabsStaticProps) {
+  return (
+    <div>
+      <div className={styles.row}>
+        <div className={cx(styles.list, styles.wrap)}>
+          <div className={cx(styles.tab, styles.title)}><span>{title}</span></div>
+        </div>
+        {end ? <div className={styles.end}>{end}</div> : null}
+      </div>
+      <div className={styles.panel}>{children}</div>
+    </div>
+  );
+}

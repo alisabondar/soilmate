@@ -55,4 +55,12 @@
     border-width: 6px 9px 0 0;
     border-color: transparent var(--sm-field) transparent transparent;
   }
+
+  /* High-contrast mode colors every side of a border, which would make the tail a solid block. */
+  @media (forced-colors: active) {
+    .bubble::before,
+    .bubble::after {
+      display: none;
+    }
+  }
 }

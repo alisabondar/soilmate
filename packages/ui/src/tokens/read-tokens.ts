@@ -1,7 +1,10 @@
-/** The custom properties set in a stylesheet, each with its var() references filled in. */
+/** The custom properties set in a stylesheet outside any @media, each with its var() references filled in. */
 export function readTokens(css: string): Record<string, string> {
   const declared: Record<string, string> = {};
-  for (const [, name, value] of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(--[\w-]+)\s*:\s*([^;}]+)/g)) {
+  for (const [, name, value] of css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, "")
+    .matchAll(/(--[\w-]+)\s*:\s*([^;}]+)/g)) {
     declared[name] = value.trim();
   }
   const resolve = (value: string): string =>

@@ -25,6 +25,11 @@ test.each([
   expect(contrastRatio(t[ring], t[surface])).toBeGreaterThanOrEqual(3);
 });
 
+test("readTokens gives the everyday values, not the ones for print or reduced motion", () => {
+  const sample = ":root { --a: 1px } @media print { :root { --a: 2px } [data-x] { --b: 3px } } :root { --c: var(--a) }";
+  expect(readTokens(sample)).toEqual({ "--a": "1px", "--c": "1px" });
+});
+
 test("contrastRatio matches known values", () => {
   expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 1);
   expect(contrastRatio("#e3a72f", "#fbf6e6")).toBeCloseTo(1.98, 2);

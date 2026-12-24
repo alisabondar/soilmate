@@ -69,6 +69,10 @@
     --sm-shadow-raised: 3px 3px 0 var(--sm-ink);
     --sm-shadow-button: 4px 4px 0 var(--sm-ink);
     --sm-shadow-sheet: 0 12px 0 var(--sm-frame);
+    --sm-shadow-box: 0 8px 0 var(--sm-frame);
+    --sm-shadow-page: 10px 12px 0 var(--sm-frame);
+    --sm-shadow-rest: 0 3px 0 var(--sm-rule);
+    --sm-shadow-selected: inset 0 0 0 3px var(--sm-highlight);
   }
 
   /* The ring color in use. It starts right for the green cloth; each paper surface sets --sm-focus-on-paper. */
@@ -91,7 +95,7 @@
     --sm-text-6: 1.3rem;
     --sm-text-7: 1.5rem;
     --sm-text-8: 1.9rem;
-    --sm-text-9: 2.4rem;
+    --sm-text-9: 2.45rem;
     --sm-text-10: 3.2rem;
 
     --sm-space-1: 4px;
@@ -119,12 +123,53 @@
 
     --sm-fast: 120ms;
     --sm-slow: 200ms;
+
+    /* The page's own size on paper. Every size above shrinks with it. */
+    --sm-print-size: 9.5pt;
   }
 
   @media (prefers-reduced-motion: reduce) {
     :root {
       --sm-fast: 0ms;
       --sm-slow: 0ms;
+    }
+  }
+
+  /* On paper: black on white in every theme, without shadows. Browsers leave backgrounds out,
+     so text meant for a dark one has to turn dark too. */
+  @media print {
+    :root,
+    [data-theme],
+    [data-surface="day"] {
+      --sm-cloth: #ffffff;
+      --sm-page: #ffffff;
+      --sm-paper: #ffffff;
+      --sm-field: #ffffff;
+      --sm-garden: #ffffff;
+      --sm-selected: #ffffff;
+      --sm-track: #ffffff;
+      --sm-danger-soft: #ffffff;
+
+      --sm-frame: #000000;
+      --sm-ink: #000000;
+      --sm-ink-muted: #000000;
+      --sm-title: #000000;
+      --sm-placeholder: #000000;
+      --sm-accent-green: #000000;
+      --sm-action: #000000;
+      --sm-on-action: #000000;
+      --sm-danger: #000000;
+      --sm-info: #000000;
+      --sm-rule: #999999;
+
+      --sm-shadow-pressed: none;
+      --sm-shadow-raised: none;
+      --sm-shadow-button: none;
+      --sm-shadow-sheet: none;
+      --sm-shadow-box: none;
+      --sm-shadow-page: none;
+      --sm-shadow-rest: none;
+      --sm-shadow-selected: none;
     }
   }
 }

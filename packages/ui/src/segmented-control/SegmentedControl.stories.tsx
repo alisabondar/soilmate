@@ -37,6 +37,20 @@ export const Default: StoryObj = { render: () => <AmountDemo /> };
 export const WithIcons: StoryObj = { render: () => <ViewDemo /> };
 export const OnCloth: StoryObj = { parameters: { surface: "cloth" }, render: () => <ViewDemo /> };
 
+export const WithExplanations: StoryObj = {
+  render: () => (
+    <SegmentedControl
+      label="How much to plant"
+      value="starter"
+      onValueChange={() => {}}
+      options={[
+        { value: "starter", label: "Starter", title: "Household-sized amounts" },
+        { value: "ambitious", label: "Ambitious", title: "Every bed planted full" },
+      ]}
+    />
+  ),
+};
+
 export const LongLabels: StoryObj = {
   render: () => (
     <div style={{ width: 200 }}>
