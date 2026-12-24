@@ -32,15 +32,8 @@
 .result-state-card,
 .album-shelf,
 .look-album .result-content-section,
-.look-album .garden-sketch-editor,
-.look-album .notes-panel > *,
-.ui-select-content {
+.look-album .notes-panel > * {
   --sm-focus-ring: var(--sm-focus-on-paper);
-}
-
-/* ...and what's dark inside them, or sticks out over the cloth, switches it back to gold. */
-.zone-bed-box {
-  --sm-focus-ring: var(--sm-focus-on-cloth);
 }
 
 /* ---------- Buttons: cream album buttons with an inked edge ---------- */
@@ -83,8 +76,7 @@
 /* ---------- Form controls: written on album paper ---------- */
 
 .planner-page input,
-.planner-page textarea,
-.ui-select-trigger {
+.planner-page textarea {
   background: #fffdf5;
   border: 2px solid var(--al-ink);
   border-radius: 8px;
@@ -100,37 +92,9 @@
   outline-offset: 2px;
 }
 
-.ui-select-icon {
-  color: var(--al-ink);
-}
-
-.ui-select-content {
-  border: 2px solid var(--al-ink);
-  background: #fffdf5;
-  box-shadow: 4px 4px 0 var(--al-ink);
-  font-family: var(--font-body);
-}
-
-.ui-select-item[data-highlighted] {
-  background: #f1e2b8;
-  color: var(--al-ink);
-}
-
-.ui-select-item[data-state="checked"] {
-  color: var(--sm-title);
-}
-
 /* Phones: keep the top bar to one row (logo + main action); page links stay in the content. */
 
 /* Phones: planner and results top bar on one row too. */
 
 /* Phones: logo, level chip, and the main action share one row. */
-
-/* Dropdown options sit in a scrolling list that clips anything outside it, so their
-   focus ring is drawn inside the option instead of around it. */
-.ui-select-item:focus-visible,
-.ui-select-item[data-highlighted] {
-  outline: 2px solid var(--sm-focus-ring);
-  outline-offset: -2px;
-}
 }

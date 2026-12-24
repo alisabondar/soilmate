@@ -306,7 +306,7 @@ await wait(500);
 await month("Jul");
 await wait(900);
 for (const bed of [1, 2, 3]) {
-  await tap(page.locator(".garden-tablist [role=tab]").nth(bed));
+  await tap(page.locator(".garden-tabs [role=tab]").nth(bed));
   await wait(900);
 }
 await smoothScroll("#features", { speed: 700 });
@@ -372,7 +372,7 @@ await wait(900);
 // A finished patch: find a bed and month with follow-up choices, pick one, watch it grow.
 const chip = page.locator(".diorama-chip").first();
 let found = false;
-const tabs = page.locator(".garden-tablist [role=tab]");
+const tabs = page.locator(".garden-tabs [role=tab]");
 const bedCount = Math.max(1, await tabs.count());
 for (let bed = 0; bed < bedCount && !found; bed += 1) {
   if (await tabs.count()) {

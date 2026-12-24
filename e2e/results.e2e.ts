@@ -91,3 +91,101 @@ test("a long list of quests unfolds and folds again", async ({ page }) => {
   await page.getByRole("button", { name: "Show fewer" }).click();
   await expect(quests).toHaveCount(6);
 });
+
+const bedTab = (page: Page, name: string) => page.getByRole("tablist", { name: "Beds" }).getByRole("tab", { name });
+
+test("arrow keys, Home and End move between beds", async ({ page }) => {
+  await openResults(page);
+  await bedTab(page, "Bed 1").focus();
+  for (const [key, bed] of [["ArrowRight", "Bed 2"], ["ArrowRight", "Bed 1"], ["End", "Bed 2"], ["Home", "Bed 1"], ["ArrowLeft", "Bed 2"]]) {
+    await page.keyboard.press(key);
+    await expect(bedTab(page, bed), key).toBeFocused();
+    await expect(bedTab(page, bed), key).toHaveAttribute("aria-selected", "true");
+  }
+  // Bed 2 has the lettuce.
+  await expect(page.getByRole("button", { name: /^Leaf Lettuce, / })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Tomato, / })).toHaveCount(0);
+});
+
+test("only the open bed is drawn and printed", async ({ page }) => {
+  await openResults(page);
+  const garden = page.getByRole("tabpanel", { name: /^Bed 1/ });
+  await expect(garden.getByRole("group", { name: /^Garden in Jun/ })).toBeVisible();
+  await expect(page.locator(".diorama-stage")).toHaveCount(1);
+  await bedTab(page, "Bed 2").click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".diorama-stage")).toHaveCount(1);
+  await expect(page.getByRole("tabpanel", { name: /^Bed 2/ })).toBeVisible();
+  await expect(page.getByRole("tab").filter({ visible: true })).toHaveCount(0);
+});
+
+test("Season and Layout switch from the keyboard", async ({ page }) => {
+  await openResults(page);
+  const season = page.getByRole("radio", { name: "Season" });
+  const layout = page.getByRole("radio", { name: "Layout" });
+  await season.focus();
+  await page.keyboard.press("ArrowRight", { delay: 50 });
+  await expect(layout).toBeChecked();
+  await expect(layout).toBeFocused();
+  await expect(page.getByText("All beds")).toBeVisible();
+  await page.keyboard.press("ArrowLeft", { delay: 50 });
+  await expect(season).toBeChecked();
+  await expect(season).toBeFocused();
+  await expect(bedTab(page, "Bed 1")).toBeVisible();
+});
+
+test("a patch of garden is named by what it shows", async ({ page }) => {
+  await openResults(page);
+  await page.getByRole("radio", { name: "Layout" }).click();
+  const patch = page.getByRole("button", { name: "Tomato ×1 14 sq ft. Open its guide.", exact: true });
+  await expect(patch).toHaveText(/Tomato ×1\s*14 sq ft/);
+});
+
+test("Esc undoes a number being typed, Enter keeps it", async ({ page }) => {
+  await openResults(page);
+  await page.getByText("Edit plant groups").click();
+  const quantity = page.getByRole("spinbutton", { name: "Basil plants" });
+  await expect(quantity).toHaveValue("2");
+  await quantity.fill("7");
+  await quantity.press("Escape");
+  await expect(quantity).toHaveValue("2");
+  await quantity.fill("7");
+  await quantity.press("Enter");
+  await expect(quantity).toHaveValue("7");
+  await expect(quantity).not.toBeFocused();
+  await expect(page.getByRole("button", { name: /^Basil, 7 plants/ })).toBeVisible();
+});
+
+test("every bed's tab is in view when there's room for it", async ({ page }) => {
+  await seedPlan(page);
+  await page.addInitScript(() => {
+    const result = JSON.parse(sessionStorage.getItem("soilmate_planner_result") ?? "{}");
+    const [bed] = result.plan.layout.beds;
+    result.plan.layout.beds = [1, 2, 3, 4].map((number) => ({ ...bed, id: number === 1 ? bed.id : `section-${number}`, name: `Section ${number}`, x: bed.x + (number - 1) * (bed.width + 2) }));
+    result.plan.layout.plants = result.plan.layout.plants.filter((plant: { bedId: string }) => plant.bedId === bed.id);
+    sessionStorage.setItem("soilmate_planner_result", JSON.stringify(result));
+    localStorage.removeItem("soilmate_albums");
+  });
+  await page.goto("/planner/result");
+  const tabs = page.getByRole("tablist", { name: "Beds" });
+  await expect(tabs.getByRole("tab")).toHaveCount(4);
+  for (const width of [760, 860, 940, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await tabs.evaluate((list) => list.scrollWidth - list.clientWidth), `${width}px`).toBeLessThanOrEqual(0);
+  }
+});
+
+// Chrome mixes up two sizes when one is the other after font-size-adjust. See packages/ui/src/tokens/tokens.test.ts.
+test("text is drawn at its own size", async ({ page }) => {
+  await openResults(page, "busy-plan");
+  const widths = await page.evaluate(() => [12, 13.6, 16].map((size) => {
+    const text = document.createElement("span");
+    text.textContent = "Tomatoes";
+    text.style.cssText = `position: absolute; font-size: ${size}px`;
+    document.body.append(text);
+    const width = text.getBoundingClientRect().width / size;
+    text.remove();
+    return width.toFixed(1);
+  }));
+  expect(new Set(widths).size, widths.join(", ")).toBe(1);
+});

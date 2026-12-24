@@ -16,7 +16,7 @@ const pages: Record<string, (page: Page) => Promise<unknown>> = {
   "results in Layout view": async (page) => {
     await seedPlan(page);
     await page.goto("/planner/result");
-    await page.getByRole("button", { name: "Layout" }).click();
+    await page.getByRole("radio", { name: "Layout" }).click();
     await page.locator("details").evaluateAll((all) => all.forEach((item) => { (item as HTMLDetailsElement).open = true; }));
   },
   albums: async (page) => {

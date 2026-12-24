@@ -60,32 +60,25 @@
 .look-album .rotation-check { color: var(--al-ink); }
 
 /* Tables: shopping list, layout table */
-.look-album .shopping-table,
-.look-album .garden-layout-table {
+.look-album .shopping-table {
   width: 100%; border-collapse: collapse; background: #fff; color: var(--al-ink);
   border: 3px solid var(--al-ink); font-family: var(--font-body);
 }
 .look-album .shopping-table th,
-.look-album .shopping-table td,
-.look-album .garden-layout-table th,
-.look-album .garden-layout-table td {
+.look-album .shopping-table td {
   border-bottom: 1px solid var(--al-rule); padding: 6px 10px; color: var(--al-ink); text-align: left;
 }
-.look-album .shopping-table thead th,
-.look-album .garden-layout-table thead th {
+.look-album .shopping-table thead th {
   background: var(--al-green); color: #fff; font-family: var(--font-body); font-weight: 400;
   letter-spacing: 0.02em; text-transform: none;
 }
-.look-album .shopping-table td:last-child,
-.look-album .garden-layout-table td:last-child { font-family: var(--font-body); font-variant-ligatures: none; }
-.look-album .shopping-table tbody tr:nth-child(even) td,
-.look-album .garden-layout-table tbody tr:nth-child(even) td { background: #fbf6e6; }
+.look-album .shopping-table td:last-child { font-family: var(--font-body); font-variant-ligatures: none; }
+.look-album .shopping-table tbody tr:nth-child(even) td { background: #fbf6e6; }
 
 /* Buttons inside sections: album pill buttons */
 .look-album .result-content-section .btn,
 .look-album .rotation-actions button,
 .look-album .rotation-swaps button,
-.look-album .sketch-add-btn,
 .look-album .garden-chat-form button[type="submit"] {
   font-family: var(--font-body); font-weight: 400; color: var(--al-ink); background: var(--al-gold);
   border: 3px solid var(--al-ink); border-radius: 30px; box-shadow: 0 3px 0 var(--al-ink); padding: 4px 16px; cursor: pointer;
@@ -93,20 +86,8 @@
 .look-album .result-content-section .btn:hover,
 .look-album .rotation-actions button:hover,
 .look-album .rotation-swaps button:hover,
-.look-album .sketch-add-btn:hover,
 .look-album .garden-chat-form button[type="submit"]:hover { background: #f0bf55; }
 .look-album .result-content-section button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-/* BedEditor: plant-group cards, steppers, add-group fields, toggles, table, meta */
-.look-album .bed-editor,
-.look-album .garden-sketch-editor { color: var(--al-ink); }
-.look-album .garden-sketch-editor {
-  background: var(--al-page); border: 3px solid var(--al-green-dark); border-radius: 12px; padding: 14px 16px; margin-top: 16px;
-}
-.look-album .garden-sketch-editor-heading h3,
-.look-album .garden-sketch-editor-heading strong { font-family: var(--font-body); font-weight: 400; color: var(--sm-title); }
-.look-album .garden-sketch-editor-heading p,
-.look-album .garden-sketch-editor-heading span { color: #5d5142; }
 
 /* Chat panel: a notebook page */
 .look-album .garden-chat-log {
@@ -137,19 +118,15 @@
   .look-album .result-content-section, .look-album .tip-group, .look-album .neighbor-area, .look-album .rotation-area {
     box-shadow: none !important; background: #fff !important; color: #000; border-color: #000;
   }
-  .look-album .shopping-table thead th, .look-album .garden-layout-table thead th {
+  .look-album .shopping-table thead th {
     background: #fff !important; color: #000 !important; border-bottom: 2px solid #000;
   }
-  .look-album .shopping-table tbody tr:nth-child(even) td,
-  .look-album .garden-layout-table tbody tr:nth-child(even) td { background: #fff !important; }
+  .look-album .shopping-table tbody tr:nth-child(even) td { background: #fff !important; }
 }
 
 
 
 /* Phones: bed editor controls stack into one column so nothing runs off the page. */
-@media (max-width: 560px) {
-  .look-album.look-album .sketch-add-btn { width: 100%; }
-}
 
 
 /* ===== Results layout: spread → plant cards → quests + level → notes tabs → chat ===== */
@@ -157,14 +134,6 @@
   font-family: var(--font-display); font-weight: 400; color: var(--sm-title); margin: 0 0 12px; font-size: 1.5rem;
 }
 .look-album .notes-tabs-title { color: var(--sm-on-action); }
-
-
-/* Folded editor: the heading is the toggle. */
-.look-album .garden-sketch-editor > summary { cursor: pointer; list-style: none; }
-.look-album .garden-sketch-editor > summary::-webkit-details-marker { display: none; }
-.look-album .garden-sketch-editor > summary strong::after { content: " ▸"; }
-.look-album .garden-sketch-editor[open] > summary strong::after { content: " ▾"; }
-.look-album .garden-sketch-editor:not([open]) > summary { margin-bottom: 0; }
 
 /* Garden notes: one tabbed panel instead of four long sections. */
 .look-album .notes-tabs { margin-top: 34px; }
@@ -205,25 +174,6 @@
 }
 
 /* Edit plant groups: one compact editable table, columns only as wide as their contents. */
-/* Full width: Plant takes the spare room; the number columns stay as wide as their inputs. */
-.look-album .plant-group-table { width: 100%; }
-.look-album .plant-group-table th,
-.look-album .plant-group-table td { white-space: nowrap; vertical-align: middle; padding: 8px 14px; }
-.look-album .plant-group-table thead th:nth-child(2) { width: 32%; }
-.look-album .plant-group-table .ui-select-trigger { width: 100%; }
-.look-album .plant-group-table tfoot td { background: #fbf6e6; border-top: 2px dashed var(--al-rule); padding-block: 12px; }
-.look-album .plant-group-table .sketch-add-btn { width: 100%; margin: 0; }
-.look-album .plant-group-table tbody th { font-weight: 700; }
-.number-cell { display: inline-flex; align-items: center; gap: 6px; }
-.number-cell input {
-  width: 7ch; padding: 2px 6px; -moz-appearance: textfield; border: 2px solid var(--al-ink, #2b2118); border-radius: 6px;
-  background: #fffdf5; color: inherit; font: inherit; font-weight: 700;
-}
-.number-cell input:focus-visible { outline: 3px solid var(--sm-focus-ring); outline-offset: 1px; }
-.number-cell span { color: #5d5142; font-size: 0.85rem; }
-.plant-group-hint { display: block; color: #5d5142; font-size: 0.8rem; margin-top: 2px; }
-.number-cell input::-webkit-outer-spin-button,
-.number-cell input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 /* Chat: the grey Tab completion sits exactly under the typed text. */
 .garden-chat-input-wrap { position: relative; flex: 1; min-width: 0; display: flex; }

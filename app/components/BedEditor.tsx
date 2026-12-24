@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarRange, LayoutGrid } from "lucide-react";
+import { Button, Input, SegmentedControl, Select, Tabs } from "@soilmate/ui";
 import { startingAmountLabel } from "../../lib/plan/shopping";
 import { layoutTableRows } from "../../lib/plan/view";
 import { zoneCapacity } from "../../lib/plan/fill";
@@ -10,9 +11,13 @@ import { layoutToSvgModel } from "../../lib/garden-layout";
 import type { FollowUpOption } from "../../lib/season";
 import { MAX_PLANT_QUANTITY } from "../../lib/planner-config";
 import type { AlternativesByBed, ClimateContext, Layout, Plant } from "../../lib/types";
-import { SelectControl } from "./FormControls";
 import GardenDiorama from "./GardenDiorama";
 import ZoneCards from "./ZoneCards";
+
+const VIEWS = [
+  { value: "season", label: "Season", icon: <CalendarRange size={16} aria-hidden="true" /> },
+  { value: "layout", label: "Layout", icon: <LayoutGrid size={16} aria-hidden="true" /> },
+] as const;
 
 interface BedEditorProps {
   layout: Layout;
@@ -181,22 +186,28 @@ export default function BedEditor({
     commitLayout(next);
   }
 
+  // The two views are separate panels, each with this switch in its corner, so changing the view
+  // replaces the switch: put the focus back on it.
+  const editorRef = useRef<HTMLDivElement | null>(null);
+  const [switched, setSwitched] = useState(false);
+  useEffect(() => {
+    if (switched) editorRef.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus();
+  }, [view, switched]);
   const viewSwitch = (
-    <div className="bed-editor-views" role="group" aria-label="Garden view">
-      <button type="button" aria-pressed={view === "season"} onClick={() => setView("season")}>
-        <CalendarRange size={16} aria-hidden="true" />
-        Season
-      </button>
-      <button type="button" aria-pressed={view === "layout"} onClick={() => setView("layout")}>
-        <LayoutGrid size={16} aria-hidden="true" />
-        Layout
-      </button>
-    </div>
+    <SegmentedControl
+      label="Garden view"
+      value={view}
+      onValueChange={(next) => {
+        setView(next);
+        setSwitched(true);
+      }}
+      options={VIEWS}
+    />
   );
   const hint = `Click a patch for its guide${view === "layout" && onSwapZones ? ", or drag one onto another to swap" : ""}.`;
 
   return (
-    <div className="bed-editor">
+    <div ref={editorRef}>
       {view === "season" ? (
         <GardenDiorama
           layout={localLayout}
@@ -208,28 +219,18 @@ export default function BedEditor({
           footer={hint}
         />
       ) : (
-        <div className="diorama">
-          <div className="garden-tabs no-print">
-            <span className="garden-tab is-static" aria-current="page">All beds</span>
-            <span className="garden-tabs-end">{viewSwitch}</span>
-          </div>
-          <div className="garden-panel">
-            <ZoneCards layout={localLayout} onZoneSelect={onZoneSelect} onSwapZones={onSwapZones} />
-            <p className="garden-panel-footer no-print">{hint}</p>
-          </div>
-        </div>
+        <Tabs.Static title="All beds" end={viewSwitch}>
+          <ZoneCards layout={localLayout} onZoneSelect={onZoneSelect} onSwapZones={onSwapZones} />
+          <p className="garden-hint no-print">{hint}</p>
+        </Tabs.Static>
       )}
 
       <details className="garden-sketch-editor no-print" open={collapsible ? undefined : true}>
-        <summary className="garden-sketch-editor-heading">
-          <div>
-            <strong>Edit plant groups</strong>
-          </div>
-        </summary>
+        <summary className="garden-sketch-editor-heading">Edit plant groups</summary>
 
         {/* One editable table: swap the plant, set how many, or give it more or less room. */}
-        <div className="garden-layout-table-wrap">
-          <table id="garden-layout-table" className="garden-layout-table plant-group-table" aria-label="Plant groups">
+        <div className="plant-group-scroll">
+          <table className="album-table plant-group-table" aria-label="Plant groups">
             <thead>
               <tr>
                 <th scope="col">Area</th>
@@ -249,8 +250,7 @@ export default function BedEditor({
                     <td>{row.area}</td>
                     <th scope="row">
                       {swaps.length && onSwapPlant ? (
-                        <SelectControl
-                          id={`swap-${plant.id}`}
+                        <Select
                           value={plant.name}
                           onValueChange={(name) => {
                             if (name !== plant.name) onSwapPlant(plant.id, name);
@@ -261,7 +261,7 @@ export default function BedEditor({
                               .filter((item) => item.name !== plant.name)
                               .map((item) => ({ value: item.name, label: item.name, description: item.reason })),
                           ]}
-                          ariaLabel={`Swap ${plant.name} in ${row.area}`}
+                          aria-label={`Swap ${plant.name} in ${row.area}`}
                         />
                       ) : (
                         plant.name
@@ -294,25 +294,23 @@ export default function BedEditor({
             </tbody>
             <tfoot>
               {/* Add a group, in the same columns as the groups above it. */}
-              <tr className="plant-group-add">
+              <tr>
                 <td>
-                  <SelectControl
-                    id="sketch-add-bed"
+                  <Select
                     value={newPlantBedId}
                     onValueChange={setNewPlantBedId}
                     options={bedOptions}
                     placeholder="Area"
-                    ariaLabel="Area for the new group"
+                    aria-label="Area for the new group"
                   />
                 </td>
                 <td>
-                  <SelectControl
-                    id="sketch-add-plant"
+                  <Select
                     value={newPlantName}
                     onValueChange={setNewPlantName}
                     options={templateOptions}
                     placeholder="Choose a plant"
-                    ariaLabel="Plant for the new group"
+                    aria-label="Plant for the new group"
                   />
                 </td>
                 <td>
@@ -325,17 +323,13 @@ export default function BedEditor({
                   />
                 </td>
                 <td colSpan={2}>
-                  <button type="button" className="sketch-add-btn" onClick={addPlantGroup}>
-                    + Add group
-                  </button>
+                  <Button tone="gold" className="plant-group-add" onClick={addPlantGroup}>+ Add group</Button>
                 </td>
               </tr>
             </tfoot>
           </table>
         </div>
-
       </details>
-
     </div>
   );
 }
@@ -368,8 +362,9 @@ function NumberCell({
   }
   return (
     <span className="number-cell">
-      <input
+      <Input
         type="number"
+        className="number-cell-input"
         inputMode="numeric"
         min={min}
         max={max}

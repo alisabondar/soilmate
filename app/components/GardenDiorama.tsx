@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
+import { Pause, Play } from "lucide-react";
+import { Button, Chip, IconButton, Tabs } from "@soilmate/ui";
 import { layoutToSvgModel, plantSpots, singleBed } from "../../lib/garden-layout";
 import { findPlantFacts } from "../../lib/plant-facts";
 import { followUpOptions, MONTH_NAMES, monthTasks, patchState, seasonTimeline, seedSavingTip, startingMonth } from "../../lib/season";
@@ -9,7 +11,8 @@ import type { FollowUpOption } from "../../lib/season";
 import type { SeasonStage } from "../../lib/season";
 import type { ClimateContext, Layout, Plant } from "../../lib/types";
 import PixelSprite from "./PixelSprite";
-import "./diorama.css";
+import "./garden.css";
+import "./garden.art.css";
 
 interface GardenDioramaProps {
   layout: Layout;
@@ -65,23 +68,6 @@ export default function GardenDiorama({
   const [bedId, setBedId] = useState(sourceLayout.beds[0]?.id ?? "");
   const activeBedId = sourceLayout.beds.some((bed) => bed.id === bedId) ? bedId : sourceLayout.beds[0]?.id ?? "";
   const layout = useMemo(() => singleBed(sourceLayout, activeBedId), [sourceLayout, activeBedId]);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const count = sourceLayout.beds.length;
-    const next =
-      event.key === "ArrowRight" ? (index + 1) % count
-      : event.key === "ArrowLeft" ? (index - 1 + count) % count
-      : event.key === "Home" ? 0
-      : event.key === "End" ? count - 1
-      : -1;
-    if (next < 0) {
-      return;
-    }
-    event.preventDefault();
-    setBedId(sourceLayout.beds[next].id);
-    tabRefs.current[next]?.focus();
-  }
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [width, setWidth] = useState(720);
 
@@ -211,57 +197,21 @@ export default function GardenDiorama({
     return null;
   }
 
-  return (
+  const garden = (
     <div className="diorama" ref={containerRef}>
-      <div className="garden-tabs no-print">
-          {sourceLayout.beds.length > 1 ? (
-        <div className="garden-tablist" role="tablist" aria-label="Beds">
-          {sourceLayout.beds.map((bed, index) => (
-            <button
-              type="button"
-              role="tab"
-              className="garden-tab"
-              key={bed.id}
-              ref={(node) => {
-                tabRefs.current[index] = node;
-              }}
-              aria-selected={bed.id === activeBedId}
-              tabIndex={bed.id === activeBedId ? 0 : -1}
-              onClick={() => setBedId(bed.id)}
-              onKeyDown={(event) => onTabKey(event, index)}
-            >
-              {bed.name}
-              <small>{bed.width}×{bed.height} ft</small>
-            </button>
-          ))}
-        </div>
-          ) : (
-            <span className="garden-tab is-static" aria-current="page">
-              {layout.beds[0]?.name ?? "Garden"}
-              {layout.beds[0] ? <small>{layout.beds[0].width}×{layout.beds[0].height} ft</small> : null}
-            </span>
-          )}
-          {tabsEnd ? <span className="garden-tabs-end">{tabsEnd}</span> : null}
-      </div>
-      <div className="garden-panel">
       <div className="diorama-controls no-print">
         <p className="diorama-month px" aria-hidden="true">{monthName}</p>
-        <button
-          type="button"
-          className="diorama-play"
+        <IconButton
+          label={playing ? "Pause the season" : "Play the season"}
+          className={playing ? "diorama-play is-playing" : "diorama-play"}
           onClick={togglePlay}
-          aria-pressed={playing}
-          aria-label={playing ? "Pause the season" : "Play the season"}
         >
-          {playing ? (
-            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" /><rect x="9.5" y="2" width="3.5" height="12" /></svg>
-          ) : (
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>
-          )}
-        </button>
+          {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+        </IconButton>
         <div className="diorama-scrub">
           <input
             type="range"
+            className="diorama-slider"
             min={0}
             max={timeline.months.length - 1}
             step={1}
@@ -287,13 +237,8 @@ export default function GardenDiorama({
         </div>
       </div>
 
-      <div
-        className="diorama-stage"
-        style={{ width: stageWidth, height: stageHeight }}
-        role={sourceLayout.beds.length > 1 ? "tabpanel" : undefined}
-        aria-label={sourceLayout.beds.length > 1 ? layout.beds[0]?.name : undefined}
-      >
-        <svg className="diorama-ground" width={stageWidth} height={stageHeight} role="img" aria-label={`Garden in ${monthName}${summary ? `: ${summary}` : ""}`}>
+      <div className="diorama-stage" style={{ width: stageWidth, height: stageHeight }}>
+        <svg className="diorama-ground" width={stageWidth} height={stageHeight} role="group" aria-label={`Garden in ${monthName}${summary ? `: ${summary}` : ""}`}>
           {/* No lawn: the beds float on the page. The bed's name shows only when there are no tabs to name it. */}
           {[...model.beds]
             .sort((left, right) => left.x + left.y - (right.x + right.y))
@@ -316,7 +261,7 @@ export default function GardenDiorama({
               className={`diorama-patch stage-${stage}${onZoneSelect ? " interactive" : ""}`}
               points={points(corners(patch.x, patch.y, patch.width, patch.height))}
               tabIndex={onZoneSelect ? 0 : undefined}
-              role={onZoneSelect ? "button" : undefined}
+              role={onZoneSelect ? "button" : "img"}
               aria-label={`${shown.name}, ${shown.quantity} plants, ${STAGE_WORD[stage].toLowerCase()} in ${monthName}`}
               onClick={onZoneSelect ? () => onZoneSelect(plant) : undefined}
               onKeyDown={onZoneSelect ? (event) => onPatchKey(event, plant) : undefined}
@@ -343,7 +288,7 @@ export default function GardenDiorama({
         {!showLabels || unit < 14 ? null : patches.map(({ patch, shown: plant, stage }) => {
           const front = project(patch.x + patch.width / 2, patch.y + patch.height);
           return (
-            <span key={patch.id} className={`diorama-label stage-${stage}`} style={{ left: front.x, top: front.y + depth / 2 }} aria-hidden="true">
+            <span key={patch.id} className={`diorama-label stage-${stage}`} data-surface="day" style={{ left: front.x, top: front.y + depth / 2 }} aria-hidden="true">
               <b>{plant.name}</b> ×{plant.quantity}
               {stage === "planted" || stage === "harvest" || stage === "done" ? <em>{STAGE_WORD[stage]}</em> : null}
             </span>
@@ -366,18 +311,43 @@ export default function GardenDiorama({
       {showTasks ? (
       <div className="diorama-tasks" aria-live="polite">
         <p className="diorama-tasks-title">{monthName}</p>
-        {tasks.plant.length ? <p><span className="diorama-tag plant">Plant</span>{tasks.plant.join(", ")}</p> : null}
-        {tasks.pick.length ? <p><span className="diorama-tag pick">Pick</span>{tasks.pick.join(", ")}</p> : null}
-        {tasks.free.length ? <p><span className="diorama-tag free">Space free</span>{tasks.free.join(", ")} finished, room for a fall crop.</p> : null}
+        {tasks.plant.length ? <p><Tag kind="plant">Plant</Tag>{tasks.plant.join(", ")}</p> : null}
+        {tasks.pick.length ? <p><Tag kind="pick">Pick</Tag>{tasks.pick.join(", ")}</p> : null}
+        {tasks.free.length ? <p><Tag kind="free">Space free</Tag>{tasks.free.join(", ")} finished, room for a fall crop.</p> : null}
         {!tasks.plant.length && !tasks.pick.length && !tasks.free.length ? (
           <p>{tasks.growing.length ? "Everything is growing. Water and weed." : "Nothing planted yet."}</p>
         ) : null}
       </div>
       ) : null}
-      {footer ? <p className="garden-panel-footer no-print">{footer}</p> : null}
-      </div>
+      {footer ? <p className="garden-hint no-print">{footer}</p> : null}
     </div>
   );
+
+  if (sourceLayout.beds.length < 2) {
+    return <Tabs.Static title={<BedTitle bed={layout.beds[0]} />} end={tabsEnd}>{garden}</Tabs.Static>;
+  }
+  // Tabs go by position, because a plan's own ids can be anything. One panel serves them all: it shows
+  // the open bed, so only that one is drawn and printed.
+  const open = String(sourceLayout.beds.findIndex((bed) => bed.id === activeBedId));
+  return (
+    <Tabs.Root className="garden-tabs" value={open} onValueChange={(index) => setBedId(sourceLayout.beds[Number(index)].id)}>
+      <Tabs.List label="Beds" overflow="scroll" end={tabsEnd}>
+        {sourceLayout.beds.map((bed, index) => <Tabs.Tab key={bed.id} value={String(index)}><BedTitle bed={bed} /></Tabs.Tab>)}
+      </Tabs.List>
+      <Tabs.Panel value={open}>{garden}</Tabs.Panel>
+    </Tabs.Root>
+  );
+}
+
+function BedTitle({ bed }: { bed?: Layout["beds"][number] }) {
+  if (!bed) return "Garden";
+  return <>{bed.name} <small className="garden-tab-size">{bed.width}×{bed.height} ft</small></>;
+}
+
+type TagKind = "plant" | "pick" | "free" | "seeds";
+
+function Tag({ kind, children }: { kind: TagKind; children: ReactNode }) {
+  return <span className={`diorama-tag is-${kind}`} data-surface="day">{children}</span>;
 }
 
 /**
@@ -417,51 +387,44 @@ function AfterHarvest({
         const seeds = seedSavingTip(plant.name);
         return (
           <div key={plant.id} className="diorama-after-row">
-            <p className="diorama-after-head">
+            <p>
               <b>{plant.name}</b> finished in {MONTH_NAMES[first.endMonth]}.
             </p>
             {plant.followUp && next ? (
               <p className="diorama-after-line">
-                <span className="diorama-tag plant">Then</span>
+                <Tag kind="plant">Then</Tag>
                 <span className="diorama-after-text">
                   {plant.followUp.name} ×{plant.followUp.quantity}, sown in {MONTH_NAMES[next.plantMonth]}.
                   {onFollowUp ? (
-                    <button type="button" className="diorama-link" onClick={() => onFollowUp(plant.id, null)}>
-                      Remove
-                    </button>
+                    <Button variant="text" tone="danger" onClick={() => onFollowUp(plant.id, null)}>Remove</Button>
                   ) : null}
                 </span>
               </p>
             ) : onFollowUp && options.length ? (
               <div className="diorama-after-line">
-                <span className="diorama-tag plant">Plant next</span>
-                <div className="diorama-chips" role="group" aria-label={`Follow-up crops for ${plant.name}`}>
+                <Tag kind="plant">Plant next</Tag>
+                <div className="diorama-after-text" role="group" aria-label={`Follow-up crops for ${plant.name}`}>
                   {options.map((option) => (
-                    <button type="button" key={option.name} className="diorama-chip" onClick={() => onFollowUp(plant.id, option)}>
+                    <Chip key={option.name} className="diorama-chip" onClick={() => onFollowUp(plant.id, option)}>
                       {option.name} <small>{option.daysToMaturity} days</small>
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
             ) : onFollowUp ? (
               <p className="diorama-after-line">
-                <span className="diorama-tag free">Rest</span>
+                <Tag kind="free">Rest</Tag>
                 <span className="diorama-after-text">Too late for another crop before frost. Mulch the space or sow a cover crop.</span>
               </p>
             ) : null}
             <div className="diorama-after-line">
-              <span className="diorama-tag seeds">Seeds</span>
+              <Tag kind="seeds">Seeds</Tag>
               <span className="diorama-after-text">
-              {seeds.tip}
+                {seeds.tip}
               {seeds.canSaveNow && onSeedsSaved ? (
-                <button
-                  type="button"
-                  className="diorama-link"
-                  aria-pressed={Boolean(plant.seedsSaved)}
-                  onClick={() => onSeedsSaved(plant.id, !plant.seedsSaved)}
-                >
+                <Button variant="text" aria-pressed={Boolean(plant.seedsSaved)} onClick={() => onSeedsSaved(plant.id, !plant.seedsSaved)}>
                   {plant.seedsSaved ? "Seeds saved ✓" : "Mark seeds saved"}
-                </button>
+                </Button>
               ) : null}
               </span>
             </div>

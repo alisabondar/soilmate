@@ -132,6 +132,33 @@
     color: var(--sm-on-action);
   }
 
+  /* A table on an album page: a dark green heading over striped rows. */
+  .album-table {
+    width: 100%;
+    border: var(--sm-border-thick) solid var(--sm-ink);
+    border-collapse: collapse;
+    background: var(--sm-field);
+    font-size: var(--sm-text-3);
+  }
+
+  .album-table th,
+  .album-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--sm-rule);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .album-table thead th {
+    background: var(--sm-cloth);
+    color: var(--sm-on-action);
+    letter-spacing: 0.02em;
+  }
+
+  .album-table tbody tr:nth-child(even) {
+    background: var(--sm-paper);
+  }
+
   /* Plant cards */
   .album-cards-section {
     margin-top: 34px;

@@ -105,17 +105,17 @@ test("the album's bed editor swaps a plant and both garden views follow", async 
   await expect(page.locator("h1")).toHaveCount(1);
   // The editor starts folded under its heading.
   await page.getByText("Edit plant groups").click();
-  const trigger = page.locator(".plant-group-table tbody .ui-select-trigger").first();
+  const trigger = page.locator(".plant-group-table tbody").getByRole("combobox").first();
   await trigger.click();
   // The second option is the first alternative (the first is the current plant).
-  const option = page.locator(".ui-select-item").nth(1);
+  const option = page.getByRole("option").nth(1);
   const newName = (await option.locator("span").first().textContent())?.trim() ?? "";
   expect(newName).not.toBe("");
   await option.click();
   await expect(trigger).toContainText(newName);
   await expect(page.locator(`.diorama-patch[aria-label^="${newName},"]`).first()).toBeVisible();
-  await page.getByRole("button", { name: "Layout" }).click();
-  await expect(page.locator(`.zone-card[aria-label^="${newName}:"]`).first()).toBeVisible();
+  await page.getByRole("radio", { name: "Layout" }).click();
+  await expect(page.locator(`.zone-card[aria-label^="${newName} ×"]`).first()).toBeVisible();
   await expect(page.getByText("Edit plant groups")).toBeVisible();
 });
 

@@ -5,7 +5,8 @@ import { layoutToSvgModel } from "../../lib/garden-layout";
 import { zoneCapacity } from "../../lib/plan/fill";
 import type { Layout, Plant } from "../../lib/types";
 import PixelSprite from "./PixelSprite";
-import "./zone-cards.css";
+import "./garden.css";
+import "./garden.art.css";
 
 interface ZoneCardsProps {
   layout: Layout;
@@ -55,6 +56,7 @@ export default function ZoneCards({ layout, onZoneSelect, onSwapZones }: ZoneCar
                 if (!plant) return null;
                 const squareFeet = Math.max(1, Math.round(patch.width * patch.height));
                 const room = zoneCapacity(patch.width, patch.height, plant.spacingInches, bed.shape);
+                const size = `${squareFeet} sq ft${room > plant.quantity ? ` · fits ${room}` : ""}`;
                 return (
                   <button
                     type="button"
@@ -96,17 +98,13 @@ export default function ZoneCards({ layout, onZoneSelect, onSwapZones }: ZoneCar
                       setDragId(null);
                       setOverId(null);
                     }}
-                    aria-label={`${plant.name}: ${plant.quantity} plants, ${squareFeet} square feet. Open its guide.`}
+                    aria-label={`${plant.name} ×${plant.quantity} ${size}. Open its guide.`}
                   >
                     <span className="zone-card-art" aria-hidden="true">
                       <PixelSprite plantName={plant.name} scale={3} motion="still" />
                     </span>
-                    <span className="zone-card-chip">
-                      <b>{plant.name}</b> ×{plant.quantity}
-                    </span>
-                    <span className="zone-card-area">
-                      {squareFeet} sq ft{room > plant.quantity ? ` · fits ${room}` : ""}
-                    </span>
+                    <span className="zone-card-chip" data-surface="day">{plant.name} ×{plant.quantity}</span>{" "}
+                    <span className="zone-card-area">{size}</span>
                   </button>
                 );
               })}

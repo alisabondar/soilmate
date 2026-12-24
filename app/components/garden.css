@@ -1,0 +1,287 @@
+@layer base, legacy, ui, app;
+
+/* The garden panel: its season controls and jobs, the captions of the Layout view, and the plant table. */
+@layer app {
+  .diorama {
+    width: 100%;
+  }
+
+  .garden-tab-size {
+    margin-left: 2px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-2);
+  }
+
+  .garden-hint {
+    margin-top: var(--sm-space-4);
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  /* Season controls */
+  .diorama-controls {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sm-space-3) var(--sm-space-4);
+    margin-bottom: 4px;
+  }
+
+  .diorama-month {
+    min-width: 2.4em;
+    color: var(--sm-title);
+    font-size: var(--sm-text-8);
+    line-height: 1;
+  }
+
+  .diorama-play > svg {
+    fill: currentColor;
+  }
+
+  .diorama-play.is-playing {
+    background: var(--sm-garden);
+    color: var(--sm-on-action);
+  }
+
+  .diorama-slider {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--sm-garden);
+    cursor: pointer;
+  }
+
+  .diorama-ticks {
+    display: grid;
+  }
+
+  /* The month names are buttons too: tall enough to tap, in small text. */
+  .diorama-tick {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--sm-ink-muted);
+    font: inherit;
+    font-size: var(--sm-text-2);
+    cursor: pointer;
+  }
+
+  .diorama-tick:hover,
+  .diorama-tick[aria-pressed="true"] {
+    color: var(--sm-ink);
+  }
+
+  .diorama-tick[aria-pressed="true"] {
+    text-decoration: underline 3px var(--sm-highlight);
+    text-underline-offset: 4px;
+  }
+
+  /* This month's jobs */
+  .diorama-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    margin-top: var(--sm-space-4);
+    padding: 12px 16px;
+    border: var(--sm-border-thin) solid var(--sm-rule);
+    border-radius: var(--sm-radius-xl);
+    font-size: var(--sm-text-3);
+  }
+
+  .diorama-tasks .diorama-tag {
+    margin-right: 6px;
+  }
+
+  .diorama-tasks-title {
+    color: var(--sm-title);
+  }
+
+  /* After harvest: the next crop, and saving seeds */
+  .diorama-after {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .diorama-after-row {
+    display: grid;
+    gap: 10px;
+    padding: 14px 16px;
+    border: var(--sm-border-thin) solid var(--sm-rule);
+    border-radius: var(--sm-radius-xl);
+    background: var(--sm-field);
+    font-size: var(--sm-text-3);
+  }
+
+  /* The labels in one column and what they're about in the next, so they line up row to row. */
+  .diorama-after-line {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: start;
+    gap: 6px 12px;
+    line-height: 1.5;
+  }
+
+  .diorama-after-line > .diorama-tag {
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .diorama-after-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .diorama-chip > small {
+    color: var(--sm-ink-muted);
+  }
+
+  /* Layout view: what's written around each bed's drawing */
+  .zone-cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 40px;
+  }
+
+  .zone-bed {
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .zone-bed > figcaption {
+    margin-bottom: 8px;
+    color: var(--sm-ink-muted);
+  }
+
+  .zone-bed > figcaption > b {
+    color: var(--sm-title);
+    font-size: var(--sm-text-5);
+    font-weight: 400;
+  }
+
+  .zone-bed-dim {
+    margin: 8px 0;
+    border-top: 1px solid var(--sm-rule);
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+    line-height: 0;
+    text-align: center;
+  }
+
+  /* The size interrupts the line. */
+  .zone-bed-dim > span {
+    position: relative;
+    top: -1px;
+    padding: 0 6px;
+    background: var(--sm-paper);
+  }
+
+  /* Edit plant groups */
+  .garden-sketch-editor {
+    margin-top: var(--sm-space-5);
+    padding: 14px 16px;
+    border: var(--sm-border-thick) solid var(--sm-frame);
+    border-radius: var(--sm-radius-xl);
+  }
+
+  .garden-sketch-editor-heading {
+    min-height: 24px;
+    color: var(--sm-title);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .garden-sketch-editor-heading::-webkit-details-marker {
+    display: none;
+  }
+
+  .garden-sketch-editor-heading::after {
+    content: " ▸";
+  }
+
+  .garden-sketch-editor[open] > .garden-sketch-editor-heading::after {
+    content: " ▾";
+  }
+
+  .plant-group-scroll {
+    margin-top: 10px;
+    overflow-x: auto;
+  }
+
+  .plant-group-table th,
+  .plant-group-table td {
+    padding: 8px 14px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  /* The plants take the spare room; the numbers are as wide as their boxes. */
+  .plant-group-table thead th:nth-child(2) {
+    width: 32%;
+  }
+
+  .plant-group-table tfoot td {
+    padding-block: 12px;
+    border-top: 2px dashed var(--sm-rule);
+    background: var(--sm-paper);
+  }
+
+  .plant-group-add {
+    width: 100%;
+  }
+
+  .plant-group-hint {
+    display: block;
+    margin-top: 2px;
+    color: var(--sm-ink-muted);
+    font-size: var(--sm-text-3);
+  }
+
+  .number-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sm-space-2);
+    color: var(--sm-ink-muted);
+  }
+
+  .number-cell-input {
+    width: 7ch;
+    min-height: 32px;
+    padding: 2px 6px;
+    appearance: textfield;
+  }
+
+  .number-cell-input::-webkit-outer-spin-button,
+  .number-cell-input::-webkit-inner-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+
+  @media (max-width: 560px) {
+    /* Names only, so four beds fit across a phone. Their sizes are in the Layout view. */
+    .garden-tab-size {
+      display: none;
+    }
+
+    .diorama-controls {
+      grid-template-columns: auto 1fr;
+    }
+
+    .diorama-scrub {
+      grid-column: 1 / -1;
+    }
+
+    .diorama-month {
+      font-size: var(--sm-text-7);
+    }
+
+    .diorama-after-line {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

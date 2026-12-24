@@ -68,7 +68,7 @@ export const STATES: Record<string, (page: Page) => Promise<unknown>> = {
   results: (page) => openResults(page),
   "results-layout": async (page) => {
     await openResults(page);
-    await page.getByRole("button", { name: "Layout" }).click();
+    await page.getByRole("radio", { name: "Layout" }).click();
   },
   "results-busy": async (page) => {
     await openResults(page, "busy-plan");

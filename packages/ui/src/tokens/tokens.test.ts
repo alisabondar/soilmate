@@ -44,3 +44,12 @@ test("every color comes from a primitive, and none is missing", () => {
   expect(Object.keys(t).filter((name) => /^#[0-9a-f]{6}$/.test(t[name])).length).toBeGreaterThanOrEqual(18);
   expect(Object.values(t).filter((value) => value.includes("undefined"))).toEqual([]);
 });
+
+// The pixel font is drawn 1.227 times its set size, because of font-size-adjust. If one size is what
+// another is drawn at (12px and 14.72px), Chrome mixes the two up and enlarges the smaller one twice.
+test("no text size is the drawn size of another", () => {
+  const sizes = Object.entries(t).filter(([name]) => /^--sm-text-\d+$/.test(name)).map(([, value]) => parseFloat(value) * 16);
+  expect(sizes.length).toBe(10);
+  const clashes = sizes.flatMap((set) => sizes.filter((other) => Math.abs(set * 1.227 - other) < 0.1).map((other) => `${set}px is drawn at ${other}px`));
+  expect(clashes).toEqual([]);
+});

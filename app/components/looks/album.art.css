@@ -178,14 +178,14 @@
     color: var(--sm-title);
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 760px) {
     .album-packets {
       padding: 16px 8px 8px;
     }
 
     .album-packet {
-      width: 68px;
-      margin-inline: -7px;
+      width: clamp(60px, 18vw, 84px); /* five fit across the narrowest phone */
+      margin-inline: -6px;
       border-width: var(--sm-border-thin);
       box-shadow: 0 4px 0 var(--sm-frame);
     }
@@ -203,7 +203,7 @@
     }
 
     /* Scale 2 instead of 3. The sprite sets its size inline, so this has to insist. */
-    .album-packet-window > .pixel-sprite {
+    .album-packet-window > * {
       --sprite-w: 32px !important;
       --sprite-h: 48px !important;
     }
@@ -219,7 +219,9 @@
       margin: 1px 4px 5px;
       font-size: var(--sm-text-1);
     }
+  }
 
+  @media (max-width: 560px) {
     .album-totals > li {
       width: 80px;
     }

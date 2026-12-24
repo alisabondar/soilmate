@@ -1,0 +1,285 @@
+@layer base, legacy, ui, app;
+
+/* The drawn garden: beds in three-quarter view, and each bed from above as a blueprint. */
+@layer app {
+  .diorama-stage {
+    position: relative;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .diorama-ground {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .diorama-bed-top {
+    fill: #8a5530;
+    stroke: #2b1d14;
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  .diorama-bed-side {
+    stroke: #2b1d14;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .diorama-bed-side.left {
+    fill: #7a4a2a;
+  }
+
+  .diorama-bed-side.right {
+    fill: #5e361c;
+  }
+
+  .diorama-bed-name {
+    fill: var(--sm-ink);
+    stroke: var(--sm-paper);
+    stroke-width: 3px;
+    font-size: var(--sm-text-2);
+    paint-order: stroke;
+  }
+
+  /* A patch's tint follows its stage this month. */
+  .diorama-patch {
+    fill: transparent;
+    stroke: #b07a48;
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    transition: fill var(--sm-slow) ease-out;
+  }
+
+  .diorama-patch.stage-planted {
+    fill: rgba(255, 244, 214, 0.18);
+  }
+
+  .diorama-patch.stage-harvest {
+    fill: rgba(232, 176, 32, 0.28);
+    stroke: #e8b020;
+    stroke-width: 2;
+    stroke-dasharray: none;
+  }
+
+  .diorama-patch.stage-done {
+    fill: rgba(201, 191, 166, 0.45);
+  }
+
+  .diorama-patch.interactive {
+    pointer-events: all;
+    cursor: pointer;
+  }
+
+  .diorama-patch.interactive:hover,
+  .diorama-patch.interactive:focus-visible {
+    fill: rgba(255, 226, 122, 0.3);
+    stroke: #ffe27a;
+    stroke-width: 3;
+    stroke-dasharray: none;
+    outline: none;
+  }
+
+  .diorama-sprite {
+    position: absolute;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    animation: diorama-pop 260ms ease-out both;
+  }
+
+  .diorama-sprite.stage-done {
+    opacity: 0.5;
+    filter: grayscale(0.7);
+  }
+
+  @keyframes diorama-pop {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -100%) scale(0.7);
+    }
+
+    to {
+      transform: translate(-50%, -100%) scale(1);
+    }
+  }
+
+  .diorama-label {
+    position: absolute;
+    z-index: var(--sm-z-raised);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sm-space-1);
+    padding: 1px 6px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    background: var(--sm-selected);
+    color: var(--sm-ink);
+    font-size: var(--sm-text-2);
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, 0);
+  }
+
+  .diorama-label > em {
+    padding: 0 4px;
+    border-radius: var(--sm-radius-s);
+    font-style: normal;
+  }
+
+  /* The same colors on the garden's labels and in the lists under it. */
+  .diorama-tag {
+    display: inline-block;
+    padding: 0 6px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    border-radius: var(--sm-radius-s);
+    color: var(--sm-ink);
+    font-size: var(--sm-text-2);
+  }
+
+  .diorama-tag.is-plant,
+  .diorama-label.stage-planted > em {
+    background: #cfe8b8;
+  }
+
+  .diorama-tag.is-pick,
+  .diorama-label.stage-harvest > em {
+    background: #ffe27a;
+  }
+
+  .diorama-tag.is-free,
+  .diorama-label.stage-done > em {
+    background: #e2d8c2;
+  }
+
+  .diorama-tag.is-seeds {
+    background: #f2dfb0;
+  }
+
+  /* From above: each bed is a brown drafting sheet, with a cream outline inset from its edge. */
+  .zone-bed-box {
+    --sm-focus-ring: var(--sm-focus-on-cloth);
+    position: relative;
+    width: 100%;
+    max-height: 460px;
+    aspect-ratio: var(--bed-ratio, 2);
+    border-radius: var(--sm-radius-m);
+    background-color: #5e3b20;
+    background-image:
+      linear-gradient(#ffffff14 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff14 1px, transparent 1px);
+    background-size: 12px 12px;
+    box-shadow: inset 0 0 0 8px #5e3b20, inset 0 0 0 10px #fffaf0, 0 4px 0 #3b2614;
+  }
+
+  .zone-bed-box.is-circle {
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  .zone-card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: #fffaf0;
+    font: inherit;
+    text-align: center;
+    container-type: size;
+    cursor: pointer;
+  }
+
+  .zone-card.has-left {
+    border-left: 2px dashed #fffaf0b3;
+  }
+
+  .zone-card.has-top {
+    border-top: 2px dashed #fffaf0b3;
+  }
+
+  .zone-card:hover,
+  .zone-card:focus-visible {
+    background: #fff3dc26;
+  }
+
+  .zone-card:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .zone-card.is-over {
+    background: #e0a52e55;
+  }
+
+  .zone-card-art {
+    display: flex;
+    align-items: flex-end;
+    filter: drop-shadow(0 2px 0 #00000040);
+  }
+
+  .zone-card-chip {
+    margin-top: 4px;
+    padding: 2px 8px;
+    border: var(--sm-border-thin) solid var(--sm-ink);
+    background: var(--sm-field);
+    box-shadow: 0 2px 0 #00000040;
+    color: var(--sm-ink);
+    font-size: var(--sm-text-3);
+    white-space: nowrap;
+  }
+
+  .zone-card-area {
+    margin-top: 2px;
+    color: #fff3dc;
+    font-size: var(--sm-text-2);
+    text-shadow: 0 1px 0 #0006;
+  }
+
+  /* Small patches keep only what fits: first the size goes, then the drawing, then the name. */
+  @container (max-height: 120px) {
+    .zone-card-art {
+      display: none;
+    }
+  }
+
+  @container (max-height: 70px) {
+    .zone-card-area {
+      display: none;
+    }
+  }
+
+  @container (max-width: 120px) {
+    .zone-card-chip {
+      padding: 1px 4px;
+      font-size: var(--sm-text-2);
+    }
+  }
+
+  @container (max-width: 90px) {
+    .zone-card-area,
+    .zone-card-art {
+      display: none;
+    }
+  }
+
+  @container (max-height: 40px) {
+    .zone-card-chip {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diorama-sprite {
+      animation: none;
+    }
+  }
+
+  @media print {
+    .diorama-sprite {
+      animation: none;
+    }
+  }
+}

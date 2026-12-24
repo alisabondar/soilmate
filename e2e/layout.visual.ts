@@ -15,13 +15,6 @@ function findOverflow(): string[] {
   return problems;
 }
 
-/** Problems from before V3. Each goes when its page moves to the design system, and this list may only shrink. */
-const KNOWN: Record<string, string[]> = {
-  "results": ["320px: the page is too wide", "600px: the page is too wide"],
-  "results-layout": ["320px: the page is too wide", "600px: the page is too wide"],
-  "results-busy": ["320px: the page is too wide"],
-};
-
 for (const [name, open] of Object.entries(STATES)) {
   test(`everything fits at every width: ${name}`, async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-06-15T12:00:00Z"));
@@ -41,6 +34,6 @@ for (const [name, open] of Object.entries(STATES)) {
       }
       problems.push(...found.map((problem) => `${width}px: ${problem}`));
     }
-    expect(problems).toEqual(KNOWN[name] ?? []);
+    expect(problems).toEqual([]);
   });
 }
