@@ -6,7 +6,7 @@ import { SegmentedControl } from "../segmented-control/SegmentedControl";
 import { Textarea } from "../textarea/Textarea";
 import { Field, FieldGroup } from "./Field";
 
-const meta: Meta<typeof Field> = { title: "Field", component: Field };
+const meta: Meta<typeof Field> = { title: "Field", component: Field, subcomponents: { FieldGroup } };
 export default meta;
 
 type Story = StoryObj<typeof Field>;

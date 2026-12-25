@@ -1,0 +1,49 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Tokens.stories";
+
+<Meta of={Stories} />
+
+# Tokens
+
+Every color, size and shadow has a name for its job. Components and pages use only these names.
+
+## How they work
+
+- **The palette** holds the raw colors, such as `--sm-green-800`. Only the token file uses it.
+- **The names below** point at the palette. A theme changes what they point at, and nothing else.
+- If two jobs share a color today, they still have two names. Another theme may need to tell them apart.
+- `data-surface="day"` keeps everything inside it in Day colors, in any theme. SoilMate's plant cards use it.
+
+## Colors
+
+<Canvas of={Stories.Colors} />
+
+## Shadows
+
+<Canvas of={Stories.Shadows} />
+
+## Text sizes
+
+Jersey 15 has one weight, so headings stand out by size and color, never by bold.
+
+<Canvas of={Stories.Text} />
+
+## Space
+
+<Canvas of={Stories.Space} />
+
+## Corners
+
+<Canvas of={Stories.Corners} />
+
+## Borders
+
+<Canvas of={Stories.Borders} />
+
+## Everything else
+
+<Canvas of={Stories.Rest} />
+
+## Screen sizes
+
+Layouts change at 560px, 760px and 980px, and nowhere else. CSS can't read a token in a media query, so a lint rule checks these three.

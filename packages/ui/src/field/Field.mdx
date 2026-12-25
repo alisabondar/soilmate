@@ -1,0 +1,38 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Field.stories";
+
+<Meta of={Stories} />
+
+# Field
+
+A label, a hint and an error, all tied to the control inside.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.WithError} />
+
+<Canvas of={Stories.Group} />
+
+## When to use it
+
+- `Field` goes around every `Input`, `Textarea` or `Select` in a form.
+- `FieldGroup` is for several controls that answer one question, such as a list of checkboxes.
+- The hint says what the answer is for. The error says how to fix it.
+
+## When not to
+
+- Two controls in one `Field`: only one can have the label. Use `FieldGroup`.
+- A control outside a form, such as a search box: give it an `aria-label`.
+
+## Keyboard
+
+- Tab moves between controls. Clicking the label moves into the control.
+- Screen readers read the label, the hint, then the error.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+`Input` and `Textarea` take everything an `<input>` and a `<textarea>` do. Set an `id` on the `Field`, not on the control, so the label follows.

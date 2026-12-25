@@ -1,0 +1,36 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Tabs.stories";
+
+<Meta of={Stories} />
+
+# Tabs
+
+Pages in a binder: one open, the others a tap away.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Static} />
+
+## When to use it
+
+- A few panels about one thing, where people need one at a time.
+- `Tabs.Static` when there's only one panel, so it keeps its shape.
+- `overflow="scroll"` for a long row of tabs that are all alike, such as beds.
+
+## When not to
+
+- Changing how the same thing looks: [SegmentedControl](?path=/docs/segmentedcontrol--docs).
+- Steps in order. Tabs can be opened in any order.
+- Things people compare side by side.
+
+## Keyboard
+
+- Tab moves to the open tab, then into its panel.
+- The left and right arrows open the next tab, and wrap around. Home and End open the first and last.
+- Every panel prints, open or not.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>

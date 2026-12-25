@@ -1,10 +1,11 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.stories.tsx"],
+  stories: ["../docs/*.mdx", "../src/**/*.mdx", "../src/**/*.stories.tsx"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
+  storySorts: [{ order: ["Introduction", "Tokens", "*", "Contributing", "Changelog"] }],
   framework: "@storybook/react-vite",
-  core: { disableTelemetry: true },
+  core: { disableTelemetry: true, disableProjectJson: true },
 };
 
 export default config;

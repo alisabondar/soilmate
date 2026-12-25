@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./TopBar.stories";
+
+<Meta of={Stories} />
+
+# TopBar
+
+The bar at the top of every page.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Minimal} />
+
+## When to use it
+
+- Once on each page.
+- `home` is always there. The rest is up to the page.
+- `action` is the page's one main button.
+
+## When not to
+
+- A row of tools for one part of a page. Put those beside what they change.
+
+## Keyboard
+
+- Tab goes from left to right.
+- On phones, `links` and `themeSwitch` are hidden, also from the keyboard. Put them in the footer there.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+It doesn't print. It takes your links as they are, so routing stays with the app.

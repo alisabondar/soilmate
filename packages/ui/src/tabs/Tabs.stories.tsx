@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../button/Button";
 import { Tabs } from "./index";
+import { TabsList, TabsPanel, TabsRoot, TabsStatic, TabsTab } from "./Tabs";
 
-const meta: Meta = { title: "Tabs" };
+const meta: Meta = { title: "Tabs", component: TabsRoot, subcomponents: { "Tabs.List": TabsList, "Tabs.Tab": TabsTab, "Tabs.Panel": TabsPanel, "Tabs.Static": TabsStatic } };
 export default meta;
 
 type Story = StoryObj;

@@ -1,0 +1,33 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Progress.stories";
+
+<Meta of={Stories} />
+
+# Progress
+
+How far along something is.
+
+<Canvas of={Stories.Medium} />
+
+<Canvas of={Stories.Small} />
+
+## When to use it
+
+- Progress toward a known end, such as the next level.
+- Always with the number in text beside it.
+
+## When not to
+
+- Waiting for something with no known end. Say what's happening in words.
+
+## Keyboard
+
+- It takes no focus. Screen readers read its `label` and the percentage.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+A value outside 0 to 100 is brought into range.

@@ -1,0 +1,42 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Button.stories";
+
+<Meta of={Stories} />
+
+# Button
+
+Does something on this page. As a link, it goes somewhere.
+
+<Canvas of={Stories.AllLooks} />
+
+<Canvas of={Stories.OnCloth} />
+
+## When to use it
+
+- `primary` is the one thing to do next. One in each view.
+- `secondary` is for everything else on offer, such as Print or Back.
+- `ghost` is a lighter choice beside another button. Only on the green cloth.
+- `quiet` is for small tools next to what they change, such as Duplicate.
+- `text` is for the least important action, inside a list or a paragraph.
+- To delete something, use `quiet` or `text` with `tone="danger"`.
+- `tone="gold"` is a section's own main action, where the page already has a red one.
+
+## When not to
+
+- Going to another page: keep it a real link, with `asChild` around the `<a>`.
+- Picking one of a few options: [SegmentedControl](?path=/docs/segmentedcontrol--docs).
+- A suggestion among several: [Chip](?path=/docs/chip--docs).
+- Only an icon: [IconButton](?path=/docs/iconbutton--docs).
+
+## Keyboard
+
+- Enter or Space presses it. As a link, only Enter does.
+- Inside a form it doesn't submit unless you set `type="submit"`.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+It also takes everything a `<button>` does. A link can't be `disabled`, because it would still work.

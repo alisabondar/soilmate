@@ -34,6 +34,11 @@
     color: var(--sm-on-cloth);
   }
 
+  /* Wide tables scroll inside themselves on a phone. */
+  .docs-options {
+    overflow-x: auto;
+  }
+
   /* On a docs page, several stories share the screen. */
   .sbdocs .story-surface {
     min-height: 0;

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { contrastRatio, readTokens } from "./read-tokens";
+import { TOKEN_JOBS } from "./token-jobs";
 
 const css = await Bun.file(join(import.meta.dir, "tokens.css")).text();
 const t = readTokens(css);
@@ -99,4 +100,10 @@ test("no text size is the drawn size of another", () => {
   expect(sizes.length).toBe(10);
   const clashes = sizes.flatMap((set) => sizes.filter((other) => Math.abs(set * 1.227 - other) < 0.1).map((other) => `${set}px is drawn at ${other}px`));
   expect(clashes).toEqual([]);
+});
+
+test("the docs explain every token except the raw palette", () => {
+  const palette = /^--sm-(green|leaf|cream|brown|red|blue|gold)-\d+$/;
+  const explained = Object.values(TOKEN_JOBS).flatMap((group) => Object.keys(group)).map((name) => `--sm-${name}`);
+  expect(explained.sort()).toEqual(Object.keys(t).filter((name) => !palette.test(name)).sort());
 });

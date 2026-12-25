@@ -1,0 +1,33 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./SegmentedControl.stories";
+
+<Meta of={Stories} />
+
+# SegmentedControl
+
+One choice from two or three, all in view.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.WithIcons} />
+
+## When to use it
+
+- Two or three short options.
+- The change shows at once, such as switching a view.
+
+## When not to
+
+- More than three options, or long ones: [Select](?path=/docs/select--docs).
+- Each option opens its own panel: [Tabs](?path=/docs/tabs--docs).
+
+## Keyboard
+
+- Tab moves to the chosen option. The arrow keys choose another.
+- An option's `title` shows only under a mouse pointer, so never put anything needed there.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>

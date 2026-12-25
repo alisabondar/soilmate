@@ -1,0 +1,55 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# SoilMate UI
+
+The component library behind [SoilMate](https://soilmate.dev), a garden planner that looks like a collector's album.
+
+SoilMate had one look and many copies of it: 209 colors, 56 text sizes, and buttons styled in seven files. This library gives each of those one home, and the whole app now runs on it.
+
+## What changed
+
+<Markdown>{`
+| In the app's code | Before (2026-12-21) | Version 1.0 |
+|---|---|---|
+| Different colors | 209 | 0 outside drawings, all from tokens |
+| Text sizes | 56 | 10 |
+| Shadows | 68 | 6 outside drawings |
+| Screen sizes where layouts change | 9 | 3 |
+| Files that style buttons | 7 | 1, in the library |
+| Hand-made buttons | 38 | 8, each with a reason |
+| Hand-made form fields | 12 | 2, each with a reason |
+`}</Markdown>
+
+The [list of exceptions](https://github.com/alisabondar/soilmate/blob/main/ui-exceptions.json) says why each one stays, such as the garden patches you can drag.
+
+## Using a component
+
+```tsx
+import { Button, Field, Input } from "@soilmate/ui";
+
+<Field label="ZIP Code" hint="Sets your frost dates." required>
+  <Input inputMode="numeric" />
+</Field>
+<Button type="submit">Next</Button>
+```
+
+The library isn't on npm. It lives in SoilMate's own repository and is made for that one app.
+
+## What's checked
+
+On every push, in a real browser:
+
+- Every example: accessibility rules, a visible focus ring, a 320px screen, reduced motion.
+- Keyboard use, forms, printing and high-contrast mode, for the components they matter to.
+- SoilMate's pages, compared with reference pictures, on a phone and a desktop.
+
+Outside the drawings, a raw color or size in a stylesheet fails the checks. So does a hand-made button that isn't on the list.
+
+## Where to go next
+
+- [Tokens](?path=/docs/tokens--docs): the colors, sizes and shadows.
+- [Contributing](?path=/docs/contributing--docs): how a component gets added, changed or retired.
+- [Changelog](?path=/docs/changelog--docs): what changed in each version.
+- [The code](https://github.com/alisabondar/soilmate/tree/main/packages/ui) on GitHub.

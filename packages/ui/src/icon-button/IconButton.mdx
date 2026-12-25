@@ -1,0 +1,34 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./IconButton.stories";
+
+<Meta of={Stories} />
+
+# IconButton
+
+A round button with an icon and no words.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.OnGarden} />
+
+## When to use it
+
+- The icon is one everybody knows, such as play and pause.
+- There's no room for words.
+
+## When not to
+
+- The icon needs explaining: use a [Button](?path=/docs/button--docs) with an icon and a word.
+
+## Keyboard
+
+- Enter or Space presses it.
+- `label` is what screen readers say. Make it the action, such as “Play the season”.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+It also takes everything a `<button>` does. Hide the icon itself with `aria-hidden`.

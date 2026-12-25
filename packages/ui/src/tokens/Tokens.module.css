@@ -18,12 +18,44 @@
     background: var(--sm-paper);
   }
 
+  .section + .section {
+    margin-top: var(--sm-space-6);
+  }
+
+  .heading {
+    margin: 0 0 var(--sm-space-4);
+    color: var(--sm-title);
+    font-size: var(--sm-text-7);
+    font-weight: 400;
+  }
+
+  .sizes {
+    display: grid;
+    gap: var(--sm-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sizes > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sm-space-2) var(--sm-space-5);
+  }
+
   .swatch {
+    box-sizing: border-box;
     display: block;
     height: 48px;
     margin-bottom: var(--sm-space-3);
     border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
+  }
+
+  /* Room for the longest shadow. */
+  .raised {
+    margin: var(--sm-space-2) var(--sm-space-5) var(--sm-space-6) var(--sm-space-2);
   }
 
   .name {

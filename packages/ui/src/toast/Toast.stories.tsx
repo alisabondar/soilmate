@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Button } from "../button/Button";
 import { Toast, ToastList } from "./Toast";
 
-const meta: Meta<typeof Toast> = { title: "Toast", component: Toast };
+// Toasts sit in a corner of the window, so on the docs page each example gets a window of its own.
+const meta: Meta<typeof Toast> = { title: "Toast", component: Toast, subcomponents: { ToastList }, parameters: { docs: { story: { inline: false, height: "280px" } } } };
 export default meta;
 
 type Story = StoryObj<typeof Toast>;

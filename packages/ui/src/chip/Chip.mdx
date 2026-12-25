@@ -1,0 +1,36 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Chip.stories";
+
+<Meta of={Stories} />
+
+# Chip
+
+A small suggestion to tap.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Toggle} />
+
+## When to use it
+
+- A few suggestions side by side, such as example questions.
+- With `selected`, it's a toggle that is on or off.
+
+## When not to
+
+- A main action: [Button](?path=/docs/button--docs).
+- One choice from a fixed set: [SegmentedControl](?path=/docs/segmentedcontrol--docs).
+- A label that does nothing. A chip is always a button.
+
+## Keyboard
+
+- Enter or Space presses it.
+- Screen readers call it pressed or not pressed only when `selected` is set.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+It also takes everything a `<button>` does.

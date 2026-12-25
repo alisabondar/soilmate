@@ -1,0 +1,36 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Select.stories";
+
+<Meta of={Stories} />
+
+# Select
+
+One choice from a list that opens.
+
+<Canvas of={Stories.InField} />
+
+<Canvas of={Stories.WithDescriptions} />
+
+## When to use it
+
+- Four options or more.
+- Options that need a line of explanation, with `description`.
+
+## When not to
+
+- Two or three short options: [SegmentedControl](?path=/docs/segmentedcontrol--docs) shows them all.
+- Several can be picked: a list of [Checkbox](?path=/docs/checkbox--docs).
+
+## Keyboard
+
+- Enter, Space or an arrow key opens it.
+- The arrow keys, Home and End move. Typing jumps to a match.
+- Enter picks. Escape closes and changes nothing.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+Put it in a [Field](?path=/docs/field--docs), or give it an `aria-label`.

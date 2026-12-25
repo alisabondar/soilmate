@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Toast.stories";
+
+<Meta of={Stories} />
+
+# Toast
+
+A short message that comes and goes.
+
+<Canvas of={Stories.Tones} />
+
+<Canvas of={Stories.Adding} />
+
+## When to use it
+
+- Good news that needs no answer, such as points earned.
+- `highlight` for a big moment, `success` for something achieved, `notice` for something to know.
+
+## When not to
+
+- An error in a form: say it at the [Field](?path=/docs/field--docs).
+- Anything people must act on. It will be gone.
+
+## Keyboard
+
+- It takes no focus and never blocks what's under it.
+- Keep `ToastList` on the page while it's empty. Screen readers only announce what's added to a list they already know.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+The app decides which toasts to show and for how long.
