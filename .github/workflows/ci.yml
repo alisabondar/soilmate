@@ -19,7 +19,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      # With its whole history, so the changelog check can find the last release's tag.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
@@ -30,6 +33,8 @@ jobs:
       - name: Design system report
         shell: bash
         run: bun run --silent ui:report --check | tee -a "$GITHUB_STEP_SUMMARY"
+      # Fails if the library changed since its last release and no changelog note is waiting.
+      - run: bun run ui:changes
       - run: bun run test
       - run: bun run build
       # After the build, which writes next-env.d.ts and the route types.

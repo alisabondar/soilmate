@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0
+## 0.3.0 (2026-12-24)
 
 What the app needed as its pages moved over.
 

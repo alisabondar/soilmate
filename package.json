@@ -12,6 +12,9 @@
     "lint": "eslint .",
     "lint:css": "stylelint \"app/**/*.css\" \"packages/ui/src/**/*.css\" \"packages/ui/.storybook/*.css\"",
     "ui:report": "bun scripts/ui-report/index.ts",
+    "ui:changes": "bun scripts/ui-changes/index.ts",
+    "ui:version": "changeset version && bun install",
+    "ui:tag": "changeset tag",
     "test": "bun test",
     "test:e2e": "playwright test",
     "test:visual": "playwright test --config playwright.visual.config.mjs",
@@ -35,6 +38,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@changesets/cli": "3.2.0",
     "@eslint/eslintrc": "3.3.1",
     "@fontsource/jersey-15": "^5.3.1",
     "@playwright/test": "^1.64.1",
