@@ -77,6 +77,27 @@ jobs:
           name: ui-results
           path: test-results-ui/
           if-no-files-found: ignore
+      # The docs job publishes this same build, so what's public is what passed.
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: packages/ui/storybook-static
+
+  # Puts the component library's docs on GitHub Pages. The app itself is deployed by Vercel.
+  docs:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: ui
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
 
   visual:
     runs-on: ubuntu-24.04

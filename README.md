@@ -4,7 +4,7 @@
 
 SoilMate helps beginner gardeners turn a real growing space into an illustrated garden blueprint and planting guide. The planner combines user-provided dimensions and sunlight with real climate data and AI plant recommendations, then shows the result as a Collector's Album with an editable, animated pixel-art garden. Rosie the radish guides the planner and answers questions about the plan.
 
-**Try it:** [soilmate.dev](https://soilmate.dev)
+**Try it:** [soilmate.dev](https://soilmate.dev) · **Design system:** [alisabondar.github.io/soilmate](https://alisabondar.github.io/soilmate/)
 
 ## Architecture
 
@@ -32,6 +32,14 @@ The application is written in strict TypeScript and intentionally separates prob
 | `lib/ai/` | Gemini and OpenAI-compatible providers, the fallback chain, the TTL caches, and the rate limiter |
 | `lib/chat/` | Garden chat: plan-based answers, plan summary, prompt, swap filtering, and Tab completion |
 | `lib/rosie.ts` | Rosie's pixel-art generator (14 moods), exported to `public/rosie/` |
+
+## Design system
+
+`packages/ui` is SoilMate's own component library: 15 components and the tokens (colors, sizes, shadows) that every page is built from. [Its docs](https://alisabondar.github.io/soilmate/) show each one live, with when to use it and when not to.
+
+- `bun run storybook` opens the docs on your machine, on port 6006.
+- [CONTRIBUTING.md](packages/ui/CONTRIBUTING.md) says how a component gets added, changed, retired and released.
+- [CHANGELOG.md](packages/ui/CHANGELOG.md) lists what changed in each version. It isn't on npm.
 
 ## Local setup
 
@@ -110,6 +118,7 @@ bun run test
 bun run lint
 bun run lint:css
 bun run ui:report --check
+bun run ui:changes
 bun run typecheck
 bun run build
 bun run test:ui
@@ -117,7 +126,7 @@ bun run test:e2e
 bun run test:visual
 ```
 
-GitHub Actions runs all of these on every push to `main` and every pull request.
+GitHub Actions runs all of these on every push to `main` and every pull request. A push to `main` also publishes the design system docs, once `test:ui` passes.
 
 `bun run test:e2e` runs the Playwright browser tests. It starts its own dev server on port 3100 (building into `.next-e2e`, so it can run beside `bun run dev`) with `SOILMATE_AI=off` and `SOILMATE_CLIMATE=off`, so every plan is the offline starter plan. To test a server that is already running, start it with `bun run dev:e2e` and set `E2E_BASE_URL=http://localhost:3100`.
 
@@ -127,7 +136,7 @@ To accept an intended change without failing on `main`, delete the affected `*-l
 
 `bun run ui:report` prints how far the app has moved onto the design system in `packages/ui`: raw colors, font sizes, shadows, buttons and more, next to the 1.0 targets. Stylesheets hold no raw colors, sizes or shadows: `bun run lint:css` and `--check` fail on any, so use a token from `packages/ui/src/tokens/tokens.css`. Drawings (`*.art.css`) may keep their own colors. Buttons and fields come from the library too; the few raw ones that stay are in `ui-exceptions.json`, each with its reason, and `--check` fails on any other.
 
-`bun run storybook` opens the component library in `packages/ui` on port 6006. `bun run test:ui` builds it and checks every story in a real browser: accessibility, focus rings, a 320px screen, reduced motion and type, plus tests of keyboard use, forms and printing. A new story gets the shared checks automatically.
+`bun run test:ui` builds the component library's docs and checks every story in a real browser: accessibility, focus rings, a 320px screen, reduced motion and type, plus tests of keyboard use, forms, printing and the docs pages. A new story gets the shared checks automatically.
 
 The plan route streams progress as newline-delimited JSON when the request sends `Accept: application/x-ndjson`; the loading screen shows each stage. Response schemas sent to AI providers are generated from the Zod schemas in `lib/schemas/`, which also validate API request bodies.
 
