@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Field } from "../field/Field";
 import { Select, type SelectProps } from "./Select";
+import { code } from "../../.storybook/code";
 
 const meta: Meta<typeof Select> = { title: "Select", component: Select };
 export default meta;
@@ -12,6 +13,7 @@ const GARDENS = [
   { value: "raised", label: "Raised beds" },
   { value: "ground", label: "In the ground" },
   { value: "pots", label: "Pots" },
+  { value: "any", label: "Any of these" },
 ];
 
 function Demo(props: Partial<SelectProps>) {
@@ -22,6 +24,23 @@ function Demo(props: Partial<SelectProps>) {
 export const Default: Story = { render: () => <Demo aria-label="Garden type" placeholder="Choose a garden type" /> };
 
 export const InField: Story = {
+  parameters: code(`
+const [garden, setGarden] = useState("");
+
+<Field label="Garden type" required error="Choose a garden type">
+  <Select
+    value={garden}
+    onValueChange={setGarden}
+    placeholder="Choose a garden type"
+    options={[
+      { value: "raised", label: "Raised beds" },
+      { value: "ground", label: "In the ground" },
+      { value: "pots", label: "Pots" },
+      { value: "any", label: "Any of these" },
+    ]}
+  />
+</Field>
+`),
   render: () => (
     <Field label="Garden type" required error="Choose a garden type">
       <Demo placeholder="Choose a garden type" />
@@ -30,6 +49,20 @@ export const InField: Story = {
 };
 
 export const WithDescriptions: Story = {
+  parameters: code(`
+const [sun, setSun] = useState("full");
+
+<Select
+  aria-label="Sunlight"
+  value={sun}
+  onValueChange={setSun}
+  options={[
+    { value: "full", label: "Full sun", description: "Six hours or more of direct sun" },
+    { value: "part", label: "Part shade", description: "Three to six hours" },
+    { value: "shade", label: "Shade", description: "Less than three hours" },
+  ]}
+/>
+`),
   render: () => (
     <Demo
       aria-label="Sunlight"

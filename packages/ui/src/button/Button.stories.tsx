@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Leaf } from "lucide-react";
 import { useState } from "react";
 import { Button, type ButtonProps } from "./Button";
+import { code } from "../../.storybook/code";
 
 const meta: Meta<typeof Button> = { title: "Button", component: Button };
 export default meta;
@@ -21,6 +22,15 @@ const PAPER_LOOKS: ButtonProps[] = [
 const row = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sm-space-5)", marginBottom: "var(--sm-space-6)" } as const;
 
 export const AllLooks: Story = {
+  parameters: code(`
+<Button size="lg">Start planning</Button>
+<Button tone="gold">Ask</Button>
+<Button variant="secondary">Shuffle</Button>
+<Button variant="quiet" size="sm">Duplicate</Button>
+<Button variant="quiet" tone="danger">Remove</Button>
+<Button variant="text">Change</Button>
+<Button variant="text" tone="danger">Remove</Button>
+`),
   render: () => (
     <>
       {(["sm", "md", "lg"] as const).map((size) => (
@@ -33,7 +43,11 @@ export const AllLooks: Story = {
 };
 
 export const OnCloth: Story = {
-  parameters: { surface: "cloth" },
+  parameters: { surface: "cloth", ...code(`
+<Button asChild><a href="/planner">Start planning</a></Button>
+<Button variant="secondary">Print</Button>
+<Button variant="ghost">See what you get</Button>
+`) },
   render: () => (
     <div style={row}>
       <Button>Start planning</Button>

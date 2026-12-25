@@ -17,7 +17,7 @@ SoilMate had one look and many copies of it: 209 colors, 56 text sizes, and butt
 | Text sizes | 56 | 10 |
 | Shadows | 68 | 6 outside drawings |
 | Screen sizes where layouts change | 9 | 3 |
-| Files that style buttons | 7 | 1, in the library |
+| Files that style buttons | 7 | 0 |
 | Hand-made buttons | 38 | 8, each with a reason |
 | Hand-made form fields | 12 | 2, each with a reason |
 `}</Markdown>
@@ -39,13 +39,13 @@ The library isn't on npm. It lives in SoilMate's own repository and is made for 
 
 ## What's checked
 
-On every push, in a real browser:
+On every push to `main` and every pull request, in a real browser:
 
 - Every example: accessibility rules, a visible focus ring, a 320px screen, reduced motion.
 - Keyboard use, forms, printing and high-contrast mode, for the components they matter to.
 - SoilMate's pages, compared with reference pictures, on a phone and a desktop.
 
-Outside the drawings, a raw color or size in a stylesheet fails the checks. So does a hand-made button that isn't on the list.
+Outside the drawings, a raw color, text size, corner or shadow in a stylesheet fails the checks. So does a hand-made button that isn't on the list.
 
 ## Where to go next
 

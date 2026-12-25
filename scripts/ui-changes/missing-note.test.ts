@@ -23,6 +23,15 @@ test("nothing is needed before the first tag", () => {
   expect(missingNote({ ...base, lastTag: null })).toEqual([]);
 });
 
+test("a changed dependency needs a note", () => {
+  expect(missingNote({ ...base, changed: ["packages/ui/package.json"] })).toEqual(["packages/ui/package.json"]);
+});
+
+test("of the token files, only the tokens themselves need one", () => {
+  const changed = ["tokens.css", "token-jobs.ts", "Tokens.module.css", "read-tokens.ts"].map((name) => `packages/ui/src/tokens/${name}`);
+  expect(missingNote({ ...base, changed })).toEqual(["packages/ui/src/tokens/tokens.css"]);
+});
+
 test("stories, docs pages and tests don't need one", () => {
   const changed = [
     "packages/ui/src/chip/Chip.stories.tsx", "packages/ui/src/chip/Chip.mdx", "packages/ui/src/tokens/tokens.test.ts",

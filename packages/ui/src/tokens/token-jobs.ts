@@ -6,7 +6,7 @@ export const TOKEN_JOBS: Record<string, Record<string, string>> = {
     page: "The album's page",
     paper: "Cards and bars on a page",
     field: "Inside form fields and chips",
-    garden: "The drawn garden's lawn",
+    garden: "The garden's own green, such as its play button",
   },
   "Text and lines": {
     ink: "Text",
@@ -23,7 +23,7 @@ export const TOKEN_JOBS: Record<string, Record<string, string>> = {
   "Actions and meaning": {
     action: "The main button",
     "action-hover": "The main button, pointer over it",
-    "on-action": "Text on the main button, and on solid green",
+    "on-action": "Text on the main button and on solid green, and headings on the cloth",
     danger: "Errors and deleting",
     "danger-soft": "Behind red text, pointer over it",
     info: "Neutral notes",

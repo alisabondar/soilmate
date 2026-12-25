@@ -14,7 +14,7 @@
     "ui:report": "bun scripts/ui-report/index.ts",
     "ui:changes": "bun scripts/ui-changes/index.ts",
     "ui:version": "changeset version && bun install",
-    "ui:tag": "changeset tag",
+    "ui:tag": "changeset git-tag",
     "test": "bun test",
     "test:e2e": "playwright test",
     "test:visual": "playwright test --config playwright.visual.config.mjs",

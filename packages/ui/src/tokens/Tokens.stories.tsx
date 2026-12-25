@@ -20,7 +20,7 @@ function Group({ name, sample }: { name: string; sample?: (token: string) => CSS
   );
 }
 
-const meta: Meta = { title: "Tokens" };
+const meta: Meta = { title: "Tokens", parameters: { docs: { canvas: { sourceState: "none" } } } };
 export default meta;
 
 export const Colors: StoryObj = {

@@ -134,7 +134,7 @@ GitHub Actions runs all of these on every push to `main` and every pull request.
 
 To accept an intended change without failing on `main`, delete the affected `*-linux.png` files on a temporary branch named `redraw-screenshots` and push it. CI fails there and uploads the new images in its `visual-results` artifact. Check them, commit them on `main`, and delete the branch.
 
-`bun run ui:report` prints how far the app has moved onto the design system in `packages/ui`: raw colors, font sizes, shadows, buttons and more, next to the 1.0 targets. Stylesheets hold no raw colors, sizes or shadows: `bun run lint:css` and `--check` fail on any, so use a token from `packages/ui/src/tokens/tokens.css`. Drawings (`*.art.css`) may keep their own colors. Buttons and fields come from the library too; the few raw ones that stay are in `ui-exceptions.json`, each with its reason, and `--check` fails on any other.
+`bun run ui:report` prints how far the app has moved onto the design system in `packages/ui`: raw colors, font sizes, shadows, buttons and more, next to the 1.0 targets. Stylesheets hold no raw colors, text sizes, corners or shadows: `bun run lint:css` and `--check` fail on any, so use a token from `packages/ui/src/tokens/tokens.css`. Drawings (`*.art.css`) may keep their own colors. Buttons and fields come from the library too; the few raw ones that stay are in `ui-exceptions.json`, each with its reason, and `--check` fails on any other.
 
 `bun run test:ui` builds the component library's docs and checks every story in a real browser: accessibility, focus rings, a 320px screen, reduced motion and type, plus tests of keyboard use, forms, printing and the docs pages. A new story gets the shared checks automatically.
 

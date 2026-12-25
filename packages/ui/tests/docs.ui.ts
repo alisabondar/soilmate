@@ -34,6 +34,24 @@ for (const { id, title } of docs.filter((page) => !GUIDES.includes(page.title)))
   });
 }
 
+for (const { id, title } of docs.filter((page) => !GUIDES.includes(page.title))) {
+  test(`${title}: every example's code can be copied into the app`, async ({ page }) => {
+    const content = await openDocs(page, id);
+    const switches = content.getByRole("switch", { name: "Show code" });
+    await switches.first().waitFor();
+    const total = await switches.count();
+    // An open one is called "Hide code", so the first is always the next to open.
+    for (let left = total; left > 0; left--) await switches.first().click();
+    await expect(content.locator("pre")).toHaveCount(total);
+    const samples = await content.locator("pre").allInnerTexts();
+    // The story's own workings, instead of the component.
+    for (const sample of samples) {
+      expect(sample).toMatch(/^(<|const \[)/);
+      expect(sample).not.toMatch(/render:|args|Demo|<Notes/);
+    }
+  });
+}
+
 for (const { id, title } of docs) {
   test(`${title}: the page works, and fits a phone`, async ({ page }) => {
     const problems: string[] = [];

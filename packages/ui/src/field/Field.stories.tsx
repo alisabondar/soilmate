@@ -5,6 +5,7 @@ import { Input } from "../input/Input";
 import { SegmentedControl } from "../segmented-control/SegmentedControl";
 import { Textarea } from "../textarea/Textarea";
 import { Field, FieldGroup } from "./Field";
+import { code } from "../../.storybook/code";
 
 const meta: Meta<typeof Field> = { title: "Field", component: Field, subcomponents: { FieldGroup } };
 export default meta;
@@ -12,6 +13,11 @@ export default meta;
 type Story = StoryObj<typeof Field>;
 
 export const Default: Story = {
+  parameters: code(`
+<Field label="ZIP Code" required>
+  <Input placeholder="e.g. 80205" inputMode="numeric" />
+</Field>
+`),
   render: () => <Field label="ZIP Code" required><Input placeholder="e.g. 80205" inputMode="numeric" /></Field>,
 };
 
@@ -20,6 +26,11 @@ export const WithHint: Story = {
 };
 
 export const WithError: Story = {
+  parameters: code(`
+<Field label="ZIP Code" required hint="Sets your frost dates." error="Enter a 5-digit ZIP code">
+  <Input defaultValue="802" />
+</Field>
+`),
   render: () => (
     <Field label="ZIP Code" required hint="Sets your frost dates." error="Enter a 5-digit ZIP code">
       <Input defaultValue="802" />
@@ -28,6 +39,11 @@ export const WithError: Story = {
 };
 
 export const MultiLine: Story = {
+  parameters: code(`
+<Field label="Anything else?">
+  <Textarea placeholder="Lots of herbs, please" />
+</Field>
+`),
   render: () => <Field label="Anything else?"><Textarea placeholder="Lots of herbs, please" /></Field>,
 };
 
@@ -66,7 +82,23 @@ function GroupDemo() {
   );
 }
 /** Several controls that answer one question. */
-export const Group: Story = { render: () => <GroupDemo /> };
+export const Group: Story = {
+  parameters: code(`
+const [herbs, setHerbs] = useState(false);
+const [flowers, setFlowers] = useState(false);
+
+<FieldGroup
+  label="What do you want to grow?"
+  required
+  hint="Pick any."
+  error={herbs || flowers ? undefined : "Pick at least one"}
+>
+  <Checkbox label="Herbs" checked={herbs} onCheckedChange={setHerbs} />
+  <Checkbox label="Flowers" checked={flowers} onCheckedChange={setFlowers} />
+</FieldGroup>
+`),
+  render: () => <GroupDemo />,
+};
 
 export const Segmented: Story = {
   render: () => (
