@@ -163,7 +163,7 @@ Each phase is one or more pull requests, with a finish line that can be checked.
 2. **Foundations.** Package, layers, tokens, style lint and focus ring. *Done when* layering alone causes no screenshot change, and each later difference is one listed under Constraints.
 3. **Components.** All of the table above, with stories. *Done when* every story passes axe.
 4. **Migration.** The shared top bar and footer first, then planner, results, albums and home, deleting old CSS as each page moves. *Done when* the 1.0 targets are met and `globals.css`, `theme.css` and the `legacy` layer are gone.
-5. **Docs and 1.0.** *Done when* Storybook is public and 1.0 is tagged.
+5. **Docs and 1.0.** *Done when* Storybook is public and 1.0 is tagged. *Built 2026-12-24. Not yet public or tagged.*
 6. **Night garden and 1.1.** *Done when* the pass condition holds and night screenshots are added.
 
 For phases 4 and 6, a fresh reviewer critiques the rendered pages (cut-off text, crowding, mismatched states), for at most two rounds. Alisa has the final say on looks.

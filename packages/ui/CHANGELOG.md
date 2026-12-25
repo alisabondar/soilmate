@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.0 (2026-12-24)
+
+### Major Changes
+
+- The first stable version. SoilMate runs entirely on it. From here, removing or renaming an option takes a major version, after at least one minor version with both.
+
+### Minor Changes
+
+- **Tokens:** six new names, each for a job that shared another token's name. Every color looks the same as before, but a dark theme can now change them one at a time:
+
+  - `--sm-on-cloth`: text on the green cloth
+  - `--sm-line`: borders and outlines
+  - `--sm-on-highlight`: text on gold
+  - `--sm-solid`: solid green, such as the chosen option
+  - `--sm-accent-red`: small red text
+  - `--sm-ruled`: the lines on notebook paper
+
+  `data-surface="day"` now sets its own text color too, so what's inside stays readable in any theme.
+
 ## 0.3.0 (2026-12-24)
 
 What the app needed as its pages moved over.
