@@ -17,6 +17,7 @@
     --sm-cream-300: #f3ead2;
     --sm-cream-250: #fff4d6;
     --sm-cream-400: #efe3c2;
+    --sm-cream-450: #e6d9b5;
     --sm-cream-500: #d8c9a3;
     --sm-brown-900: #2b2118;
     --sm-brown-600: #5d5142;
@@ -46,8 +47,12 @@
     --sm-ink-muted: var(--sm-brown-600);
     --sm-title: var(--sm-green-800);
     --sm-placeholder: var(--sm-brown-500);
+    --sm-line: var(--sm-brown-900);
     --sm-rule: var(--sm-cream-500);
+    --sm-ruled: var(--sm-cream-450);
+    --sm-on-cloth: var(--sm-cream-300);
     --sm-accent-green: var(--sm-green-600);
+    --sm-accent-red: var(--sm-red-600);
 
     /* Actions and meaning */
     --sm-action: var(--sm-red-600);
@@ -58,6 +63,8 @@
     --sm-info: var(--sm-blue-600);
     --sm-highlight: var(--sm-gold-500);
     --sm-highlight-hover: var(--sm-gold-400);
+    --sm-on-highlight: var(--sm-brown-900);
+    --sm-solid: var(--sm-green-800);
     --sm-selected: var(--sm-cream-250);
     --sm-track: var(--sm-cream-400);
 
@@ -75,6 +82,11 @@
     --sm-shadow-page: 10px 12px 0 var(--sm-frame);
     --sm-shadow-rest: 0 3px 0 var(--sm-rule);
     --sm-shadow-selected: inset 0 0 0 3px var(--sm-highlight);
+  }
+
+  /* Text color is inherited already worked out, so a day surface on a dark page has to set its own. */
+  [data-surface="day"] {
+    color: var(--sm-ink);
   }
 
   /* The ring color in use. It starts right for the green cloth; each paper surface sets --sm-focus-on-paper. */
@@ -153,6 +165,7 @@
       --sm-paper: #ffffff;
       --sm-field: #ffffff;
       --sm-garden: #ffffff;
+      --sm-solid: #ffffff;
       --sm-selected: #ffffff;
       --sm-track: #ffffff;
       --sm-danger-soft: #ffffff;
@@ -163,8 +176,12 @@
       --sm-title: #000000;
       --sm-placeholder: #000000;
       --sm-accent-green: #000000;
+      --sm-accent-red: #000000;
       --sm-action: #000000;
       --sm-on-action: #000000;
+      --sm-on-cloth: #000000;
+      --sm-on-highlight: #000000;
+      --sm-line: #000000;
       --sm-danger: #000000;
       --sm-info: #000000;
       --sm-rule: #999999;

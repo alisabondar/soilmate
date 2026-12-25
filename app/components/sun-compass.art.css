@@ -10,7 +10,7 @@
     grid-area: plot;
     display: grid;
     place-items: center;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
     background: #7a4a2a;
     box-shadow:

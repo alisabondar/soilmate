@@ -8,7 +8,7 @@
     --card-rim: var(--sm-rule);
     --card-drop: 4px 5px 0 var(--sm-frame);
     --sm-focus-ring: var(--sm-focus-on-paper);
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-paper);
     box-shadow: inset 0 0 0 4px var(--card-mount), inset 0 0 0 6px var(--card-rim), var(--card-drop);

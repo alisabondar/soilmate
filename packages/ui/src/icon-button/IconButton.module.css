@@ -10,7 +10,7 @@
     height: 44px;
     margin: 0;
     padding: 0;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-round);
     background: var(--sm-selected);
     box-shadow: var(--sm-shadow-raised);

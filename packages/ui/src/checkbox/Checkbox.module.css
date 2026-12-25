@@ -24,7 +24,7 @@
     height: 24px;
     margin: 0;
     padding: 0;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
     background: var(--sm-field);
     color: var(--sm-on-action);
@@ -32,7 +32,7 @@
   }
 
   .box[data-state="checked"] {
-    background: var(--sm-cloth);
+    background: var(--sm-solid);
   }
 
   .box:focus-visible {

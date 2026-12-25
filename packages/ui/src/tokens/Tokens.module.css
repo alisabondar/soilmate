@@ -13,7 +13,7 @@
 
   .token {
     padding: var(--sm-space-3);
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-paper);
   }
@@ -22,7 +22,7 @@
     display: block;
     height: 48px;
     margin-bottom: var(--sm-space-3);
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
   }
 

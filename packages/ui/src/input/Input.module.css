@@ -9,7 +9,7 @@
     min-height: 45px;
     margin: 0;
     padding: var(--sm-space-3) var(--sm-space-4);
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-m);
     background: var(--sm-field);
     color: var(--sm-ink);

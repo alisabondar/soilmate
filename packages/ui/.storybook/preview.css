@@ -25,13 +25,13 @@
   .story-surface.is-cloth {
     --sm-focus-ring: var(--sm-focus-on-cloth);
     background: var(--sm-cloth);
-    color: var(--sm-page);
+    color: var(--sm-on-cloth);
   }
 
   .story-surface.is-garden {
     --sm-focus-ring: var(--sm-focus-on-garden);
     background: var(--sm-garden);
-    color: var(--sm-page);
+    color: var(--sm-on-cloth);
   }
 
   /* On a docs page, several stories share the screen. */

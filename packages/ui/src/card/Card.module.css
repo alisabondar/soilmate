@@ -39,7 +39,7 @@
 
   .item {
     padding: var(--sm-space-4);
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-paper);
     box-shadow: var(--sm-shadow-raised);
