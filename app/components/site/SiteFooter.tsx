@@ -1,14 +1,14 @@
-import type { ReactNode } from "react";
 import NavAlbumsLink from "../albums/NavAlbumsLink";
+import ThemeSwitch from "./ThemeSwitch";
 import "./site.css";
 
-/** On phones the top bar has no room for links, so the footer has them. */
-export default function SiteFooter({ themeSwitch }: { themeSwitch?: ReactNode }) {
+/** On phones the top bar has no room for links or the theme switch, so the footer has them. */
+export default function SiteFooter() {
   return (
     <footer className="site-footer no-print">
       <div className="site-footer-links">
         <NavAlbumsLink />
-        {themeSwitch}
+        <ThemeSwitch />
       </div>
       <p>© 2026 SoilMate - Grow beautifully.</p>
     </footer>

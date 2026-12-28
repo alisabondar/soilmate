@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { TopBar } from "@soilmate/ui";
 import LevelBadge from "../progress/LevelBadge";
+import ThemeSwitch from "./ThemeSwitch";
 
 interface SiteTopBarProps {
   /** The gardener's level. Left out while a page is loading. */
@@ -18,6 +19,7 @@ export default function SiteTopBar({ badge = true, links, action }: SiteTopBarPr
       home={<Link href="/" aria-label="SoilMate home">SoilMate</Link>}
       badge={badge ? <LevelBadge /> : null}
       links={links}
+      themeSwitch={<ThemeSwitch />}
       action={action}
     />
   );

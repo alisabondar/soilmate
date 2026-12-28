@@ -5,6 +5,7 @@ import "@soilmate/ui/tokens.css";
 import "./base.css";
 import "./utilities.css";
 import ProgressToasts from "./components/progress/ProgressToasts";
+import { THEME_SCRIPT } from "../lib/theme";
 
 // Self-hosted at build time by next/font: no request to Google at runtime, no layout shift.
 const jersey = Jersey_15({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-jersey" });
@@ -23,7 +24,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={jersey.variable}>
+    // The script below adds data-theme before React starts, so React shouldn't expect <html> as it was sent.
+    <html lang="en" data-scroll-behavior="smooth" className={jersey.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         {children}
         <ProgressToasts />
