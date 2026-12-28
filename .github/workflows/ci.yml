@@ -19,7 +19,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      # With its whole history, so the changelog check can find the last release's tag.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.4
@@ -30,6 +33,8 @@ jobs:
       - name: Design system report
         shell: bash
         run: bun run --silent ui:report --check | tee -a "$GITHUB_STEP_SUMMARY"
+      # Fails if the library changed since its last release and no changelog note is waiting.
+      - run: bun run ui:changes
       - run: bun run test
       - run: bun run build
       # After the build, which writes next-env.d.ts and the route types.
@@ -72,6 +77,27 @@ jobs:
           name: ui-results
           path: test-results-ui/
           if-no-files-found: ignore
+      # The docs job publishes this same build, so what's public is what passed.
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: packages/ui/storybook-static
+
+  # Puts the component library's docs on GitHub Pages. The app itself is deployed by Vercel.
+  docs:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: ui
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   visual:
     runs-on: ubuntu-24.04

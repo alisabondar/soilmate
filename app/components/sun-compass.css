@@ -22,7 +22,7 @@
     gap: var(--sm-space-1);
     min-height: 32px;
     padding: var(--sm-space-2) var(--sm-space-3);
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
     background: var(--sm-paper);
     box-shadow: var(--sm-shadow-pressed);
@@ -39,6 +39,7 @@
 
   .sun-compass-option[aria-pressed="true"] {
     background: var(--sm-highlight);
+    color: var(--sm-on-highlight);
   }
 
   .sun-compass-option:focus-visible {

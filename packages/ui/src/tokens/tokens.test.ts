@@ -1,6 +1,7 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { contrastRatio, readTokens } from "./read-tokens";
+import { TOKEN_JOBS } from "./token-jobs";
 
 const css = await Bun.file(join(import.meta.dir, "tokens.css")).text();
 const t = readTokens(css);
@@ -8,10 +9,11 @@ const t = readTokens(css);
 test.each([
   ["--sm-ink", "--sm-page"], ["--sm-ink", "--sm-paper"], ["--sm-ink", "--sm-field"],
   ["--sm-ink-muted", "--sm-page"], ["--sm-ink-muted", "--sm-paper"],
-  ["--sm-title", "--sm-page"], ["--sm-action", "--sm-paper"], ["--sm-info", "--sm-paper"],
-  ["--sm-danger", "--sm-field"], ["--sm-on-action", "--sm-action"],
-  ["--sm-page", "--sm-cloth"], ["--sm-ink", "--sm-highlight"], ["--sm-garden", "--sm-paper"],
-  ["--sm-danger", "--sm-danger-soft"], ["--sm-on-action", "--sm-action-hover"], ["--sm-ink", "--sm-highlight-hover"],
+  ["--sm-title", "--sm-page"], ["--sm-accent-red", "--sm-paper"], ["--sm-accent-red", "--sm-page"], ["--sm-info", "--sm-paper"],
+  ["--sm-danger", "--sm-field"], ["--sm-on-action", "--sm-action"], ["--sm-on-action", "--sm-solid"],
+  ["--sm-on-cloth", "--sm-cloth"], ["--sm-on-cloth", "--sm-frame"], ["--sm-on-cloth", "--sm-garden"],
+  ["--sm-on-highlight", "--sm-highlight"], ["--sm-garden", "--sm-paper"],
+  ["--sm-danger", "--sm-danger-soft"], ["--sm-on-action", "--sm-action-hover"], ["--sm-on-highlight", "--sm-highlight-hover"],
   ["--sm-ink", "--sm-selected"], ["--sm-placeholder", "--sm-field"],
 ])("%s is readable on %s", (text, surface) => {
   expect(contrastRatio(t[text], t[surface])).toBeGreaterThanOrEqual(4.5);
@@ -40,6 +42,52 @@ test("day values apply to the page, the day theme and day surfaces", () => {
   expect(semanticSelector).toBe(':root, [data-theme="day"], [data-surface="day"]');
 });
 
+// Day gives some jobs the same color; another theme won't. So each job has a name, and these mix-ups would only show there.
+describe("each color does its own job", async () => {
+  const root = join(import.meta.dir, "../../../..");
+  const folders = ["app", "packages/ui/src", "packages/ui/.storybook"];
+  const paths = (await Promise.all(folders.map((folder) => Array.fromAsync(new Bun.Glob(`${folder}/**/*.css`).scan({ cwd: root, dot: true }))))).flat().sort();
+  const rules = (await Promise.all(paths.map(async (path) =>
+    [...(await Bun.file(join(root, path)).text()).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{};]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({ name: `${path} ${selector.trim()}`, body })),
+  ))).flat().filter(({ name }) => !name.startsWith("packages/ui/src/tokens/tokens.css"));
+  const using = (pattern: RegExp) => rules.filter(({ body }) => pattern.test(body)).map(({ name }) => name);
+
+  test("the stylesheets were found", () => {
+    expect(paths.length).toBeGreaterThan(20);
+    expect(rules.length).toBeGreaterThan(300);
+  });
+  // Paper isn't listed: the planner puts it on ink, and those two swap together.
+  test("text never borrows a surface's color", () => {
+    expect(using(/(?<![\w-])color: var\(--sm-(page|field|cloth|frame|garden)\)/)).toEqual([]);
+  });
+  test("small red text isn't the button's red, which is too dark for a dark page", () => {
+    expect(using(/(?<![\w-])color: var\(--sm-action\)/)).toEqual([]);
+  });
+  test("a day surface sets its own text color, or it would inherit the page's", () => {
+    expect(css).toMatch(/\[data-surface="day"\] \{\s*color: var\(--sm-ink\);/);
+  });
+  test("lines don't borrow the text's color", () => {
+    expect(using(/(?<![\w-])(border|outline)[\w-]*:[^;]*var\(--sm-ink\)/)).toEqual([]);
+  });
+  test("whatever sits on gold says so", () => {
+    const gold = rules.filter(({ body }) => /(?<![\w-])background: var\(--sm-highlight\)/.test(body) && !/height: 100%/.test(body));
+    expect(gold.length).toBeGreaterThan(4);
+    expect(gold.filter(({ body }) => !body.includes("color: var(--sm-on-highlight)")).map(({ name }) => name)).toEqual([]);
+  });
+  test("text on gold goes back to ink where the gold doesn't reach", () => {
+    const planner = rules.filter(({ name }) => /planner\.css \.planner-tab(-number|:disabled)$/.test(name));
+    expect(planner.map(({ body }) => body.includes("color: var(--sm-ink);"))).toEqual([true, true]);
+  });
+  test("ruled paper follows the page", () => {
+    expect(using(/repeating-linear-gradient\([^;]*#e6d9b5/)).toEqual([]);
+  });
+  test("only the table itself is cloth", () => {
+    expect(using(/(?<![\w-])background(-color)?: var\(--sm-cloth\)/)).toEqual([
+      "app/base.css body", "app/components/looks/album.css .look-album", "packages/ui/.storybook/preview.css .story-surface.is-cloth",
+    ]);
+  });
+});
+
 test("every color comes from a primitive, and none is missing", () => {
   expect(Object.keys(t).filter((name) => /^#[0-9a-f]{6}$/.test(t[name])).length).toBeGreaterThanOrEqual(18);
   expect(Object.values(t).filter((value) => value.includes("undefined"))).toEqual([]);
@@ -52,4 +100,10 @@ test("no text size is the drawn size of another", () => {
   expect(sizes.length).toBe(10);
   const clashes = sizes.flatMap((set) => sizes.filter((other) => Math.abs(set * 1.227 - other) < 0.1).map((other) => `${set}px is drawn at ${other}px`));
   expect(clashes).toEqual([]);
+});
+
+test("the docs explain every token except the raw palette", () => {
+  const palette = /^--sm-(green|leaf|cream|brown|red|blue|gold)-\d+$/;
+  const explained = Object.values(TOKEN_JOBS).flatMap((group) => Object.keys(group)).map((name) => `--sm-${name}`);
+  expect(explained.sort()).toEqual(Object.keys(t).filter((name) => !palette.test(name)).sort());
 });

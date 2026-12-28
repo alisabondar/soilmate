@@ -15,7 +15,7 @@
     position: relative;
     width: 122px;
     margin-inline: -8px;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-s) var(--sm-radius-s) var(--sm-radius-l) var(--sm-radius-l);
     background: #fbf4df;
     box-shadow: 0 6px 0 var(--sm-frame);
@@ -39,7 +39,7 @@
     margin: 4px 8px 0;
     padding-bottom: 18px;
     overflow: hidden;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--arch);
     background: linear-gradient(var(--bg) 70%, #7a5532 70% 73%, #8a6240 73%);
   }
@@ -71,7 +71,7 @@
     place-items: center;
     height: 96px;
     overflow: hidden;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-m);
     background: var(--bg);
   }
@@ -106,7 +106,7 @@
   }
 
   .album-stamp-mark.is-harvested {
-    color: var(--sm-action);
+    color: var(--sm-accent-red);
   }
 
   /* Clicking a garden patch spotlights its card. */

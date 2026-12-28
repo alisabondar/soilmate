@@ -20,15 +20,16 @@
     place-items: center;
     width: 68px;
     height: 68px;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: 50%;
     background: var(--sm-highlight);
+    color: var(--sm-on-highlight);
     box-shadow: var(--sm-shadow-raised);
     font-size: var(--sm-text-8);
   }
 
   .gardener-kicker {
-    color: var(--sm-action);
+    color: var(--sm-accent-red);
     font-size: var(--sm-text-2);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -67,7 +68,7 @@
     min-width: 0;
     min-height: 64px;
     padding: 8px 6px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-field);
     font-size: var(--sm-text-3);
@@ -81,9 +82,10 @@
     place-items: center;
     width: 32px;
     height: 32px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: 50%;
     background: var(--sm-highlight);
+    color: var(--sm-on-highlight);
   }
 
   .gardener-badge.is-locked {
@@ -96,5 +98,6 @@
   .is-locked > .gardener-badge-icon {
     border-color: var(--sm-rule);
     background: var(--sm-track);
+    color: inherit;
   }
 }

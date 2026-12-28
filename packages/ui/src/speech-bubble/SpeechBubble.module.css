@@ -21,7 +21,7 @@
     max-width: 76ch;
     margin: 0 0 var(--sm-space-5);
     padding: var(--sm-space-3) var(--sm-space-5);
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-field);
     box-shadow: var(--sm-shadow-raised);
@@ -48,7 +48,7 @@
     bottom: 6px;
     left: -15px;
     border-width: 10px 15px 0 0;
-    border-color: transparent var(--sm-ink) transparent transparent;
+    border-color: transparent var(--sm-line) transparent transparent;
   }
 
   .bubble::after {

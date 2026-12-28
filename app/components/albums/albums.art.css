@@ -10,7 +10,7 @@
     height: 64px;
     margin-bottom: var(--sm-space-2);
     padding-bottom: 6px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-m);
     background: linear-gradient(#dcebd5 0 68%, #7a4a2a 68%);
   }

@@ -1,0 +1,38 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Card.stories";
+
+<Meta of={Stories} />
+
+# Card
+
+A piece of paper to put things on.
+
+<Canvas of={Stories.Sheet} />
+
+<Canvas of={Stories.Box} />
+
+<Canvas of={Stories.Item} />
+
+## When to use it
+
+- `sheet` is a whole album page, straight on the cloth.
+- `box` is a panel on the cloth or on a sheet.
+- `item` is one thing in a list.
+- With `asChild`, the look goes to a `<section>`, `<li>` or link of your own.
+
+## When not to
+
+- Around every group. A heading and some space are often enough.
+- For a panel with tabs: [Tabs](?path=/docs/tabs--docs) brings its own.
+
+## Keyboard
+
+- A card takes no focus. If it is a link, it works as any link does.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>
+
+It also takes everything a `<div>` does.

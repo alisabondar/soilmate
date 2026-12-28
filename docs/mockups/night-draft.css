@@ -1,0 +1,10 @@
+/* Night garden, first draft: the approved mockup's colors, tried on every page and story on 2026-12-24 with no contrast failures.
+   Still to do in 1.1: color-scheme dark (number arrows, scroll bars) and light again on day surfaces. */
+[data-theme="night"] {
+  --sm-cloth:#0d1813; --sm-frame:#060d09; --sm-page:#1c2c25; --sm-paper:#24372e; --sm-field:#2b4036;
+  --sm-ink:#f3ead2; --sm-line:#8fa38f; --sm-ink-muted:#c3b99c; --sm-title:#b2d8a0; --sm-placeholder:#a9b3a0; --sm-rule:#41584b; --sm-ruled:#263a31; --sm-accent-green:#8fc97a;
+  --sm-danger:#f590a6; --sm-danger-soft:#3d2430; --sm-accent-red:#f590a6; --sm-solid:#3a634c; --sm-selected:#3a4a30; --sm-track:#15221c;
+  --sm-focus-on-paper:#e3a72f;
+  --sm-shadow-pressed:2px 2px 0 #050a07; --sm-shadow-raised:3px 3px 0 #050a07; --sm-shadow-button:4px 4px 0 #050a07;
+  --sm-shadow-sheet:0 12px 0 #050a07; --sm-shadow-box:0 8px 0 #050a07; --sm-shadow-page:10px 12px 0 #050a07; --sm-shadow-rest:0 3px 0 #41584b;
+}

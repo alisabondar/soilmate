@@ -3,7 +3,7 @@
 @layer app {
   .site-footer {
     padding: 44px var(--sm-space-5);
-    color: var(--sm-page);
+    color: var(--sm-on-cloth);
     text-align: center;
   }
 
@@ -31,7 +31,7 @@
     align-items: center;
     gap: var(--sm-space-2);
     padding: var(--sm-space-1) 10px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-round);
     background: var(--sm-field);
     font-size: var(--sm-text-3);
@@ -39,7 +39,7 @@
   }
 
   .level-badge-num {
-    color: var(--sm-action);
+    color: var(--sm-accent-red);
   }
 
   .level-badge-bar {

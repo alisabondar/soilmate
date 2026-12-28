@@ -9,7 +9,7 @@
     box-sizing: border-box;
     max-width: 100%;
     margin: 0;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     font-family: var(--sm-font);
     font-size-adjust: var(--sm-font-adjust);
@@ -74,7 +74,7 @@
 
   .primary.gold {
     background: var(--sm-highlight);
-    color: var(--sm-ink);
+    color: var(--sm-on-highlight);
   }
 
   .primary.gold:hover:not(:disabled) {
@@ -92,9 +92,9 @@
   }
 
   .ghost {
-    border-color: var(--sm-page);
+    border-color: var(--sm-on-cloth);
     background: transparent;
-    color: var(--sm-page);
+    color: var(--sm-on-cloth);
   }
 
   .ghost:hover:not(:disabled) {

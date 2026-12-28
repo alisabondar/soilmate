@@ -111,7 +111,7 @@
     align-items: center;
     gap: var(--sm-space-1);
     padding: 1px 6px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     background: var(--sm-selected);
     color: var(--sm-ink);
     font-size: var(--sm-text-2);
@@ -130,7 +130,7 @@
   .diorama-tag {
     display: inline-block;
     padding: 0 6px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
     color: var(--sm-ink);
     font-size: var(--sm-text-2);
@@ -225,7 +225,7 @@
     max-width: 100%;
     margin-top: 4px;
     padding: 2px 8px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     background: var(--sm-field);
     box-shadow: 0 2px 0 #00000040;
     color: var(--sm-ink);

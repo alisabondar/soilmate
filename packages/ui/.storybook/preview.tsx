@@ -4,7 +4,6 @@ import "@fontsource/jersey-15/latin.css";
 import "./preview.css";
 
 const preview: Preview = {
-  tags: ["autodocs"],
   parameters: { layout: "fullscreen", surface: "paper" },
   decorators: [
     (Story, { parameters }) => (

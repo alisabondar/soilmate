@@ -12,7 +12,7 @@
     --sm-focus-ring: var(--sm-focus-on-paper);
     position: relative;
     padding: 32px 32px 28px 58px;
-    border: 4px solid var(--sm-ink);
+    border: 4px solid var(--sm-line);
     border-radius: var(--sm-radius-m) var(--sm-radius-xl) var(--sm-radius-xl) var(--sm-radius-m);
     background-color: var(--sm-page);
     box-shadow: var(--sm-shadow-page);
@@ -32,7 +32,7 @@
   }
 
   .planner-progress-count {
-    color: var(--sm-action);
+    color: var(--sm-accent-red);
     font-size: var(--sm-text-4);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -60,11 +60,11 @@
     height: 42px;
     margin-top: 6px;
     padding: 0 14px;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-bottom: 0;
     border-radius: var(--sm-radius-l) var(--sm-radius-l) 0 0;
     background: var(--sm-highlight);
-    color: var(--sm-ink);
+    color: var(--sm-on-highlight);
     font: inherit;
     font-size: var(--sm-text-3);
     white-space: nowrap;
@@ -81,9 +81,10 @@
     place-items: center;
     width: 22px;
     height: 22px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
     background: var(--sm-paper);
+    color: var(--sm-ink);
   }
 
   .planner-tab[aria-current] {
@@ -98,13 +99,14 @@
 
   .planner-tab[aria-current] .planner-tab-number {
     border-color: var(--sm-frame);
-    background: var(--sm-cloth);
+    background: var(--sm-solid);
     color: var(--sm-on-action);
   }
 
   /* Not reached yet: faded into the cloth. */
   .planner-tab:disabled {
     background: color-mix(in srgb, var(--sm-cloth) 40%, var(--sm-paper));
+    color: var(--sm-ink);
     cursor: not-allowed;
   }
 
@@ -146,7 +148,7 @@
     display: grid;
     gap: 2px;
     padding: 11px 14px;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-field);
     box-shadow: var(--sm-shadow-rest);
@@ -274,9 +276,9 @@
     top: 14px;
     right: 8px;
     padding: 2px 6px;
-    border: 3px double var(--sm-action);
+    border: 3px double var(--sm-accent-red);
     background: color-mix(in srgb, var(--sm-paper) 90%, transparent);
-    color: var(--sm-action);
+    color: var(--sm-accent-red);
     font-size: var(--sm-text-3);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -355,7 +357,7 @@
     gap: var(--sm-space-4);
     width: min(260px, 100%);
     padding: 26px 22px 19px;
-    border: 4px solid var(--sm-ink);
+    border: 4px solid var(--sm-line);
     border-radius: var(--sm-radius-m) var(--sm-radius-xl) var(--sm-radius-xl) var(--sm-radius-m);
     background: var(--sm-page);
     box-shadow: var(--sm-shadow-page);

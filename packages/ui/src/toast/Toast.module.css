@@ -18,7 +18,7 @@
     max-width: 100%;
     margin: 0;
     padding: var(--sm-space-3) var(--sm-space-5);
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-field);
     box-shadow: var(--sm-shadow-button);
@@ -35,10 +35,11 @@
 
   .highlight {
     background: var(--sm-highlight);
+    color: var(--sm-on-highlight);
   }
 
   .success {
-    background: var(--sm-cloth);
+    background: var(--sm-solid);
     color: var(--sm-on-action);
   }
 

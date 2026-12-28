@@ -1,0 +1,32 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Checkbox.stories";
+
+<Meta of={Stories} />
+
+# Checkbox
+
+Turns one thing on or off.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.WithExtra} />
+
+## When to use it
+
+- One yes-or-no answer.
+- A list where any number can be picked. Put the list in a `FieldGroup`, from [Field](?path=/docs/field--docs).
+
+## When not to
+
+- Only one can be picked: [SegmentedControl](?path=/docs/segmentedcontrol--docs) or [Select](?path=/docs/select--docs).
+
+## Keyboard
+
+- Space turns it on or off.
+- The label works too: clicking it is the same as clicking the box.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>

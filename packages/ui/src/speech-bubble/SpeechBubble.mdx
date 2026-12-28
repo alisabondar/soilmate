@@ -1,0 +1,32 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./SpeechBubble.stories";
+
+<Meta of={Stories} />
+
+# SpeechBubble
+
+Someone says something. The tail points at their picture.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.LongText} />
+
+## When to use it
+
+- A character explains a step or reacts to it.
+- With `live`, when the words change as someone goes.
+
+## When not to
+
+- Errors in a form: they belong with their [Field](?path=/docs/field--docs).
+- Several in one view. One voice at a time.
+
+## Keyboard
+
+- It takes no focus. With `live`, screen readers read new words once they're done with what they're saying.
+
+## Options
+
+<div className="docs-options">
+  <ArgTypes of={Stories} />
+</div>

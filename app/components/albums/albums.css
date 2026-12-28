@@ -62,7 +62,7 @@
   }
 
   .album-shelf-open:hover > .album-shelf-title {
-    color: var(--sm-action);
+    color: var(--sm-accent-red);
     text-decoration: underline;
   }
 

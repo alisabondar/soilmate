@@ -3,7 +3,7 @@
 /* The planner's drawings: lined paper in a ring binder, and the plants' windows. */
 @layer app {
   .planner-paper {
-    background-image: repeating-linear-gradient(transparent 0 31px, #e6d9b5 31px 32px);
+    background-image: repeating-linear-gradient(transparent 0 31px, var(--sm-ruled) 31px 32px);
   }
 
   .planner-rings {
@@ -22,7 +22,7 @@
     display: grid;
     place-items: end center;
     overflow: hidden;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-s);
     background: linear-gradient(#cfe3d0 0 70%, #8b6a45 70%);
   }

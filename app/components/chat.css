@@ -29,7 +29,7 @@
     gap: 10px;
     max-height: 360px;
     padding: 12px;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-field) repeating-linear-gradient(transparent 0 27px, var(--sm-track) 27px 28px);
     overflow-y: auto;
@@ -38,14 +38,14 @@
   .garden-chat-message {
     max-width: 85%;
     padding: 9px 12px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     white-space: pre-wrap;
   }
 
   .garden-chat-message.is-user {
     justify-self: end;
-    background: var(--sm-cloth);
+    background: var(--sm-solid);
     color: var(--sm-on-action);
   }
 

@@ -145,7 +145,7 @@
     place-items: center;
     width: 100%;
     height: 96px;
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-m);
   }
 
@@ -162,7 +162,7 @@
   }
 
   .loading-step-number {
-    color: var(--sm-action);
+    color: var(--sm-accent-red);
   }
 
   .is-waiting > .loading-step-number {

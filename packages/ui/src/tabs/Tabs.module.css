@@ -48,7 +48,7 @@
     min-height: 40px;
     margin: 6px 0 0;
     padding: var(--sm-space-2) var(--sm-space-5);
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l) var(--sm-radius-l) 0 0;
     background: var(--sm-track);
     color: var(--sm-ink);
@@ -89,7 +89,7 @@
   .panel {
     box-sizing: border-box;
     padding: var(--sm-space-5);
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-paper);
     color: var(--sm-ink);

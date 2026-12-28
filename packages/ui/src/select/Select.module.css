@@ -12,7 +12,7 @@
     min-height: 45px;
     margin: 0;
     padding: var(--sm-space-3) var(--sm-space-4);
-    border: var(--sm-border-thin) solid var(--sm-ink);
+    border: var(--sm-border-thin) solid var(--sm-line);
     border-radius: var(--sm-radius-m);
     background: var(--sm-field);
     color: var(--sm-ink);
@@ -65,7 +65,7 @@
     max-height: min(22rem, var(--radix-select-content-available-height));
     padding: var(--sm-space-1);
     overflow: hidden;
-    border: var(--sm-border-thick) solid var(--sm-ink);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
     background: var(--sm-field);
     box-shadow: var(--sm-shadow-button);
