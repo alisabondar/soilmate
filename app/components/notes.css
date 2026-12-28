@@ -83,7 +83,7 @@
   .shopping-bags {
     margin-top: 12px;
     padding: 10px 14px;
-    border: var(--sm-border-thin) dashed var(--sm-frame);
+    border: var(--sm-border-thin) dashed var(--sm-line);
     border-radius: var(--sm-radius-l);
     font-size: var(--sm-text-3);
   }

@@ -189,7 +189,7 @@
   .garden-sketch-editor {
     margin-top: var(--sm-space-5);
     padding: 14px 16px;
-    border: var(--sm-border-thick) solid var(--sm-frame);
+    border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-xl);
   }
 

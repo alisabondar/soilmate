@@ -105,7 +105,7 @@
 
   /* Not reached yet: faded into the cloth. */
   .planner-tab:disabled {
-    background: color-mix(in srgb, var(--sm-cloth) 40%, var(--sm-paper));
+    background: var(--sm-locked);
     color: var(--sm-ink);
     cursor: not-allowed;
   }

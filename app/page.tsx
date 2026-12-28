@@ -81,7 +81,7 @@ export default function Home() {
       <main id="top">
         <section className="home-hero" aria-labelledby="home-title">
           <div className="container home-hero-grid">
-            <div className="home-cover">
+            <div className="home-cover" data-surface="day">
               <div className="home-cover-rings" aria-hidden="true">
                 <span />
                 <span />

@@ -61,6 +61,16 @@ describe("Night garden", () => {
     expect(block).toContain("color-scheme: dark;");
   });
   // Day's chosen option is dark on light, 9:1. Light text on it leaves night no room for that, so this keeps what there is.
+  test("no shadow is lighter than the page it falls on", () => {
+    const shadows = Object.entries(night).filter(([name]) => name.startsWith("--sm-shadow-") && name !== "--sm-shadow-selected");
+    expect(shadows.length).toBeGreaterThan(5);
+    const page = contrastRatio(night["--sm-page"], "#000000");
+    expect(shadows.filter(([, value]) => contrastRatio(value.match(/#\w{6}/)![0], "#000000") > page)).toEqual([]);
+  });
+  test("a step that's still locked doesn't look like the open page", () => {
+    expect(contrastRatio(night["--sm-locked"], "#000000")).toBeLessThan(contrastRatio(night["--sm-page"], "#000000") - 0.1);
+    expect(contrastRatio(night["--sm-ink"], night["--sm-locked"])).toBeGreaterThanOrEqual(4.5);
+  });
   test("a chosen option stands out from the others", () => {
     expect(contrastRatio(night["--sm-solid"], night["--sm-field"])).toBeGreaterThanOrEqual(2);
   });
@@ -132,7 +142,15 @@ describe("each color does its own job", async () => {
     expect(using(/accent-color: var\(--sm-slider\)/)).toEqual(["app/components/garden.css .diorama-slider"]);
     expect(contrastRatio(t["--sm-slider"], t["--sm-paper"])).toBeGreaterThanOrEqual(3);
   });
+  test("the dark edge of a sheet isn't an outline: on a dark page it can't be seen", () => {
+    expect(using(/(?<![\w-])border[\w-]*:[^;]*var\(--sm-frame\)/)).toEqual([
+      "app/planner/planner.css .planner-tab[aria-current] .planner-tab-number",
+      "packages/ui/src/card/Card.module.css .sheet", "packages/ui/src/card/Card.module.css .box",
+      "packages/ui/src/top-bar/TopBar.module.css .bar",
+    ]);
+  });
   test("ruled paper follows the page", () => {
+    expect(using(/repeating-linear-gradient\([^;]*var\(--sm-track\)/)).toEqual([]);
     expect(using(/repeating-linear-gradient\([^;]*#e6d9b5/)).toEqual([]);
   });
   test("only the table itself is cloth", () => {

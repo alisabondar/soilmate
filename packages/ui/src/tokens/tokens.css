@@ -91,6 +91,7 @@
     --sm-selected: var(--sm-cream-250);
     --sm-track: var(--sm-cream-400);
     --sm-slider: var(--sm-leaf-700);
+    --sm-locked: color-mix(in srgb, var(--sm-cloth) 40%, var(--sm-paper));
 
     /* Focus ring: gold shows on the cloth, dark green on cream, cream on the lighter garden green. */
     --sm-focus-on-cloth: var(--sm-gold-500);
@@ -136,6 +137,7 @@
       --sm-selected: var(--sm-night-500);
       --sm-track: var(--sm-night-850);
       --sm-slider: var(--sm-leaf-400);
+      --sm-locked: var(--sm-night-850);
 
       --sm-focus-on-cloth: var(--sm-gold-400);
       --sm-focus-on-paper: var(--sm-gold-400);
@@ -144,6 +146,7 @@
       --sm-shadow-pressed: 2px 2px 0 var(--sm-frame);
       --sm-shadow-raised: 3px 3px 0 var(--sm-frame);
       --sm-shadow-button: 4px 4px 0 var(--sm-frame);
+      --sm-shadow-rest: 0 3px 0 var(--sm-frame);
     }
   }
 

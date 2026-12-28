@@ -31,7 +31,7 @@
     padding: 12px;
     border: var(--sm-border-thick) solid var(--sm-line);
     border-radius: var(--sm-radius-l);
-    background: var(--sm-field) repeating-linear-gradient(transparent 0 27px, var(--sm-track) 27px 28px);
+    background: var(--sm-field) repeating-linear-gradient(transparent 0 27px, var(--sm-ruled) 27px 28px);
     overflow-y: auto;
   }
 
