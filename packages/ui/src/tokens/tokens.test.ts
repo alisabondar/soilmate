@@ -5,26 +5,65 @@ import { TOKEN_JOBS } from "./token-jobs";
 
 const css = await Bun.file(join(import.meta.dir, "tokens.css")).text();
 const t = readTokens(css);
+const night = readTokens(css, "night");
 
-test.each([
-  ["--sm-ink", "--sm-page"], ["--sm-ink", "--sm-paper"], ["--sm-ink", "--sm-field"],
-  ["--sm-ink-muted", "--sm-page"], ["--sm-ink-muted", "--sm-paper"],
-  ["--sm-title", "--sm-page"], ["--sm-accent-red", "--sm-paper"], ["--sm-accent-red", "--sm-page"], ["--sm-info", "--sm-paper"],
-  ["--sm-danger", "--sm-field"], ["--sm-on-action", "--sm-action"], ["--sm-on-action", "--sm-solid"],
-  ["--sm-on-cloth", "--sm-cloth"], ["--sm-on-cloth", "--sm-frame"], ["--sm-on-cloth", "--sm-garden"],
-  ["--sm-on-highlight", "--sm-highlight"], ["--sm-garden", "--sm-paper"],
-  ["--sm-danger", "--sm-danger-soft"], ["--sm-on-action", "--sm-action-hover"], ["--sm-on-highlight", "--sm-highlight-hover"],
-  ["--sm-ink", "--sm-selected"], ["--sm-placeholder", "--sm-field"],
-])("%s is readable on %s", (text, surface) => {
-  expect(contrastRatio(t[text], t[surface])).toBeGreaterThanOrEqual(4.5);
+for (const [theme, values] of Object.entries({ day: t, night })) {
+  describe(theme, () => {
+    test.each([
+      ["--sm-ink", "--sm-page"], ["--sm-ink", "--sm-paper"], ["--sm-ink", "--sm-field"],
+      ["--sm-ink-muted", "--sm-page"], ["--sm-ink-muted", "--sm-paper"], ["--sm-ink-muted", "--sm-field"],
+      ["--sm-title", "--sm-page"], ["--sm-title", "--sm-paper"], ["--sm-title", "--sm-field"],
+      ["--sm-accent-red", "--sm-paper"], ["--sm-accent-red", "--sm-page"],
+      ["--sm-danger", "--sm-field"], ["--sm-on-action", "--sm-action"], ["--sm-on-action", "--sm-solid"],
+      ["--sm-on-action", "--sm-garden"], ["--sm-on-action", "--sm-info"],
+      ["--sm-on-cloth", "--sm-cloth"], ["--sm-on-cloth", "--sm-frame"], ["--sm-on-cloth", "--sm-garden"],
+      ["--sm-on-highlight", "--sm-highlight"],
+      ["--sm-danger", "--sm-danger-soft"], ["--sm-on-action", "--sm-action-hover"], ["--sm-on-highlight", "--sm-highlight-hover"],
+      ["--sm-ink", "--sm-selected"], ["--sm-placeholder", "--sm-field"],
+    ])("%s is readable on %s", (text, surface) => {
+      expect(contrastRatio(values[text], values[surface])).toBeGreaterThanOrEqual(4.5);
+    });
+
+    test.each([
+      ["--sm-focus-on-cloth", "--sm-cloth"], ["--sm-focus-on-cloth", "--sm-frame"], ["--sm-focus-on-cloth", "--sm-solid"],
+      ["--sm-focus-on-paper", "--sm-page"], ["--sm-focus-on-paper", "--sm-paper"],
+      ["--sm-focus-on-paper", "--sm-field"], ["--sm-focus-on-garden", "--sm-garden"],
+      ["--sm-line", "--sm-page"], ["--sm-line", "--sm-paper"], ["--sm-line", "--sm-field"],
+      ["--sm-slider", "--sm-paper"],
+    ])("%s is visible on %s", (mark, surface) => {
+      expect(contrastRatio(values[mark], values[surface])).toBeGreaterThanOrEqual(3);
+    });
+  });
+}
+
+// Only day surfaces use these as text: the stamps on a trading card.
+test.each(["--sm-info", "--sm-garden"])("%s is readable on day paper", (text) => {
+  expect(contrastRatio(t[text], t["--sm-paper"])).toBeGreaterThanOrEqual(4.5);
 });
 
-test.each([
-  ["--sm-focus-on-cloth", "--sm-cloth"], ["--sm-focus-on-cloth", "--sm-frame"],
-  ["--sm-focus-on-paper", "--sm-page"], ["--sm-focus-on-paper", "--sm-paper"],
-  ["--sm-focus-on-paper", "--sm-field"], ["--sm-focus-on-garden", "--sm-garden"],
-])("%s is visible on %s", (ring, surface) => {
-  expect(contrastRatio(t[ring], t[surface])).toBeGreaterThanOrEqual(3);
+describe("Night garden", () => {
+  const block = css.match(/@media screen \{\s*\[data-theme="night"\] \{([^}]*)\}\s*\}/)?.[1] ?? "";
+  const names = (body: string) => [...body.matchAll(/(--sm-[\w-]+):/g)].map(([, name]) => name);
+  const dayBlock = css.match(/\[data-surface="day"\] \{([^}]*--sm-ink:[^}]*)\}/)![1];
+
+  test("is only for screens, so paper always gets Day", () => {
+    expect(names(block).length).toBeGreaterThan(20);
+    expect(css.split('[data-theme="night"]')).toHaveLength(2);
+  });
+  test("changes only what a day surface can change back", () => {
+    expect(names(block).filter((name) => !names(dayBlock).includes(name))).toEqual([]);
+  });
+  test("has no raw colors of its own", () => {
+    expect(block).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+  });
+  test("the browser's own parts, such as scroll bars, follow", () => {
+    expect(dayBlock).toContain("color-scheme: light;");
+    expect(block).toContain("color-scheme: dark;");
+  });
+  test("is dark", () => {
+    expect(contrastRatio(night["--sm-page"], "#000000")).toBeLessThan(2);
+    expect(contrastRatio(night["--sm-page"], t["--sm-page"])).toBeGreaterThan(9);
+  });
 });
 
 test("readTokens gives the everyday values, not the ones for print or reduced motion", () => {
@@ -32,14 +71,21 @@ test("readTokens gives the everyday values, not the ones for print or reduced mo
   expect(readTokens(sample)).toEqual({ "--a": "1px", "--c": "1px" });
 });
 
+test("readTokens puts a theme's values on top of Day's", () => {
+  const sample = ":root { --p: 1px; --q: 2px } :root { --a: var(--p); --b: var(--a) } @media screen { [data-theme=\"night\"] { --a: var(--q) } }";
+  expect(readTokens(sample)["--b"]).toBe("1px");
+  expect(readTokens(sample, "night")).toEqual({ "--p": "1px", "--q": "2px", "--a": "2px", "--b": "2px" });
+});
+
 test("contrastRatio matches known values", () => {
   expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 1);
   expect(contrastRatio("#e3a72f", "#fbf6e6")).toBeCloseTo(1.98, 2);
 });
 
-test("day values apply to the page, the day theme and day surfaces", () => {
+// Every theme starts from Day's values, so one can sit on any element and its shadows still use its own colors.
+test("day values apply to the page, every theme and day surfaces", () => {
   const semanticSelector = css.replace(/\/\*[\s\S]*?\*\//g, "").match(/([^{}]+)\{[^{}]*--sm-ink:/)?.[1].trim().replace(/\s+/g, " ");
-  expect(semanticSelector).toBe(':root, [data-theme="day"], [data-surface="day"]');
+  expect(semanticSelector).toBe(':root, [data-theme], [data-surface="day"]');
 });
 
 // Day gives some jobs the same color; another theme won't. So each job has a name, and these mix-ups would only show there.
@@ -107,7 +153,7 @@ test("no text size is the drawn size of another", () => {
 });
 
 test("the docs explain every token except the raw palette", () => {
-  const palette = /^--sm-(green|leaf|cream|brown|red|blue|gold)-\d+$/;
+  const palette = /^--sm-(green|leaf|cream|brown|red|blue|gold|night)-\d+$/;
   const explained = Object.values(TOKEN_JOBS).flatMap((group) => Object.keys(group)).map((name) => `--sm-${name}`);
   expect(explained.sort()).toEqual(Object.keys(t).filter((name) => !palette.test(name)).sort());
 });

@@ -1,10 +1,13 @@
-/** The custom properties set in a stylesheet outside any @media, each with its var() references filled in. */
-export function readTokens(css: string): Record<string, string> {
+/**
+ * The custom properties set in a stylesheet outside any @media, each with its var() references filled in.
+ * With a theme, its own values replace Day's first.
+ */
+export function readTokens(css: string, theme?: "night"): Record<string, string> {
   const declared: Record<string, string> = {};
-  for (const [, name, value] of css
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, "")
-    .matchAll(/(--[\w-]+)\s*:\s*([^;}]+)/g)) {
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const everyday = rules.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, "");
+  const themed = theme ? rules.match(new RegExp(`\\[data-theme="${theme}"\\]\\s*\\{([^{}]*)\\}`))?.[1] ?? "" : "";
+  for (const [, name, value] of `${everyday};${themed}`.matchAll(/(--[\w-]+)\s*:\s*([^;}]+)/g)) {
     declared[name] = value.trim();
   }
   const resolve = (value: string): string =>

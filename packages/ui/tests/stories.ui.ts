@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { collectFocusStops, isVisible } from "../../../e2e/focus-ring";
-import { openStory } from "./open-story";
+import { openStory, THEMES } from "./open-story";
 
 const index = JSON.parse(readFileSync("packages/ui/storybook-static/index.json", "utf8")) as {
   entries: Record<string, { id: string; type: "story" | "docs" }>;
@@ -14,20 +14,22 @@ test("there are stories to check", () => {
 });
 
 for (const id of stories) {
-  test(`${id}: no accessibility problems`, async ({ page }) => {
-    await openStory(page, id);
-    const { violations } = await new AxeBuilder({ page })
-      .include("#storybook-root")
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    expect(violations.map((rule) => `${rule.id}: ${rule.nodes.map((node) => node.target).join(", ")}`)).toEqual([]);
-  });
+  for (const theme of THEMES) {
+    test(`${id}, ${theme}: no accessibility problems`, async ({ page }) => {
+      await openStory(page, id, theme);
+      const { violations } = await new AxeBuilder({ page })
+        .include("#storybook-root")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(violations.map((rule) => `${rule.id}: ${rule.nodes.map((node) => node.target).join(", ")}`)).toEqual([]);
+    });
 
-  test(`${id}: every focus ring is visible`, async ({ page }) => {
-    await openStory(page, id);
-    const stops = await collectFocusStops(page);
-    expect(stops.filter((stop) => !isVisible(stop))).toEqual([]);
-  });
+    test(`${id}, ${theme}: every focus ring is visible`, async ({ page }) => {
+      await openStory(page, id, theme);
+      const stops = await collectFocusStops(page);
+      expect(stops.filter((stop) => !isVisible(stop))).toEqual([]);
+    });
+  }
 
   test(`${id}: fits a 320px screen`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });

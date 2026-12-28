@@ -28,12 +28,35 @@
     --sm-blue-600: #2d6c8a;
     --sm-gold-500: #e3a72f;
     --sm-gold-400: #f0bd55;
+
+    /* Night garden's own: greens from almost black to pale, then its bright leaf, red and blue. */
+    --sm-night-950: #060d09;
+    --sm-night-900: #0d1813;
+    --sm-night-850: #15221c;
+    --sm-night-800: #1c2c25;
+    --sm-night-750: #263a31;
+    --sm-night-700: #24372e;
+    --sm-night-600: #2b4036;
+    --sm-night-500: #3a4a30;
+    --sm-night-450: #3a634c;
+    --sm-night-400: #41584b;
+    --sm-night-300: #8fa38f;
+    --sm-night-200: #a9b3a0;
+    --sm-night-100: #c3b99c;
+    --sm-leaf-400: #8fc97a;
+    --sm-leaf-300: #b2d8a0;
+    --sm-red-900: #3d2430;
+    --sm-red-300: #f590a6;
+    --sm-blue-500: #3b7899;
   }
 
-  /* What each color is for. A theme changes these; [data-surface="day"] keeps something in day colors. */
+  /* What each color is for, in Day. A theme starts from these; [data-surface="day"] keeps something in day colors. */
   :root,
-  [data-theme="day"],
+  [data-theme],
   [data-surface="day"] {
+    /* The browser's own parts: scroll bars, number arrows, the empty part of a slider. */
+    color-scheme: light;
+
     /* Surfaces */
     --sm-cloth: var(--sm-green-800);
     --sm-frame: var(--sm-green-900);
@@ -83,6 +106,44 @@
     --sm-shadow-page: 10px 12px 0 var(--sm-frame);
     --sm-shadow-rest: 0 3px 0 var(--sm-rule);
     --sm-shadow-selected: inset 0 0 0 3px var(--sm-highlight);
+  }
+
+  /* Night garden. Only on screens, so paper gets Day. Whatever isn't here is the same in both themes. */
+  @media screen {
+    [data-theme="night"] {
+      color-scheme: dark;
+
+      --sm-cloth: var(--sm-night-900);
+      --sm-frame: var(--sm-night-950);
+      --sm-page: var(--sm-night-800);
+      --sm-paper: var(--sm-night-700);
+      --sm-field: var(--sm-night-600);
+
+      --sm-ink: var(--sm-cream-300);
+      --sm-ink-muted: var(--sm-night-100);
+      --sm-title: var(--sm-leaf-300);
+      --sm-placeholder: var(--sm-night-200);
+      --sm-line: var(--sm-night-300);
+      --sm-rule: var(--sm-night-400);
+      --sm-ruled: var(--sm-night-750);
+      --sm-accent-green: var(--sm-leaf-400);
+      --sm-accent-red: var(--sm-red-300);
+
+      --sm-danger: var(--sm-red-300);
+      --sm-danger-soft: var(--sm-red-900);
+      --sm-info: var(--sm-blue-500);
+      --sm-solid: var(--sm-night-450);
+      --sm-selected: var(--sm-night-500);
+      --sm-track: var(--sm-night-850);
+      --sm-slider: var(--sm-leaf-400);
+
+      --sm-focus-on-paper: var(--sm-gold-500);
+
+      /* Ink is light here, and a shadow never is. */
+      --sm-shadow-pressed: 2px 2px 0 var(--sm-frame);
+      --sm-shadow-raised: 3px 3px 0 var(--sm-frame);
+      --sm-shadow-button: 4px 4px 0 var(--sm-frame);
+    }
   }
 
   /* Text color is inherited already worked out, so a day surface on a dark page has to set its own. */

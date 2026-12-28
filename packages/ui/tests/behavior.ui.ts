@@ -379,6 +379,18 @@ test("a top bar link keeps the space before its count", async ({ page }) => {
   expect(await link.evaluate((element) => (element as HTMLElement).innerText)).toBe("Your albums (3)");
 });
 
+test("Night garden darkens the page, but not a day surface", async ({ page }) => {
+  const story = await openStory(page, "card--item", "night");
+  await expect(story).toHaveCSS("background-color", "rgb(13, 24, 19)");
+  await expect(story).toHaveCSS("color-scheme", "dark");
+  const card = story.locator("p").first().locator("..");
+  const night = await card.evaluate((element) => getComputedStyle(element).backgroundColor);
+  await page.locator("#storybook-root").evaluate((root) => root.setAttribute("data-surface", "day"));
+  await expect(card).not.toHaveCSS("background-color", night);
+  await expect(card).toHaveCSS("color", "rgb(43, 33, 24)");
+  await expect(card).toHaveCSS("color-scheme", "light");
+});
+
 test("an icon-only segment is still named, and says so on hover", async ({ page }) => {
   const story = await openStory(page, "segmentedcontrol--icon-only");
   const night = story.getByRole("radio", { name: "Night", exact: true });
@@ -394,9 +406,9 @@ test("the top bar doesn't print", async ({ page }) => {
   await expect(story.locator("nav")).toBeHidden();
 });
 
-for (const [id, surface] of [["card--sheet", ""], ["card--item", ""], ["tabs--default", ""], ["card--sheet", "day"]] as const) {
-  test(`prints black on white, without shadows: ${id}${surface && " on a day surface"}`, async ({ page }) => {
-    const story = await openStory(page, id);
+for (const [id, surface, theme] of [["card--sheet", "", "day"], ["card--item", "", "day"], ["tabs--default", "", "day"], ["card--sheet", "day", "day"], ["card--sheet", "", "night"], ["card--sheet", "day", "night"]] as const) {
+  test(`prints black on white, without shadows: ${id}, ${theme}${surface && " on a day surface"}`, async ({ page }) => {
+    const story = await openStory(page, id, theme);
     if (surface) await page.locator("#storybook-root").evaluate((root) => root.setAttribute("data-surface", "day"));
     await page.emulateMedia({ media: "print" });
     const card = story.locator("p").first().locator("..");
