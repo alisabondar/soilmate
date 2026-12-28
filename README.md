@@ -37,6 +37,7 @@ The application is written in strict TypeScript and intentionally separates prob
 
 `packages/ui` is SoilMate's own component library: 15 components and the tokens (colors, sizes, shadows) that every page is built from. [Its docs](https://alisabondar.github.io/soilmate/) show each one live, with when to use it and when not to.
 
+- **Night garden**, the dark theme, is one block of token values in `tokens.css`. It changes no component and no page. Plant cards stay light, and paper always prints in Day.
 - `bun run storybook` opens the docs on your machine, on port 6006.
 - [CONTRIBUTING.md](packages/ui/CONTRIBUTING.md) says how a component gets added, changed, retired and released.
 - [CHANGELOG.md](packages/ui/CHANGELOG.md) lists what changed in each version. It isn't on npm.
@@ -97,9 +98,10 @@ Providers are tried in order: Gemini, Groq, then OpenRouter. With none configure
 - The **Shopping list** shows seeds to sow (with a germination buffer) or nursery starts to buy, plus soil-mix and compost volumes per area with an estimated bag count.
 - **Crop rotation**: save each season's plan on this device (up to 8, in `localStorage`). The next plan is checked against the most recent other season, area by area (matched by name), and flags crops returning to the same rotation group (fruiting → legume → leafy → root). Each flagged area recommends the next group and offers one-click swaps from its alternatives.
 - **Ask about my garden** answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available. While typing, a grey completion suggests a full question about a plant in the plan; Tab (or →) accepts it. Set `SOILMATE_CHAT=off` to close the AI route.
+- **Day, Night or Match my device**: a switch in the top bar, or in the footer on phones. The choice stays on this device (`lib/theme.ts`), and a small script in the page's head applies it before anything is drawn.
 - Print the album, garden, planting guide, tips, neighbor check, and shopping list as a compact landscape plan.
 
-Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** (on the albums page, in each plan's toolbar, and in the note shown when a plan is first saved) saves all of it to a JSON file (`lib/backup.ts`). All keys start with `soilmate_`. The app was called FloraScape until December 2026; on the first visit after the rename, `instrumentation-client.ts` moves any `florascape_*` entries to their `soilmate_*` names before the page loads.
+Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** (on the albums page, in each plan's toolbar, and in the note shown when a plan is first saved) saves all of it to a JSON file (`lib/backup.ts`). The theme is left out, since it belongs to the device. All keys start with `soilmate_`. The app was called FloraScape until December 2026; on the first visit after the rename, `instrumentation-client.ts` moves any `florascape_*` entries to their `soilmate_*` names before the page loads.
 
 ## Reliability
 
@@ -130,13 +132,13 @@ GitHub Actions runs all of these on every push to `main` and every pull request.
 
 `bun run test:e2e` runs the Playwright browser tests. It starts its own dev server on port 3100 (building into `.next-e2e`, so it can run beside `bun run dev`) with `SOILMATE_AI=off` and `SOILMATE_CLIMATE=off`, so every plan is the offline starter plan. To test a server that is already running, start it with `bun run dev:e2e` and set `E2E_BASE_URL=http://localhost:3100`.
 
-`bun run test:visual` checks every page in every state listed in `e2e/states.ts`, using a production build on port 3101 and saved gardens from `e2e/fixtures/`: screenshots compared pixel for pixel with reference images, nothing running off the page from 320 to 1280 pixels wide, no accessibility problems, and every color coming from a token. The committed images (`e2e/pages.visual.ts-snapshots/*-linux.png`) are drawn by CI. On a Mac, fonts render differently, so make your own first (they're git-ignored): `bun run test:visual --update-snapshots`.
+`bun run test:visual` checks every page in every state listed in `e2e/states.ts`, using a production build on port 3101 and saved gardens from `e2e/fixtures/`: screenshots compared pixel for pixel with reference images, nothing running off the page from 320 to 1280 pixels wide, no accessibility problems in either theme, and every color coming from a token. The committed images (`e2e/pages.visual.ts-snapshots/*-linux.png`) are drawn by CI. On a Mac, fonts render differently, so make your own first (they're git-ignored): `bun run test:visual --update-snapshots`.
 
 To accept an intended change without failing on `main`, delete the affected `*-linux.png` files on a temporary branch named `redraw-screenshots` and push it. CI fails there and uploads the new images in its `visual-results` artifact. Check them, commit them on `main`, and delete the branch.
 
 `bun run ui:report` prints how far the app has moved onto the design system in `packages/ui`: raw colors, font sizes, shadows, buttons and more, next to the 1.0 targets. Stylesheets hold no raw colors, text sizes, corners or shadows: `bun run lint:css` and `--check` fail on any, so use a token from `packages/ui/src/tokens/tokens.css`. Drawings (`*.art.css`) may keep their own colors. Buttons and fields come from the library too; the few raw ones that stay are in `ui-exceptions.json`, each with its reason, and `--check` fails on any other.
 
-`bun run test:ui` builds the component library's docs and checks every story in a real browser: accessibility, focus rings, a 320px screen, reduced motion and type, plus tests of keyboard use, forms, printing and the docs pages. A new story gets the shared checks automatically.
+`bun run test:ui` builds the component library's docs and checks every story in a real browser: accessibility and focus rings in both themes, a 320px screen, reduced motion and type, plus tests of keyboard use, forms, printing and the docs pages. A new story gets the shared checks automatically.
 
 The plan route streams progress as newline-delimited JSON when the request sends `Accept: application/x-ndjson`; the loading screen shows each stage. Response schemas sent to AI providers are generated from the Zod schemas in `lib/schemas/`, which also validate API request bodies.
 

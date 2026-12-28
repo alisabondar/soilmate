@@ -23,18 +23,19 @@ function Group({ name, sample }: { name: string; sample?: (token: string) => CSS
 const meta: Meta = { title: "Tokens", parameters: { docs: { canvas: { sourceState: "none" } } } };
 export default meta;
 
-export const Colors: StoryObj = {
-  render: () => (
-    <>
-      {["Surfaces", "Text and lines", "Actions and meaning", "Focus ring"].map((name) => (
-        <section key={name} className={styles.section}>
-          <h3 className={styles.heading}>{name}</h3>
-          <Group name={name} sample={color} />
-        </section>
-      ))}
-    </>
-  ),
-};
+const COLORS = ["Surfaces", "Text and lines", "Actions and meaning", "Focus ring"];
+
+function ColorGroups() {
+  return COLORS.map((name) => (
+    <section key={name} className={styles.section}>
+      <h3 className={styles.heading}>{name}</h3>
+      <Group name={name} sample={color} />
+    </section>
+  ));
+}
+
+export const Colors: StoryObj = { render: () => <ColorGroups /> };
+export const Night: StoryObj = { render: () => <div data-theme="night" className={styles.night}><ColorGroups /></div> };
 export const Shadows: StoryObj = { render: () => <Group name="Shadows" sample={(boxShadow) => ({ boxShadow })} /> };
 export const Text: StoryObj = {
   render: () => (

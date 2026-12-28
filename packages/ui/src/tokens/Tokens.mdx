@@ -12,11 +12,21 @@ Every color, text size, corner and shadow has a name for its job. Outside the dr
 - **The palette** holds the raw colors, such as `--sm-green-800`. Only the token file uses it.
 - **The names below** point at the palette. A theme changes what they point at, and nothing else.
 - If two jobs share a color today, they still have two names. Another theme may need to tell them apart.
-- `data-surface="day"` keeps everything inside it in Day colors, in any theme. SoilMate's plant cards use it.
 
 ## Colors
 
 <Canvas of={Stories.Colors} />
+
+## Night garden
+
+The dark theme. The switch in the toolbar shows every example in it.
+
+- `data-theme="night"` on `<html>` turns it on, for the whole page. On any other element, it's only for what's inside.
+- `data-surface="day"` keeps what's inside in Day colors, in any theme. SoilMate's plant cards use it.
+- Paper always gets Day.
+- Text and focus rings are tested for contrast in both themes.
+
+<Canvas of={Stories.Night} />
 
 ## Shadows
 
