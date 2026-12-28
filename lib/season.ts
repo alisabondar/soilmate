@@ -68,7 +68,7 @@ export function plantSeason(plant: Pick<Plant, "id" | "name">, climate: ClimateC
 }
 
 /** A season for `name` planted on `plantDay` (day of year). */
-function seasonFrom(plantId: string, name: string, plantDay: number, climate: ClimateContext | null | undefined): PlantSeason {
+export function seasonFrom(plantId: string, name: string, plantDay: number, climate: ClimateContext | null | undefined): PlantSeason {
   const fact = findPlantFacts(name);
   const { firstFall } = frostDays(climate);
   const tolerance = fact?.frostTolerance ?? "semi_hardy";

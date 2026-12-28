@@ -6,6 +6,7 @@ import { Button, Card } from "@soilmate/ui";
 import PixelSprite from "../PixelSprite";
 import type { SavedAlbum } from "../../../lib/saved-albums";
 import { deleteAlbum, openAlbum, putBackAlbum, useSavedAlbums } from "./store";
+import MonthJobs from "./MonthJobs";
 import "./albums.css";
 import "./albums.art.css";
 
@@ -134,6 +135,7 @@ export default function AlbumShelf({ action }: AlbumShelfProps) {
                   {details.kinds ? <span className="album-shelf-kinds">{details.kinds}</span> : null}
                   <span className="album-shelf-date">Saved {formatSaved(album.savedAt)}</span>
                 </button>
+                <MonthJobs result={album.result} />
                 <Button
                   variant="text"
                   size="sm"

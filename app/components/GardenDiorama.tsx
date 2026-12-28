@@ -10,6 +10,7 @@ import { followUpOptions, MONTH_NAMES, monthTasks, patchState, seasonTimeline, s
 import type { FollowUpOption } from "../../lib/season";
 import type { SeasonStage } from "../../lib/season";
 import type { ClimateContext, Layout, Plant } from "../../lib/types";
+import JobTag from "./JobTag";
 import PixelSprite from "./PixelSprite";
 import "./garden.css";
 import "./garden.art.css";
@@ -311,9 +312,9 @@ export default function GardenDiorama({
       {showTasks ? (
       <div className="diorama-tasks" aria-live="polite">
         <p className="diorama-tasks-title">{monthName}</p>
-        {tasks.plant.length ? <p><Tag kind="plant">Plant</Tag>{tasks.plant.join(", ")}</p> : null}
-        {tasks.pick.length ? <p><Tag kind="pick">Pick</Tag>{tasks.pick.join(", ")}</p> : null}
-        {tasks.free.length ? <p><Tag kind="free">Space free</Tag>{tasks.free.join(", ")} finished, room for a fall crop.</p> : null}
+        {tasks.plant.length ? <p><JobTag kind="plant">Plant</JobTag>{tasks.plant.join(", ")}</p> : null}
+        {tasks.pick.length ? <p><JobTag kind="pick">Pick</JobTag>{tasks.pick.join(", ")}</p> : null}
+        {tasks.free.length ? <p><JobTag kind="free">Space free</JobTag>{tasks.free.join(", ")} finished, room for a fall crop.</p> : null}
         {!tasks.plant.length && !tasks.pick.length && !tasks.free.length ? (
           <p>{tasks.growing.length ? "Everything is growing. Water and weed." : "Nothing planted yet."}</p>
         ) : null}
@@ -342,12 +343,6 @@ export default function GardenDiorama({
 function BedTitle({ bed }: { bed?: Layout["beds"][number] }) {
   if (!bed) return "Garden";
   return <>{bed.name} <small className="garden-tab-size">{bed.width}×{bed.height} ft</small></>;
-}
-
-type TagKind = "plant" | "pick" | "free" | "seeds";
-
-function Tag({ kind, children }: { kind: TagKind; children: ReactNode }) {
-  return <span className={`diorama-tag is-${kind}`} data-surface="day">{children}</span>;
 }
 
 /**
@@ -392,7 +387,7 @@ function AfterHarvest({
             </p>
             {plant.followUp && next ? (
               <p className="diorama-after-line">
-                <Tag kind="plant">Then</Tag>
+                <JobTag kind="plant">Then</JobTag>
                 <span className="diorama-after-text">
                   {plant.followUp.name} ×{plant.followUp.quantity}, sown in {MONTH_NAMES[next.plantMonth]}.
                   {onFollowUp ? (
@@ -402,7 +397,7 @@ function AfterHarvest({
               </p>
             ) : onFollowUp && options.length ? (
               <div className="diorama-after-line">
-                <Tag kind="plant">Plant next</Tag>
+                <JobTag kind="plant">Plant next</JobTag>
                 <div className="diorama-after-text" role="group" aria-label={`Follow-up crops for ${plant.name}`}>
                   {options.map((option) => (
                     <Chip key={option.name} className="diorama-chip" onClick={() => onFollowUp(plant.id, option)}>
@@ -413,12 +408,12 @@ function AfterHarvest({
               </div>
             ) : onFollowUp ? (
               <p className="diorama-after-line">
-                <Tag kind="free">Rest</Tag>
+                <JobTag kind="free">Rest</JobTag>
                 <span className="diorama-after-text">Too late for another crop before frost. Mulch the space or sow a cover crop.</span>
               </p>
             ) : null}
             <div className="diorama-after-line">
-              <Tag kind="seeds">Seeds</Tag>
+              <JobTag kind="seeds">Seeds</JobTag>
               <span className="diorama-after-text">
                 {seeds.tip}
               {seeds.canSaveNow && onSeedsSaved ? (

@@ -37,8 +37,10 @@
     list-style: none;
   }
 
+  /* The jobs take up any spare height, so albums in a row line up. */
   .album-shelf-item {
     display: grid;
+    grid-template-rows: auto 1fr auto;
     gap: var(--sm-space-2);
   }
 
@@ -78,6 +80,19 @@
 
   .album-shelf-date {
     color: var(--sm-ink-muted);
+  }
+
+  .album-month {
+    display: grid;
+    align-content: start;
+    gap: var(--sm-space-1);
+    padding-top: var(--sm-space-2);
+    border-top: var(--sm-border-thin) solid var(--sm-rule);
+    font-size: var(--sm-text-3);
+  }
+
+  .album-month-title {
+    color: var(--sm-title);
   }
 
   .album-shelf-remove {

@@ -1,0 +1,29 @@
+@layer base, ui, app;
+
+/* The word in front of a garden job. The labels on the garden (garden.art.css) use the same colors. */
+@layer app {
+  .job-tag {
+    display: inline-block;
+    padding: 0 6px;
+    border: var(--sm-border-thin) solid var(--sm-line);
+    border-radius: var(--sm-radius-s);
+    color: var(--sm-ink);
+    font-size: var(--sm-text-2);
+  }
+
+  .job-tag.is-plant {
+    background: #cfe8b8;
+  }
+
+  .job-tag.is-pick {
+    background: #ffe27a;
+  }
+
+  .job-tag.is-free {
+    background: #e2d8c2;
+  }
+
+  .job-tag.is-seeds {
+    background: #f2dfb0;
+  }
+}

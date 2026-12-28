@@ -93,7 +93,7 @@
     font-size: var(--sm-text-3);
   }
 
-  .diorama-tasks .diorama-tag {
+  .diorama-tasks p > span {
     margin-right: 6px;
   }
 
@@ -127,7 +127,7 @@
     line-height: 1.5;
   }
 
-  .diorama-after-line > .diorama-tag {
+  .diorama-after-line > span:first-child {
     justify-self: start;
     margin-top: 2px;
   }

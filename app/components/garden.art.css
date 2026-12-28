@@ -126,33 +126,17 @@
     font-style: normal;
   }
 
-  /* The same colors on the garden's labels and in the lists under it. */
-  .diorama-tag {
-    display: inline-block;
-    padding: 0 6px;
-    border: var(--sm-border-thin) solid var(--sm-line);
-    border-radius: var(--sm-radius-s);
-    color: var(--sm-ink);
-    font-size: var(--sm-text-2);
-  }
-
-  .diorama-tag.is-plant,
+  /* The same colors as the job tags (job-tag.art.css). */
   .diorama-label.stage-planted > em {
     background: #cfe8b8;
   }
 
-  .diorama-tag.is-pick,
   .diorama-label.stage-harvest > em {
     background: #ffe27a;
   }
 
-  .diorama-tag.is-free,
   .diorama-label.stage-done > em {
     background: #e2d8c2;
-  }
-
-  .diorama-tag.is-seeds {
-    background: #f2dfb0;
   }
 
   /* From above: each bed is a brown drafting sheet, with a cream outline inset from its edge. */
