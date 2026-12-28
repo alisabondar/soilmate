@@ -44,7 +44,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--sm-space-3) var(--sm-space-5);
+    gap: var(--sm-space-3) var(--sm-space-4);
     min-width: 0;
   }
 
@@ -52,7 +52,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--sm-space-3) var(--sm-space-6);
+    gap: var(--sm-space-3) var(--sm-space-5);
   }
 
   :where(.links a) {

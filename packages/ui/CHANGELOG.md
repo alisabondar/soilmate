@@ -6,6 +6,7 @@
 
 - **Night garden:** a dark theme. Put `data-theme="night"` on `<html>`, or on any element with a background of its own. It only changes what the tokens point at. Paper always prints in Day, and `data-surface="day"` keeps its colors at night.
 - **SegmentedControl:** `iconOnly` shows icons without their labels. Screen readers still read the labels, and they show on hover. Night garden's switch needed it.
+- **TopBar:** items sit closer together, so a bar with a theme switch still fits on one row.
 - **Tokens:** two new names, for colors that a dark theme couldn't change on their own:
 
   - `--sm-slider`: a slider's handle. It shared `--sm-garden`, which also sits behind light text.

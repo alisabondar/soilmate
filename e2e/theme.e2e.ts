@@ -151,8 +151,9 @@ test("the album's cover keeps its green at night", async ({ page }) => {
   await expect(page.locator(".home-cover")).toHaveCSS("background-color", "rgb(31, 51, 40)");
 });
 
-test("the home page's top bar still fits on one row at 1024px", async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 800 });
+// 16px less than the window, for browsers whose scrollbar takes up room.
+test("the home page's top bar still fits on one row in a 1024px window", async ({ page }) => {
+  await page.setViewportSize({ width: 1008, height: 800 });
   await STATES.home(page);
   const middles = await page.getByRole("navigation", { name: "Main" }).evaluate((bar) =>
     [...bar.querySelectorAll('.level-badge, a, [role="radiogroup"]')].map((element) => {
