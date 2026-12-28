@@ -379,6 +379,15 @@ test("a top bar link keeps the space before its count", async ({ page }) => {
   expect(await link.evaluate((element) => (element as HTMLElement).innerText)).toBe("Your albums (3)");
 });
 
+test("an icon-only segment is still named, and says so on hover", async ({ page }) => {
+  const story = await openStory(page, "segmentedcontrol--icon-only");
+  const night = story.getByRole("radio", { name: "Night", exact: true });
+  await expect(night).toHaveAttribute("title", "Night");
+  await expect(night).toHaveText("");
+  await night.click();
+  await expect(night).toBeChecked();
+});
+
 test("the top bar doesn't print", async ({ page }) => {
   const story = await openStory(page, "topbar--default");
   await page.emulateMedia({ media: "print" });

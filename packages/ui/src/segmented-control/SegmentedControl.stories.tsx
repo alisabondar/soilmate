@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LayoutGrid, Sprout } from "lucide-react";
+import { LayoutGrid, Monitor, Moon, Sprout, Sun } from "lucide-react";
 import { useState } from "react";
 import { SegmentedControl } from "./SegmentedControl";
 import { code } from "../../.storybook/code";
@@ -95,8 +95,38 @@ export const LongLabels: StoryObj = {
   ),
 };
 
-export const Three: StoryObj = {
-  render: () => (
-    <SegmentedControl label="Theme" value="day" onValueChange={() => {}} options={[{ value: "day", label: "Day" }, { value: "night", label: "Night" }, { value: "device", label: "Match" }]} />
-  ),
+function ThemeDemo() {
+  const [theme, setTheme] = useState<"day" | "night" | "device">("day");
+  return (
+    <SegmentedControl
+      iconOnly
+      label="Theme"
+      value={theme}
+      onValueChange={setTheme}
+      options={[
+        { value: "day", label: "Day", icon: <Sun size={16} aria-hidden="true" /> },
+        { value: "night", label: "Night", icon: <Moon size={16} aria-hidden="true" /> },
+        { value: "device", label: "Match my device", icon: <Monitor size={16} aria-hidden="true" /> },
+      ]}
+    />
+  );
+}
+
+export const IconOnly: StoryObj = {
+  parameters: code(`
+const [theme, setTheme] = useState<"day" | "night" | "device">("day");
+
+<SegmentedControl
+  iconOnly
+  label="Theme"
+  value={theme}
+  onValueChange={setTheme}
+  options={[
+    { value: "day", label: "Day", icon: <Sun size={16} aria-hidden="true" /> },
+    { value: "night", label: "Night", icon: <Moon size={16} aria-hidden="true" /> },
+    { value: "device", label: "Match my device", icon: <Monitor size={16} aria-hidden="true" /> },
+  ]}
+/>
+`),
+  render: () => <ThemeDemo />,
 };

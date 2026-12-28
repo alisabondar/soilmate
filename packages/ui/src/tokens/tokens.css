@@ -67,6 +67,7 @@
     --sm-solid: var(--sm-green-800);
     --sm-selected: var(--sm-cream-250);
     --sm-track: var(--sm-cream-400);
+    --sm-slider: var(--sm-leaf-700);
 
     /* Focus ring: gold shows on the cloth, dark green on cream, cream on the lighter garden green. */
     --sm-focus-on-cloth: var(--sm-gold-500);
@@ -184,6 +185,7 @@
       --sm-line: #000000;
       --sm-danger: #000000;
       --sm-info: #000000;
+      --sm-slider: #000000;
       --sm-rule: #999999;
 
       --sm-shadow-pressed: none;

@@ -78,6 +78,10 @@ describe("each color does its own job", async () => {
     const planner = rules.filter(({ name }) => /planner\.css \.planner-tab(-number|:disabled)$/.test(name));
     expect(planner.map(({ body }) => body.includes("color: var(--sm-ink);"))).toEqual([true, true]);
   });
+  test("the month slider isn't the garden's green, which also sits behind light text", () => {
+    expect(using(/accent-color: var\(--sm-slider\)/)).toEqual(["app/components/garden.css .diorama-slider"]);
+    expect(contrastRatio(t["--sm-slider"], t["--sm-paper"])).toBeGreaterThanOrEqual(3);
+  });
   test("ruled paper follows the page", () => {
     expect(using(/repeating-linear-gradient\([^;]*#e6d9b5/)).toEqual([]);
   });

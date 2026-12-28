@@ -33,6 +33,7 @@ export const TOKEN_JOBS: Record<string, Record<string, string>> = {
     solid: "Solid green: the chosen option, table headings",
     selected: "Soft gold: a selected chip, an option under the pointer",
     track: "The empty part of a progress bar",
+    slider: "A slider's handle and filled part",
   },
   "Focus ring": {
     "focus-ring": "The ring in use here. Each surface sets it to one of the next three",

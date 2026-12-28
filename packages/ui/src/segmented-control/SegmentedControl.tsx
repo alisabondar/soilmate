@@ -12,10 +12,12 @@ export interface SegmentedControlProps<T extends string> {
   onValueChange: (value: T) => void;
   /** An option's title explains it on hover. Keep it an extra: touch screens never show it. */
   options: readonly { value: T; label: string; icon?: ReactNode; title?: string }[];
+  /** Shows only the icons, so every option needs one. Labels are still read out, and show on hover. */
+  iconOnly?: boolean;
 }
 
 /** A choice between two or three short options, all in view. For more, use Select. */
-export function SegmentedControl<T extends string>({ label, value, onValueChange, options }: SegmentedControlProps<T>) {
+export function SegmentedControl<T extends string>({ label, value, onValueChange, options, iconOnly = false }: SegmentedControlProps<T>) {
   return (
     <RadioGroup.Root
       {...useField()}
@@ -26,9 +28,15 @@ export function SegmentedControl<T extends string>({ label, value, onValueChange
       onValueChange={(next) => onValueChange(next as T)}
     >
       {options.map((option) => (
-        <RadioGroup.Item key={option.value} value={option.value} className={styles.option} title={option.title}>
+        <RadioGroup.Item
+          key={option.value}
+          value={option.value}
+          className={styles.option}
+          aria-label={iconOnly ? option.label : undefined}
+          title={option.title ?? (iconOnly ? option.label : undefined)}
+        >
           {option.icon}
-          {option.label}
+          {iconOnly ? null : option.label}
         </RadioGroup.Item>
       ))}
     </RadioGroup.Root>
