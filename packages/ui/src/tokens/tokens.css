@@ -38,7 +38,7 @@
     --sm-night-700: #24372e;
     --sm-night-600: #2b4036;
     --sm-night-500: #3a4a30;
-    --sm-night-450: #3a634c;
+    --sm-night-450: #437759;
     --sm-night-400: #41584b;
     --sm-night-300: #8fa38f;
     --sm-night-200: #a9b3a0;
@@ -137,7 +137,8 @@
       --sm-track: var(--sm-night-850);
       --sm-slider: var(--sm-leaf-400);
 
-      --sm-focus-on-paper: var(--sm-gold-500);
+      --sm-focus-on-cloth: var(--sm-gold-400);
+      --sm-focus-on-paper: var(--sm-gold-400);
 
       /* Ink is light here, and a shadow never is. */
       --sm-shadow-pressed: 2px 2px 0 var(--sm-frame);

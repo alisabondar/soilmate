@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { collectFocusStops, isVisible, measureRing } from "./focus-ring";
-import { openPlannerStep, planGarden, seedPlan } from "./helpers";
+import { openPlannerStep, planGarden, seedPlan, startIn, THEMES } from "./helpers";
 
 const pages: Record<string, (page: Page) => Promise<unknown>> = {
   home: (page) => page.goto("/"),
@@ -26,8 +26,9 @@ const pages: Record<string, (page: Page) => Promise<unknown>> = {
   },
 };
 
-for (const [name, open] of Object.entries(pages)) {
-  test(`every focus ring is visible: ${name}`, async ({ page }) => {
+for (const theme of THEMES) for (const [name, open] of Object.entries(pages)) {
+  test(`every focus ring is visible: ${name}, ${theme}`, async ({ page }) => {
+    await startIn(page, theme);
     await open(page);
     // Start from the top, wherever filling in the page left the focus.
     await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.getSelection()?.removeAllRanges(); });

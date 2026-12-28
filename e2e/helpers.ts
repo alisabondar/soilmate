@@ -1,8 +1,17 @@
 import { expect, type Page } from "@playwright/test";
 import { albumTitle } from "../lib/saved-albums";
+import { THEME_KEY, type Theme } from "../lib/theme";
 import type { StoredPlannerResult } from "../lib/types";
 import busyPlan from "./fixtures/busy-plan.json";
 import plan from "./fixtures/plan.json";
+
+export const THEMES: Theme[] = ["day", "night"];
+
+/** Starts the browser with a theme already chosen. Day is what someone who never chose gets. */
+export async function startIn(page: Page, theme: Theme) {
+  if (theme === "day") return;
+  await page.addInitScript(([key, choice]) => localStorage.setItem(key, choice), [THEME_KEY, theme]);
+}
 
 export async function choose(page: Page, triggerName: string, optionName: string) {
   await page.getByRole("combobox", { name: triggerName }).click();

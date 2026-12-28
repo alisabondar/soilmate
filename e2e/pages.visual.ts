@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openPlannerStep, openResults } from "./helpers";
+import { openPlannerStep, openResults, startIn, THEMES } from "./helpers";
 import { STATES } from "./states";
 
 const SIZES = {
@@ -53,6 +53,15 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       });
     }
 
+    // Night garden changes only colors, so a few pages cover it. Every page gets the accessibility checks in both themes.
+    for (const name of ["home", "planner-1", "planner-two-beds", "loading", "results", "results-busy", "albums"]) {
+      test(`${name} at night`, async ({ page }) => {
+        await startIn(page, "night");
+        await STATES[name](page);
+        await capture(page, `${name}-night-${size}`);
+      });
+    }
+
     // Clicking through loads the stylesheets in a different order from opening the page directly.
     test("planner opened from the home page", async ({ page }) => {
       await page.goto("/");
@@ -61,17 +70,22 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       await capture(page, `planner-1-from-home-${size}`);
     });
 
-    test("planner with a dropdown open", async ({ page }) => {
-      await openPlannerStep(page, 1);
-      await page.getByRole("combobox", { name: "Garden Type *" }).click();
-      await expect(page.getByRole("option").first()).toBeVisible();
-      await capture(page, `planner-select-open-${size}`, false);
-    });
+    for (const theme of THEMES) {
+      test(`planner with a dropdown open, ${theme}`, async ({ page }) => {
+        await startIn(page, theme);
+        await openPlannerStep(page, 1);
+        await page.getByRole("combobox", { name: "Garden Type *" }).click();
+        await expect(page.getByRole("option").first()).toBeVisible();
+        await capture(page, `planner-select-open-${theme === "night" ? "night-" : ""}${size}`, false);
+      });
+    }
   });
 }
 
-for (const [name, fixture] of [["results-print", "plan"], ["results-busy-print", "busy-plan"]] as const) {
-  test(name, async ({ page }) => {
+// Both themes share one picture: paper is always Day.
+for (const theme of THEMES) for (const [name, fixture] of [["results-print", "plan"], ["results-busy-print", "busy-plan"]] as const) {
+  test(`${name}, ${theme}`, async ({ page }) => {
+    await startIn(page, theme);
     await page.setViewportSize(SIZES.desktop);
     await openResults(page, fixture);
     // What the browser does when someone prints.

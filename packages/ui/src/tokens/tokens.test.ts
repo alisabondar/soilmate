@@ -60,6 +60,10 @@ describe("Night garden", () => {
     expect(dayBlock).toContain("color-scheme: light;");
     expect(block).toContain("color-scheme: dark;");
   });
+  // Day's chosen option is dark on light, 9:1. Light text on it leaves night no room for that, so this keeps what there is.
+  test("a chosen option stands out from the others", () => {
+    expect(contrastRatio(night["--sm-solid"], night["--sm-field"])).toBeGreaterThanOrEqual(2);
+  });
   test("is dark", () => {
     expect(contrastRatio(night["--sm-page"], "#000000")).toBeLessThan(2);
     expect(contrastRatio(night["--sm-page"], t["--sm-page"])).toBeGreaterThan(9);

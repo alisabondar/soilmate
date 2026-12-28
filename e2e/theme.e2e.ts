@@ -116,3 +116,15 @@ test("plant cards look the same at night", async ({ page }) => {
   await cloth(page).toHaveCSS("background-color", NIGHT_CLOTH);
   expect(await colors()).toEqual(day);
 });
+
+test("the home page's top bar still fits on one row at 1024px", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await STATES.home(page);
+  const middles = await page.getByRole("navigation", { name: "Main" }).evaluate((bar) =>
+    [...bar.querySelectorAll('.level-badge, a, [role="radiogroup"]')].map((element) => {
+      const { top, bottom } = element.getBoundingClientRect();
+      return (top + bottom) / 2;
+    }));
+  expect(middles.length).toBeGreaterThan(5);
+  expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(4);
+});
