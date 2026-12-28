@@ -2,6 +2,7 @@
 
 import { RadioGroup } from "radix-ui";
 import type { ReactNode } from "react";
+import { cx } from "../cx";
 import { useField } from "../field/Field";
 import styles from "./SegmentedControl.module.css";
 
@@ -21,7 +22,7 @@ export function SegmentedControl<T extends string>({ label, value, onValueChange
   return (
     <RadioGroup.Root
       {...useField()}
-      className={styles.group}
+      className={cx(styles.group, iconOnly && styles.iconOnly)}
       aria-label={label}
       orientation="horizontal"
       value={value}

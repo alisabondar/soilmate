@@ -35,6 +35,10 @@
     cursor: pointer;
   }
 
+  .iconOnly .option {
+    padding-inline: 10px;
+  }
+
   /* A line between two options that aren't chosen. The chosen one's color already sets it apart. */
   .option + .option {
     border-left: var(--sm-border-thin) solid transparent;
