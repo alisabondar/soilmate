@@ -391,6 +391,11 @@ test("Night garden darkens the page, but not a day surface", async ({ page }) =>
   await expect(card).toHaveCSS("color-scheme", "light");
 });
 
+test("a night block on a day page has light text", async ({ page }) => {
+  const story = await openStory(page, "tokens--night");
+  await expect(story.locator('[data-theme="night"]')).toHaveCSS("color", "rgb(243, 234, 210)");
+});
+
 test("an icon-only segment is still named, and says so on hover", async ({ page }) => {
   const story = await openStory(page, "segmentedcontrol--icon-only");
   const night = story.getByRole("radio", { name: "Night", exact: true });

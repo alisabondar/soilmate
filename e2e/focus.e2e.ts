@@ -30,6 +30,7 @@ for (const theme of THEMES) for (const [name, open] of Object.entries(pages)) {
   test(`every focus ring is visible: ${name}, ${theme}`, async ({ page }) => {
     await startIn(page, theme);
     await open(page);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     // Start from the top, wherever filling in the page left the focus.
     await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.getSelection()?.removeAllRanges(); });
     const stops = await collectFocusStops(page);

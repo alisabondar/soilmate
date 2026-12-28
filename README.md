@@ -37,7 +37,7 @@ The application is written in strict TypeScript and intentionally separates prob
 
 `packages/ui` is SoilMate's own component library: 15 components and the tokens (colors, sizes, shadows) that every page is built from. [Its docs](https://alisabondar.github.io/soilmate/) show each one live, with when to use it and when not to.
 
-- **Night garden**, the dark theme, is one block of token values in `tokens.css`. It changes no component and no page. Plant cards stay light, and paper always prints in Day.
+- **Night garden**, the dark theme, is one block of token values in `tokens.css`. Building it turned up a few colors and one component option that needed fixing first. Plant cards stay light, and paper always prints in Day.
 - `bun run storybook` opens the docs on your machine, on port 6006.
 - [CONTRIBUTING.md](packages/ui/CONTRIBUTING.md) says how a component gets added, changed, retired and released.
 - [CHANGELOG.md](packages/ui/CHANGELOG.md) lists what changed in each version. It isn't on npm.
@@ -98,7 +98,7 @@ Providers are tried in order: Gemini, Groq, then OpenRouter. With none configure
 - The **Shopping list** shows seeds to sow (with a germination buffer) or nursery starts to buy, plus soil-mix and compost volumes per area with an estimated bag count.
 - **Crop rotation**: save each season's plan on this device (up to 8, in `localStorage`). The next plan is checked against the most recent other season, area by area (matched by name), and flags crops returning to the same rotation group (fruiting → legume → leafy → root). Each flagged area recommends the next group and offers one-click swaps from its alternatives.
 - **Ask about my garden** answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available. While typing, a grey completion suggests a full question about a plant in the plan; Tab (or →) accepts it. Set `SOILMATE_CHAT=off` to close the AI route.
-- **Day, Night or Match my device**: a switch in the top bar, or in the footer on phones. The choice stays on this device (`lib/theme.ts`), and a small script in the page's head applies it before anything is drawn.
+- **Day, Night or Match my device**: a switch in the top bar, or in the footer on phones (not on the loading screens, which have no footer). The choice stays on this device (`lib/theme.ts`), and a small script in the page's head applies it before anything is drawn.
 - Print the album, garden, planting guide, tips, neighbor check, and shopping list as a compact landscape plan.
 
 Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** (on the albums page, in each plan's toolbar, and in the note shown when a plan is first saved) saves all of it to a JSON file (`lib/backup.ts`). The theme is left out, since it belongs to the device. All keys start with `soilmate_`. The app was called FloraScape until December 2026; on the first visit after the rename, `instrumentation-client.ts` moves any `florascape_*` entries to their `soilmate_*` names before the page loads.

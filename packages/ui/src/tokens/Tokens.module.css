@@ -27,7 +27,6 @@
     padding: var(--sm-space-5);
     border-radius: var(--sm-radius-l);
     background: var(--sm-page);
-    color: var(--sm-ink);
   }
 
   .heading {

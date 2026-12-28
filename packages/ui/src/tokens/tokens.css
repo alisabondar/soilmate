@@ -150,7 +150,8 @@
     }
   }
 
-  /* Text color is inherited already worked out, so a day surface on a dark page has to set its own. */
+  /* Text color is inherited already worked out, so a block with other colors than its page has to set its own. */
+  [data-theme],
   [data-surface="day"] {
     color: var(--sm-ink);
   }

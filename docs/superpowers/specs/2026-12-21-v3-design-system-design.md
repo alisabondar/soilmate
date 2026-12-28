@@ -166,7 +166,7 @@ Each phase is one or more pull requests, with a finish line that can be checked.
 5. **Docs and 1.0.** *Done when* Storybook is public and 1.0 is tagged. *Done 2026-12-28.*
 6. **Night garden and 1.1.** *Done when* the pass condition holds and night screenshots are added.
 
-   **Built 2026-12-28.** The theme is token values only, and the switch fits the slots phase 4 left for it. The pass condition didn't hold on the first try: Night garden needed these changes elsewhere, each made in its own commit.
+   **Built 2026-12-28.** The theme is token values only, and the switch fits the slots phase 4 left for it. The pass condition didn't hold on the first try: Night garden needed these changes elsewhere, made in separate commits from the theme.
    - `SegmentedControl` couldn't hide its labels. It has `iconOnly` now.
    - The month slider and the planner's locked steps had no color name of their own. They have `--sm-slider` and `--sm-locked`.
    - Two outlines used the color for a sheet's dark edge, and the chat's ruled lines used the color of an empty progress bar. They use the names meant for them. In Day this is barely visible.

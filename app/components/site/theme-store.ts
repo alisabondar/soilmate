@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { DARK_DEVICE, parseThemeChoice, THEME_KEY, themeFor, type ThemeChoice } from "../../../lib/theme";
 
 const THEME_EVENT = "soilmate:theme";
-/** The choice when this browser won't save it: it lasts until the page is closed. */
+/** The choice when this browser won't save it: it lasts until the page is loaded again. */
 let unsaved: ThemeChoice | null = null;
 
 function readChoice(): ThemeChoice {
@@ -36,12 +36,22 @@ function subscribe(onChange: () => void) {
     applyTheme();
     onChange();
   };
+  // Another tab saved a choice (or cleared everything), which is newer than one this tab couldn't save.
+  const onStorage = ({ key }: StorageEvent) => {
+    if (key === THEME_KEY || key === null) unsaved = null;
+    update();
+  };
   const device = window.matchMedia(DARK_DEVICE);
-  const events = [THEME_EVENT, "storage", "pageshow"];
-  events.forEach((name) => window.addEventListener(name, update));
+  window.addEventListener(THEME_EVENT, update);
+  window.addEventListener("storage", onStorage);
+  window.addEventListener("pageshow", update);
   device.addEventListener("change", update);
+  // The choice may have changed since the script in the page's head read it.
+  applyTheme();
   return () => {
-    events.forEach((name) => window.removeEventListener(name, update));
+    window.removeEventListener(THEME_EVENT, update);
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener("pageshow", update);
     device.removeEventListener("change", update);
   };
 }

@@ -88,6 +88,7 @@ for (const theme of THEMES) for (const [name, fixture] of [["results-print", "pl
     await startIn(page, theme);
     await page.setViewportSize(SIZES.desktop);
     await openResults(page, fixture);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     // What the browser does when someone prints.
     await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await page.emulateMedia({ media: "print" });
