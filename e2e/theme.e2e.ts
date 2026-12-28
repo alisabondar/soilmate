@@ -117,6 +117,13 @@ test("plant cards look the same at night", async ({ page }) => {
   expect(await colors()).toEqual(day);
 });
 
+test("the album's cover keeps its green at night", async ({ page }) => {
+  await STATES.home(page);
+  await choose(page, "Night");
+  await cloth(page).toHaveCSS("background-color", NIGHT_CLOTH);
+  await expect(page.locator(".home-cover")).toHaveCSS("background-color", "rgb(31, 51, 40)");
+});
+
 test("the home page's top bar still fits on one row at 1024px", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
   await STATES.home(page);
