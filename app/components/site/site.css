@@ -25,6 +25,24 @@
     }
   }
 
+  .theme-switch {
+    display: inline-flex;
+  }
+
+  /* While the page loads, no option is chosen yet: this one gets the look of a chosen one. */
+  [data-theme-choice="day"] .theme-switch[data-loading] [value="day"],
+  [data-theme-choice="night"] .theme-switch[data-loading] [value="night"],
+  [data-theme-choice="device"] .theme-switch[data-loading] [value="device"] {
+    background: var(--sm-solid);
+    color: var(--sm-on-action);
+  }
+
+  [data-theme-choice="day"] .theme-switch[data-loading] [value="night"],
+  [data-theme-choice="night"] .theme-switch[data-loading] [value],
+  [data-theme-choice="device"] .theme-switch[data-loading] [value="device"] {
+    border-left-color: transparent;
+  }
+
   /* "Lv 3 · Seedling Sitter" in the top bar. */
   .level-badge {
     display: inline-flex;

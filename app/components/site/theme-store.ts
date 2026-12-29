@@ -56,6 +56,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-export function useThemeChoice(): ThemeChoice {
-  return useSyncExternalStore(subscribe, readChoice, () => "day");
+/** Null until React has started: the page is sent before anyone knows what this browser saved. */
+export function useThemeChoice(): ThemeChoice | null {
+  return useSyncExternalStore(subscribe, readChoice, () => null);
 }

@@ -8,6 +8,7 @@ import {
   eventsToIcs,
   SHOPPING_ASSUMPTIONS,
 } from "../../lib/garden-plan";
+import { countOf } from "../../lib/count";
 import type { ClimateContext, GardenPlan, Layout } from "../../lib/types";
 
 export function downloadPlantingCalendar(plan: GardenPlan, climate: ClimateContext | null) {
@@ -111,10 +112,10 @@ export function ShoppingList({ layout }: { layout: Layout }) {
                   <th scope="row">{item.name}</th>
                   <td>
                     {item.kind === "starts"
-                      ? `${item.amount} nursery ${item.amount === 1 ? "start" : "starts"}`
-                      : `${item.amount} seeds`}
+                      ? countOf(item.amount, "nursery start")
+                      : countOf(item.amount, "seed")}
                   </td>
-                  <td>{item.targetQuantity} plants</td>
+                  <td>{countOf(item.targetQuantity, "plant")}</td>
                 </tr>
               ))}
             </tbody>

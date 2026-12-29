@@ -47,6 +47,19 @@ test("Night is on before anything is drawn, and nothing complains", async ({ pag
   expect(problems).toEqual([]);
 });
 
+for (const [saved, name] of [[null, "Day"], ["night", "Night"], ["device", "Match my device"]] as const) {
+  test(`while the page is still loading, the switch already shows ${name}`, async ({ page }) => {
+    if (saved) await page.addInitScript((choice) => localStorage.setItem("soilmate_theme", choice), saved);
+    // The page's own programs never arrive, so it stays as it was sent.
+    await page.route(/\/_next\/static\/.*\.js/, (route) => route.abort());
+    await page.goto("/albums");
+    const backgrounds = await theme(page).getByRole("radio").evaluateAll((options) =>
+      options.map((option) => [option.getAttribute("aria-label"), getComputedStyle(option).backgroundColor]));
+    const filled = backgrounds.filter(([, color]) => color !== "rgba(0, 0, 0, 0)").map(([label]) => label);
+    expect(filled).toEqual([name]);
+  });
+}
+
 test("Match my device follows the device, also while the page is open", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await STATES.home(page);

@@ -25,6 +25,16 @@ test("Starter and Ambitious explain themselves, and switch from the keyboard", a
   await expect(ambitious).toBeFocused();
 });
 
+test("a single plant is never called \"1 plants\"", async ({ page }) => {
+  await openResults(page, "busy-plan");
+  await expect(page.locator(".album-card", { hasText: "Tomato" })).toContainText("1 plant —");
+  await expect(page.getByRole("button", { name: /^Tomato, 1 plant, / })).toHaveCount(1);
+  // Everything there is to read, folded away or only read aloud.
+  const words = await page.evaluate(() =>
+    [document.body.textContent, ...[...document.querySelectorAll("[aria-label]")].map((element) => element.getAttribute("aria-label"))].join("\n"));
+  expect(words.match(/\b1 (plants|seeds|starts|packets|beds|quests|days)\b/g)).toBeNull();
+});
+
 test("cards and seed packets keep their day colors", async ({ page }) => {
   await openResults(page);
   for (const drawing of [".album-card", ".album-packet"]) {

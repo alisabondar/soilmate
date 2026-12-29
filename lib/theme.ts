@@ -15,5 +15,5 @@ export function themeFor(choice: ThemeChoice, deviceIsDark: boolean): Theme {
   return choice;
 }
 
-/** Runs in the page's <head>, before anything is drawn, so a night page never flashes light. */
-export const THEME_SCRIPT = `(function(){var t="day";try{var c=localStorage.getItem("${THEME_KEY}");if(c==="night"||c==="device"&&matchMedia("${DARK_DEVICE}").matches)t="night"}catch(e){}document.documentElement.dataset.theme=t})()`;
+/** Runs in the page's <head>, before anything is drawn, so a night page never flashes light, nor its switch Day. */
+export const THEME_SCRIPT = `(function(){var t="day",c=t;try{var s=localStorage.getItem("${THEME_KEY}");if(s==="night"||s==="device")c=s;if(c==="night"||c==="device"&&matchMedia("${DARK_DEVICE}").matches)t="night"}catch(e){}var d=document.documentElement.dataset;d.theme=t;d.themeChoice=c})()`;

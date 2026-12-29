@@ -23,6 +23,16 @@ test("on a wide screen, only the top bar links to the albums", async ({ page }) 
   await expect(page.locator("footer").getByRole("link")).toHaveCount(0);
 });
 
+test("an address that leads nowhere says so, and offers a way back", async ({ page }) => {
+  const response = await page.goto("/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle("Page not found · SoilMate");
+  await expect(page.getByRole("heading", { level: 1, name: "Nothing planted here" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(1);
+  await page.getByRole("main").getByRole("link", { name: "Back to the start" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
 test.describe("Pop-ups", () => {
   const popUps = (page: Page) => page.locator(".progress-toasts").getByRole("status");
   const send = (page: Page, name: string, detail: unknown) =>

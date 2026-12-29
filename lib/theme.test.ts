@@ -15,28 +15,29 @@ test("anything but a real choice is Day", () => {
   expect([null, "", "nonsense", '"night"'].map(parseThemeChoice)).toEqual(["day", "day", "day", "day"]);
 });
 
-/** Runs the script from the page's <head> in a pretend browser, and gives the theme it set. */
+/** Runs the script from the page's <head> in a pretend browser, and gives what it set on the page. */
 function runScript(getItem: (key: string) => string | null, dark: boolean) {
-  const dataset: { theme?: string } = {};
+  const dataset: { theme?: string; themeChoice?: string } = {};
   new Function("localStorage", "matchMedia", "document", THEME_SCRIPT)(
     { getItem },
     (query: string) => ({ matches: query === "(prefers-color-scheme: dark)" && dark }),
     { documentElement: { dataset } },
   );
-  return dataset.theme;
+  return dataset;
 }
 
 test("the script in the page's head agrees with the app", () => {
   for (const saved of [null, "day", "night", "device", "nonsense"]) {
     for (const dark of [false, true]) {
-      const theme = runScript((key) => (key === THEME_KEY ? saved : null), dark);
-      expect(theme, `${saved}, ${dark}`).toBe(themeFor(parseThemeChoice(saved), dark));
+      const page = runScript((key) => (key === THEME_KEY ? saved : null), dark);
+      const themeChoice = parseThemeChoice(saved);
+      expect(page, `${saved}, ${dark}`).toEqual({ theme: themeFor(themeChoice, dark), themeChoice });
     }
   }
 });
 
 test("the script leaves the page in Day when storage is blocked", () => {
-  expect(runScript(() => { throw new Error("blocked"); }, true)).toBe("day");
+  expect(runScript(() => { throw new Error("blocked"); }, true)).toEqual({ theme: "day", themeChoice: "day" });
 });
 
 test("a backup leaves the theme out: it belongs to the device, not the garden", () => {

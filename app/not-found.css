@@ -1,0 +1,31 @@
+@layer base, ui, app;
+
+@layer app {
+  .not-found {
+    min-height: 60vh;
+    padding-block: 40px 48px;
+  }
+
+  .not-found-card {
+    display: grid;
+    justify-items: center;
+    gap: var(--sm-space-4);
+    max-width: 620px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .not-found-title {
+    color: var(--sm-title);
+    font-size: var(--sm-text-9);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sm-space-4);
+  }
+}

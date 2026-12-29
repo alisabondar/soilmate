@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button, Chip, IconButton, Tabs } from "@soilmate/ui";
+import { countOf } from "../../lib/count";
 import { layoutToSvgModel, plantSpots, singleBed } from "../../lib/garden-layout";
 import { findPlantFacts } from "../../lib/plant-facts";
 import { followUpOptions, MONTH_NAMES, monthTasks, patchState, seasonTimeline, seedSavingTip, startingMonth } from "../../lib/season";
@@ -263,7 +264,7 @@ export default function GardenDiorama({
               points={points(corners(patch.x, patch.y, patch.width, patch.height))}
               tabIndex={onZoneSelect ? 0 : undefined}
               role={onZoneSelect ? "button" : "img"}
-              aria-label={`${shown.name}, ${shown.quantity} plants, ${STAGE_WORD[stage].toLowerCase()} in ${monthName}`}
+              aria-label={`${shown.name}, ${countOf(shown.quantity, "plant")}, ${STAGE_WORD[stage].toLowerCase()} in ${monthName}`}
               onClick={onZoneSelect ? () => onZoneSelect(plant) : undefined}
               onKeyDown={onZoneSelect ? (event) => onPatchKey(event, plant) : undefined}
             />

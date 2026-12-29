@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PLANT_FACTS } from "./plant-facts";
 import { SPRITE_IDS, spriteIdFor } from "./sprites";
@@ -30,5 +30,15 @@ describe("sprite mapping", () => {
 
   test("every plant-facts entry maps to a sprite", () => {
     PLANT_FACTS.forEach((fact) => expect(SPRITE_IDS).toContain(spriteIdFor(fact.name)));
+  });
+
+  // Peas stand taller than their bed, so in Night garden their tops are drawn on a dark panel.
+  test("the pea plant is mostly leaves, not dark outline", () => {
+    const pea = JSON.parse(readFileSync(join(import.meta.dir, "..", "public", "sprites", "plants", "pea.json"), "utf8"));
+    for (const frame of ["mature", "sway"]) {
+      const plant = pea.frames[frame].slice(0, -3).join("").replaceAll(".", "");
+      const dark = plant.replace(/[^Kkz]/g, "");
+      expect(dark.length / plant.length, frame).toBeLessThan(0.25);
+    }
   });
 });

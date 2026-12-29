@@ -93,4 +93,8 @@ export const STATES: Record<string, (page: Page) => Promise<unknown>> = {
     await expect(page.getByRole("button", { name: "Undo" })).toBeFocused();
     await expect(page.locator(".album-shelf-item")).toHaveCount(1);
   },
+  "not-found": async (page) => {
+    await page.goto("/no-such-page");
+    await expect(page.getByRole("heading", { name: "Nothing planted here" })).toBeVisible();
+  },
 };

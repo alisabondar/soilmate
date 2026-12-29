@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { Button, Card, Checkbox, Progress, SegmentedControl } from "@soilmate/ui";
+import { countOf } from "../../../lib/count";
 import { getPlantSectionSizes } from "../../../lib/garden-layout";
 import { groupGuideByTiming, slugify, startingAmountLabel } from "../../../lib/garden-plan";
 import { frostTonight } from "../../../lib/climate";
@@ -351,7 +352,7 @@ export default function AlbumDashboard({
                 </div>
                 <h3 className="album-card-name">{card.name}</h3>
                 <p className="album-ct">
-                  {card.quantity} plants — {startingAmountLabel(card.name, card.quantity)}
+                  {countOf(card.quantity, "plant")} — {startingAmountLabel(card.name, card.quantity)}
                 </p>
                 {guide ? <p className="album-when px">{guide.timingLabel}</p> : null}
                 <dl className="album-stats">
