@@ -9,6 +9,7 @@ import { completeQuestion } from "../../lib/chat/complete";
 import { moodForMessage } from "../../lib/chat/mood";
 import { answerFromPlan } from "../../lib/chat/plan-answers";
 import { CHAT_MESSAGE_MAX_LENGTH } from "../../lib/chat/prompt";
+import { suggestionState } from "../../lib/chat/suggestions";
 import type { ChatMessage, ClimateContext, GardenPlan, SwapSuggestion } from "../../lib/types";
 import "./chat.css";
 
@@ -131,7 +132,6 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
     );
   }
 
-  const plantIds = new Set(plan.layout.plants.map((plant) => plant.id));
   const plantNames = [...new Set(plan.layout.plants.map((plant) => plant.name))];
   // Tab (or → at the end) accepts the grey completion, like a code editor.
   const completion = pending ? null : completeQuestion(draft, plantNames);
@@ -145,7 +145,8 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
           <p>Timing, spacing, or quantities, answered from your plan.</p>
         </header>
 
-        <div className="garden-chat-log" ref={listRef} role="log" aria-live="polite" aria-label="Garden chat messages">
+        {/* Focusable, so the keyboard can scroll it when nothing inside can be pressed. */}
+        <div className="garden-chat-log" ref={listRef} tabIndex={messages.length ? 0 : undefined} role="log" aria-live="polite" aria-label="Garden chat messages">
           {messages.length ? (
             messages.map((message) => (
               <div className={`garden-chat-message is-${message.role}`} key={message.id}>
@@ -161,16 +162,15 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
                 {message.suggestions?.length ? (
                   <div className="garden-chat-chips">
                     {message.suggestions.map((suggestion) => {
-                      // A suggestion goes stale once its plant group is swapped or removed.
-                      const available = !suggestion.applied && plantIds.has(suggestion.plantId);
+                      const state = suggestionState(plan, suggestion);
                       return (
                         <Chip
                           key={`${message.id}-${suggestion.plantId}`}
-                          disabled={!available}
+                          disabled={state !== "open"}
                           onClick={() => applySuggestion(message.id, suggestion)}
                           title={suggestion.reason}
                         >
-                          {suggestion.applied
+                          {state === "used"
                             ? `Swapped ${suggestion.from} → ${suggestion.replacement}`
                             : `Swap ${suggestion.from} → ${suggestion.replacement}`}
                         </Chip>

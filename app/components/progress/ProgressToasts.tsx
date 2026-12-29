@@ -41,10 +41,8 @@ export default function ProgressToasts() {
       const text = (event as CustomEvent<string>).detail;
       if (!text) return;
       const toast: PopUp = { id: nextId++, text, kind: "notice" };
-      // The same notice twice in a row (e.g. an effect re-running) shows once.
-      setToasts((current) =>
-        current.some((item) => item.kind === "notice" && item.text === text) ? current : [...current, toast].slice(-4),
-      );
+      // The same notice twice in a row shows once. The new one takes over, so screen readers read it again.
+      setToasts((current) => [...current.filter((item) => item.kind !== "notice" || item.text !== text), toast].slice(-4));
       window.setTimeout(() => setToasts((current) => current.filter((item) => item.id !== toast.id)), 4000);
     }
     window.addEventListener(PROGRESS_EVENT, onProgress);

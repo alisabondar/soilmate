@@ -16,10 +16,20 @@
     font-size: var(--sm-text-2);
   }
 
+  /* An Undo beside the hint, or under it where there's no room. */
   .garden-hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--sm-space-5);
     margin-top: var(--sm-space-4);
     color: var(--sm-ink-muted);
     font-size: var(--sm-text-3);
+  }
+
+  /* Taller than the line it's in, which keeps its height. */
+  .garden-hint > .garden-undo {
+    margin-block: -4px;
   }
 
   /* Season controls */

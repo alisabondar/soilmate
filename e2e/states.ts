@@ -74,6 +74,11 @@ export const STATES: Record<string, (page: Page) => Promise<unknown>> = {
     await openResults(page, "busy-plan");
     await openEverything(page);
   },
+  "results-changed": async (page) => {
+    await openResults(page, "busy-plan");
+    await page.getByRole("button", { name: "Swap Tomato → Pole Bean" }).click();
+    await expect(page.getByRole("button", { name: "Undo swap" })).toHaveCount(2);
+  },
   "notes-neighbors": (page) => openNotes(page, "Neighbors"),
   "notes-tips": (page) => openNotes(page, "Tips"),
   "notes-rotation": (page) => openNotes(page, "Crop rotation"),

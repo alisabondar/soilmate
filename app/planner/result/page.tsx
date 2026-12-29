@@ -34,6 +34,7 @@ import {
 import { currentClimate } from "../../../lib/climate";
 import { loadGardenProgress, newerResult, startProgress, toggleQuest, toggleStamp } from "../../../lib/garden-progress";
 import { LOADING_STAGES, providerLabel, readPlanStream } from "../../../lib/plan/read-plan-stream";
+import { addStep, stepBack, undoableStep, type GardenStep, type StepKind } from "../../../lib/undo";
 import { AI_OFF_WARNING } from "../../../lib/plan/warnings";
 import { applyAmounts, defaultAmounts } from "../../../lib/plan/amounts";
 import {
@@ -70,6 +71,8 @@ interface PlanProgressEvent {
 type GenerateResponse = Partial<PlanResponseBody> & { error?: string };
 
 type PlanTransform = (plan: GardenPlan, options: { climate: ClimateContext | null }) => GardenPlan;
+
+const UNDONE: Record<StepKind, string> = { shuffle: "Shuffle undone", swap: "Swap undone", change: "Change undone" };
 
 type TipGroupKey = "preferenceHelp" | "companionPlanting" | "avoid" | "watering" | "commonMistakes";
 
@@ -326,8 +329,32 @@ export default function PlannerResultPage() {
   function commitResult(change: StoredPlannerResult) {
     const nextResult = { ...change, updatedAt: new Date().toISOString() };
     resultRef.current = nextResult;
-    noteSaved(persistResult(nextResult));
+    // First, so the screen keeps up even if the browser refuses to store it.
     setResult(nextResult);
+    noteSaved(persistResult(nextResult));
+  }
+
+  // Changes to the plants on this visit, latest last: each can be undone until the page is left.
+  const [steps, setSteps] = useState<GardenStep[]>([]);
+
+  function changePlants(kind: StepKind, previous: StoredPlannerResult, next: StoredPlannerResult) {
+    setSteps((current) => addStep(current, kind, previous, next));
+    commitResult(next);
+  }
+
+  function handleUndo() {
+    const latest = latestResult();
+    if (!latest) return;
+    const step = undoableStep(steps, latest);
+    if (!step) {
+      // Another tab changed the garden and this one hadn't heard: show that instead.
+      setResult(latest);
+      showNotice("This garden was changed in another tab.");
+      return;
+    }
+    setSteps(steps.slice(0, -1));
+    commitResult(stepBack(latest, step));
+    showNotice(UNDONE[step.kind]);
   }
 
   // A plan the browser won't store would otherwise be lost silently; say so once per visit.
@@ -468,7 +495,7 @@ export default function PlannerResultPage() {
         })),
       },
     };
-    commitResult(nextResult);
+    changePlants("change", previous, nextResult);
   }
 
   function handleAmountsChange(amounts: AmountsMode) {
@@ -476,15 +503,15 @@ export default function PlannerResultPage() {
     if (!previous?.plan || previous.amounts === amounts) {
       return;
     }
-    commitResult({ ...previous, amounts, plan: planWithAmounts(previous.plan, amounts) });
+    changePlants("change", previous, { ...previous, amounts, plan: planWithAmounts(previous.plan, amounts) });
   }
 
-  function updatePlan(transform: PlanTransform) {
+  function updatePlan(kind: StepKind, transform: PlanTransform) {
     const previous = latestResult();
     if (!previous?.plan) {
       return;
     }
-    commitResult({
+    changePlants(kind, previous, {
       ...previous,
       plan: transform(previous.plan, { climate: currentClimate(previous.climate, freshClimate) }),
     });
@@ -496,15 +523,15 @@ export default function PlannerResultPage() {
   }
 
   function handleSwapPlant(plantId: string, plantName: string) {
-    updatePlan((current, options) => swapPlant(current, plantId, plantName, options));
+    updatePlan("swap", (current, options) => swapPlant(current, plantId, plantName, options));
   }
 
   function handleSwapZones(firstId: string, secondId: string) {
-    updatePlan((current, options) => swapZones(current, firstId, secondId, options));
+    updatePlan("swap", (current, options) => swapZones(current, firstId, secondId, options));
   }
 
   function handleShuffle() {
-    updatePlan((current, options) => shufflePlan(current, options));
+    updatePlan("shuffle", (current, options) => shufflePlan(current, options));
   }
 
   function handleChatMessagesChange(nextMessages: ChatMessage[]) {
@@ -541,6 +568,8 @@ export default function PlannerResultPage() {
       : savedPlan,
     [savedPlan, climate, planId],
   );
+
+  const undoable = useMemo(() => (result ? undoableStep(steps, result) : undefined), [steps, result]);
 
   // A new plan is a new album page: +XP once per plan.
   useEffect(() => {
@@ -610,6 +639,7 @@ export default function PlannerResultPage() {
               editHref={editHref}
               canShuffle={Object.values(plan.alternatives || {}).some((list) => list.length > 0)}
               onShuffle={handleShuffle}
+              undo={undoable ? { label: `Undo ${undoable.kind}`, run: handleUndo } : undefined}
               onCalendar={() => downloadPlantingCalendar(plan, climate)}
               onPrint={() => window.print()}
               onSwapPlant={handleSwapPlant}

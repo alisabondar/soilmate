@@ -58,6 +58,18 @@ test.describe("Pop-ups", () => {
     await expect(popUps(page).locator("p")).toHaveCount(0);
   });
 
+  test("the same notice again is announced again, and still shows once", async ({ page }) => {
+    await send(page, "soilmate:notice", "Shuffle undone");
+    await popUps(page).locator("p").evaluate((first) => { (window as unknown as { first: Element }).first = first; });
+    await page.clock.runFor(3000);
+    await send(page, "soilmate:notice", "Shuffle undone");
+    await expect(popUps(page).getByText("Shuffle undone")).toHaveCount(1);
+    // Screen readers read what's added, so it has to be a new one.
+    expect(await page.evaluate(() => (window as unknown as { first: Element }).first.isConnected)).toBe(false);
+    await page.clock.runFor(3000);
+    await expect(popUps(page).getByText("Shuffle undone")).toHaveCount(1);
+  });
+
   test("a notice shows once, for 4 seconds", async ({ page }) => {
     await send(page, "soilmate:notice", "Saved to your albums");
     await send(page, "soilmate:notice", "Saved to your albums");

@@ -90,7 +90,7 @@ Providers are tried in order: Gemini, Groq, then OpenRouter. With none configure
 - Hover a garden patch to see its quantity, what to buy, spacing, allocated size, and placement reason.
 - Select a zone to jump to its planting-guide entry.
 - Use a group's plant dropdown to swap in one of that area's alternatives (suited to its sun, your categories, preferences, and the season). The new plant takes over the same zone at its own spacing.
-- Use **Shuffle Plants** to swap every area's plants for different alternatives instantly, without another AI call.
+- Use **Shuffle Plants** to swap every area's plants for different alternatives instantly, without another AI call. **Undo** takes back any change to the plants, one at a time, until you leave the page (`lib/undo.ts`).
 - Use Edit Inputs to change bed or container geometry and regenerate the plan.
 - The planting guide is grouped into Plant now, Plant next month, and Plant later, with plant counts.
 - **Add to calendar** downloads an `.ics` file with a sowing or planting date for each plant (from frost dates and frost tolerance) and the date its harvest window opens.

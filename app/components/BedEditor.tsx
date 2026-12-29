@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CalendarRange, LayoutGrid } from "lucide-react";
 import { Button, Input, SegmentedControl, Select, Tabs } from "@soilmate/ui";
 import { startingAmountLabel } from "../../lib/plan/shopping";
@@ -12,6 +12,7 @@ import type { FollowUpOption } from "../../lib/season";
 import { MAX_PLANT_QUANTITY } from "../../lib/planner-config";
 import type { AlternativesByBed, ClimateContext, Layout, Plant } from "../../lib/types";
 import GardenDiorama from "./GardenDiorama";
+import UndoButton, { type UndoAction } from "./UndoButton";
 import ZoneCards from "./ZoneCards";
 
 const VIEWS = [
@@ -25,6 +26,8 @@ interface BedEditorProps {
   onLayoutChange?: (layout: Layout) => void;
   onSwapPlant?: (plantId: string, plantName: string) => void;
   onSwapZones?: (firstId: string, secondId: string) => void;
+  /** Takes back the latest change to the plants. */
+  undo?: UndoAction;
   /** Called when a zone is clicked, e.g. to jump to the plant's guide entry. */
   onZoneSelect?: (plant: Plant) => void;
   /** Fold the editing controls behind an "Edit plant groups" toggle. */
@@ -60,6 +63,7 @@ export default function BedEditor({
   onLayoutChange,
   onSwapPlant,
   onSwapZones,
+  undo,
   onZoneSelect,
   collapsible = false,
   climate = null,
@@ -189,10 +193,14 @@ export default function BedEditor({
   // The two views are separate panels, each with this switch in its corner, so changing the view
   // replaces the switch: put the focus back on it.
   const editorRef = useRef<HTMLDivElement | null>(null);
+  const focusViewSwitch = useCallback(
+    () => editorRef.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus(),
+    [],
+  );
   const [switched, setSwitched] = useState(false);
   useEffect(() => {
-    if (switched) editorRef.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus();
-  }, [view, switched]);
+    if (switched) focusViewSwitch();
+  }, [view, switched, focusViewSwitch]);
   const viewSwitch = (
     <SegmentedControl
       label="Garden view"
@@ -204,7 +212,12 @@ export default function BedEditor({
       options={VIEWS}
     />
   );
-  const hint = `Click a patch for its guide${view === "layout" && onSwapZones ? ", or drag one onto another to swap" : ""}.`;
+  const hint = (
+    <>
+      {`Click a patch for its guide${view === "layout" && onSwapZones ? ", or drag one onto another to swap" : ""}.`}
+      <UndoButton undo={undo} inline className="garden-undo" onGone={focusViewSwitch} />
+    </>
+  );
 
   return (
     <div ref={editorRef}>

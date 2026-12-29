@@ -432,6 +432,16 @@
   }
 
   @media (max-width: 980px) {
+    /* A grid with an empty place at the end for Undo, so nothing moves when it shows up. */
+    .album-toolbar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .album-undo {
+      order: 1;
+    }
+
     .album-sleeves {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -454,10 +464,8 @@
   }
 
   @media (max-width: 560px) {
-    /* Four actions as an even two by two. */
     .album-toolbar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .album-tally {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Button, Card, Checkbox, Progress, SegmentedControl } from "@soilmate/ui";
 import { countOf } from "../../../lib/count";
@@ -15,6 +15,7 @@ import { BADGES, XP_REWARDS } from "../../../lib/progress";
 import { BadgeShelf, GardenerLevel, useEarnedBadgeCount } from "../progress/GardenerPanel";
 import { recordProgress, showNotice } from "../progress/store";
 import PixelSprite from "../PixelSprite";
+import UndoButton from "../UndoButton";
 import SeedPacketFan from "./SeedPacketFan";
 import type { LookDashboardProps } from "./types";
 import "../card-frame.art.css";
@@ -121,6 +122,7 @@ export default function AlbumDashboard({
   editHref,
   canShuffle,
   onShuffle,
+  undo,
   onCalendar,
   onPrint,
   onOpenGuide,
@@ -255,9 +257,15 @@ export default function AlbumDashboard({
     </Card>
   );
 
+  // The toolbar itself, not its first button: a second Enter on Undo would press Shuffle.
+  const toolbarRef = useRef<HTMLDivElement | null>(null);
+  const focusToolbar = useCallback(() => toolbarRef.current?.focus({ preventScroll: true }), []);
+
   return (
     <section className="album-dash" aria-labelledby="album-headline">
-      <div className="album-toolbar no-print" role="toolbar" aria-label="Plan actions">
+      <div ref={toolbarRef} tabIndex={-1} className="album-toolbar no-print" role="toolbar" aria-label="Plan actions">
+        {/* First, because the row is filled from the right: Shuffle stays where it is. Narrower screens show it last. */}
+        <UndoButton undo={undo} className="album-undo" onGone={focusToolbar} />
         {canShuffle ? (
           <Button variant="secondary" onClick={onShuffle}>Shuffle</Button>
         ) : null}
@@ -323,6 +331,7 @@ export default function AlbumDashboard({
               onLayoutChange={onLayoutChange}
               onSwapPlant={onSwapPlant}
               onSwapZones={onSwapZones}
+              undo={undo}
               onZoneSelect={onOpenGuide}
               climate={climate}
               collapsible

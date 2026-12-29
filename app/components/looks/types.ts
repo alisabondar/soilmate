@@ -1,3 +1,4 @@
+import type { UndoAction } from "../UndoButton";
 import type { AmountsMode, ClimateContext, GardenPlan, Layout, Plant, PlannerInput, Stamp } from "../../../lib/types";
 
 /**
@@ -22,6 +23,8 @@ export interface LookDashboardProps {
   editHref: string;
   canShuffle: boolean;
   onShuffle: () => void;
+  /** Takes back the latest change to the plants. */
+  undo?: UndoAction;
   onCalendar: () => void;
   onPrint: () => void;
   onSwapPlant: (plantId: string, plantName: string) => void;

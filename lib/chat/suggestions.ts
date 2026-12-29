@@ -30,3 +30,14 @@ export function filterSwapSuggestions(rawSuggestions: unknown, plan: GardenPlan 
   });
   return kept.slice(0, MAX_SUGGESTIONS);
 }
+
+/**
+ * "open" while its swap can be made, "used" once it was made here, "stale" when the plant or its
+ * replacement went somewhere else. Undoing a swap opens its suggestion again.
+ */
+export function suggestionState(plan: GardenPlan, { plantId, from, replacement, applied }: SwapSuggestion): "open" | "used" | "stale" {
+  const plant = plan.layout.plants.find((item) => item.id === plantId);
+  const possible = plant && plan.alternatives?.[plant.bedId]?.some((item) => sameName(item.name, replacement));
+  if (applied) return possible && sameName(plant.name, from) ? "open" : "used";
+  return possible ? "open" : "stale";
+}
